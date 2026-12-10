@@ -1,6 +1,7 @@
--- The game's look, drawn in code: no uploaded images. Colors, fonts,
--- icons (emoji) and small helpers that dress up frames and buttons with
--- gradients, borders, corner studs and hover effects.
+-- The game's look, drawn in code: no uploaded images. A sleek dark theme
+-- (charcoal and navy panels, thin borders, bold sans fonts, gold and
+-- rarity accents). Icons are flat shapes drawn by Glyphs.luau; the emoji
+-- below are only their keys and the fallback text.
 
 local TweenService = game:GetService("TweenService")
 
@@ -8,36 +9,42 @@ local Assets = require(script.Parent:WaitForChild("Assets"))
 
 local Art = {}
 
+Art.ShowStuds = false
+
 ---------------------------------------------------------------------------
 -- Fonts and colors
 ---------------------------------------------------------------------------
 
 Art.Fonts = {
-	title = Enum.Font.GrenzeGotisch, -- big page and popup titles
-	heading = Enum.Font.Fondamento, -- small headings
+	title = Enum.Font.GothamBlack, -- big page and popup titles
+	heading = Enum.Font.GothamBold, -- small headings
 	body = Enum.Font.GothamMedium,
 	bold = Enum.Font.GothamBold,
 }
 
 Art.Colors = {
-	ink = Color3.fromRGB(14, 10, 8),
+	ink = Color3.fromRGB(6, 8, 12),
 	gold = Color3.fromRGB(240, 196, 80),
-	goldDark = Color3.fromRGB(150, 108, 40),
+	goldDark = Color3.fromRGB(150, 116, 52),
 	goldLight = Color3.fromRGB(255, 232, 160),
-	wood = Color3.fromRGB(62, 42, 28),
-	woodDark = Color3.fromRGB(36, 24, 16),
-	parchment = Color3.fromRGB(232, 214, 172),
-	blood = Color3.fromRGB(150, 36, 32),
+	-- "wood" names kept so older code still works; they are the dark panel tones now
+	wood = Color3.fromRGB(17, 21, 30),
+	woodDark = Color3.fromRGB(12, 15, 22),
+	panel = Color3.fromRGB(17, 21, 30),
+	panelLight = Color3.fromRGB(26, 32, 44),
+	edge = Color3.fromRGB(46, 55, 72),
+	parchment = Color3.fromRGB(214, 220, 230),
+	blood = Color3.fromRGB(150, 40, 40),
 }
 
 -- Banner colors for each group of pages in the left menu.
 Art.GroupColors = {
-	Realm = Color3.fromRGB(46, 84, 150),
-	Daily = Color3.fromRGB(36, 120, 110),
-	Campaign = Color3.fromRGB(150, 44, 38),
-	Arena = Color3.fromRGB(170, 96, 36),
-	Court = Color3.fromRGB(104, 58, 140),
-	Treasury = Color3.fromRGB(176, 130, 30),
+	Realm = Color3.fromRGB(52, 92, 150),
+	Daily = Color3.fromRGB(40, 120, 112),
+	Campaign = Color3.fromRGB(150, 50, 46),
+	Arena = Color3.fromRGB(168, 100, 44),
+	Court = Color3.fromRGB(100, 70, 150),
+	Treasury = Color3.fromRGB(176, 136, 46),
 }
 
 -- An emoji for every page, popup and resource.
@@ -124,14 +131,11 @@ end
 -- bottom. Works with any background color, so buttons keep their color.
 function Art.gloss(instance: Instance, top: number?, bottom: number?)
 	local gradient = Instance.new("UIGradient")
+	-- A soft, flat-looking shade: much less than the asked strength, and
+	-- no glassy step in the middle, so it reads as sleek, not glossy.
 	local hi = top or 1
-	local lo = bottom or 0.72
-	gradient.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.new(hi, hi, hi)),
-		ColorSequenceKeypoint.new(0.5, Color3.new((hi + lo) / 2 + 0.06, (hi + lo) / 2 + 0.06, (hi + lo) / 2 + 0.06)),
-		ColorSequenceKeypoint.new(0.52, Color3.new((hi + lo) / 2, (hi + lo) / 2, (hi + lo) / 2)),
-		ColorSequenceKeypoint.new(1, Color3.new(lo, lo, lo)),
-	})
+	local lo = 1 - (1 - (bottom or 0.72)) * 0.45
+	gradient.Color = ColorSequence.new(Color3.new(hi, hi, hi), Color3.new(lo, lo, lo))
 	gradient.Rotation = 90
 	gradient.Parent = instance
 	return gradient
@@ -139,13 +143,9 @@ end
 
 -- Wood grain: soft bands across a panel. Multiplies the background.
 function Art.grain(instance: Instance, rotation: number?)
+	-- (Was wood grain.) Now a quiet top-to-bottom shade.
 	local gradient = Instance.new("UIGradient")
-	local points = {}
-	local shades = { 1, 0.9, 0.97, 0.86, 1, 0.92, 0.84, 0.96, 0.9, 1, 0.88 }
-	for index, value in shades do
-		table.insert(points, ColorSequenceKeypoint.new((index - 1) / (#shades - 1), Color3.new(value, value * 0.97, value * 0.94)))
-	end
-	gradient.Color = ColorSequence.new(points)
+	gradient.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.82, 0.84, 0.88))
 	gradient.Rotation = rotation or 90
 	gradient.Parent = instance
 	return gradient
@@ -163,6 +163,9 @@ end
 
 -- Four little gold diamonds on the corners of a panel, like rivets.
 function Art.studs(instance: GuiObject, size: number?)
+	if not Art.ShowStuds then
+		return -- the sleek theme has no rivets
+	end
 	local s = size or 8
 	for _, spot in { Vector2.new(0, 0), Vector2.new(1, 0), Vector2.new(0, 1), Vector2.new(1, 1) } do
 		local stud = Instance.new("Frame")
@@ -189,7 +192,7 @@ function Art.panel(frame: GuiObject, studs: boolean?)
 			child:Destroy()
 		end
 	end
-	Art.stroke(frame, Art.Colors.goldDark, 2, 0.1)
+	Art.stroke(frame, Art.Colors.edge, 1, 0)
 	if studs ~= false then
 		Art.studs(frame)
 	end
@@ -203,8 +206,8 @@ end
 -- Hover and press feedback for a button: a light layer on hover and a
 -- dark one on press. No size change, so lists and grids never shift.
 function Art.button(button: GuiButton)
-	Art.gloss(button)
-	local edge = Art.stroke(button, Art.Colors.ink, 1.5, 0.35)
+	Art.gloss(button, 1, 0.8)
+	local edge = Art.stroke(button, Art.Colors.ink, 1, 0.5)
 	-- Clear buttons (click areas over other things) get no edge.
 	local function syncEdge()
 		edge.Enabled = button.BackgroundTransparency < 0.9
@@ -286,8 +289,8 @@ function Art.emblem(parent: Instance, glyph: string, size: number, position: UDi
 	disc.BorderSizePixel = 0
 	disc.Parent = parent
 	corner(disc, UDim.new(0.5, 0))
-	Art.gloss(disc, 1, 0.55)
-	Art.stroke(disc, Art.Colors.gold, 2, 0)
+	Art.gloss(disc, 1, 0.6)
+	Art.stroke(disc, Art.Colors.gold, 1.5, 0.15)
 	local inner = Art.icon(disc, glyph, math.floor(size * 0.62), UDim2.fromScale(0.5, 0.5))
 	inner.AnchorPoint = Vector2.new(0.5, 0.5)
 	return disc, inner
@@ -296,6 +299,8 @@ end
 -- A castle skyline drawn with blocks, for banners. Fills its parent's
 -- bottom; color is the silhouette color.
 function Art.skyline(parent: Instance, color: Color3, transparency: number)
+	-- Kept faint in the sleek theme: a hint of towers, not a cutout.
+	transparency = math.max(transparency, 0.78)
 	local holder = Instance.new("Frame")
 	holder.Name = "Skyline"
 	holder.Size = UDim2.fromScale(1, 1)
@@ -391,15 +396,15 @@ end
 
 -- A glossy fill for progress bars.
 function Art.bar(back: GuiObject, fill: GuiObject)
-	Art.stroke(back, Art.Colors.ink, 1, 0.2)
-	Art.gloss(fill, 1, 0.7)
+	Art.stroke(back, Art.Colors.ink, 1, 0.4)
+	Art.gloss(fill, 1, 0.8)
 end
 
 -- Progress bars under a row's or card's text. The first call adds the bar
 -- (a row grows 8 pixels for it); later calls move the fill smoothly.
 -- maximum <= 0 hides it. Full bars turn green unless a color is forced.
 local progressBars = setmetatable({}, { __mode = "k" })
-local PROGRESS_GREEN = Color3.fromRGB(90, 180, 95)
+local PROGRESS_GREEN = Color3.fromRGB(76, 186, 110)
 function Art.progress(info: GuiObject, value: number, maximum: number, color: Color3?, keepColor: boolean?)
 	local bar = progressBars[info]
 	if not bar then
@@ -407,7 +412,7 @@ function Art.progress(info: GuiObject, value: number, maximum: number, color: Co
 		local card = info.Size.Y.Offset <= -40 -- card text leaves room for a button below
 		local back = Instance.new("Frame")
 		back.Name = "Progress"
-		back.BackgroundColor3 = Color3.fromRGB(16, 12, 10)
+		back.BackgroundColor3 = Color3.fromRGB(10, 13, 19)
 		back.BorderSizePixel = 0
 		back.Size = UDim2.new(info.Size.X.Scale, info.Size.X.Offset, 0, 7)
 		if card then

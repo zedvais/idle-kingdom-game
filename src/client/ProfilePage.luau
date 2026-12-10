@@ -28,7 +28,7 @@ local function commas(value: number): string
 end
 
 local function header(ui, parent: Instance, y: number, text: string)
-	local band = ui.makeFrame(parent, UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, y), Color3.fromRGB(24, 18, 14))
+	local band = ui.makeFrame(parent, UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, y), Color3.fromRGB(15, 19, 27))
 	band.BackgroundTransparency = 0.2
 	local label = ui.makeText(band, UDim2.new(1, -20, 1, 0), UDim2.fromOffset(14, 0), ui.colors.gold, 17)
 	label.Font = Enum.Font.GothamBlack
@@ -84,7 +84,7 @@ function ProfilePage.build(ui)
 	local picture = Instance.new("ImageLabel")
 	picture.Size = UDim2.new(1, -24, 1, -24)
 	picture.Position = UDim2.fromOffset(12, 12)
-	picture.BackgroundColor3 = Color3.fromRGB(30, 24, 20)
+	picture.BackgroundColor3 = Color3.fromRGB(20, 24, 34)
 	picture.BorderSizePixel = 0
 	picture.ScaleType = Enum.ScaleType.Crop
 	picture.ZIndex = frame.ZIndex + 3
@@ -96,7 +96,7 @@ function ProfilePage.build(ui)
 			picture.Image = image
 		end
 	end)
-	w.level = ui.makeText(frame, UDim2.fromOffset(64, 44), UDim2.new(1, 8, 1, 8), Color3.fromRGB(40, 26, 8), 28)
+	w.level = ui.makeText(frame, UDim2.fromOffset(64, 44), UDim2.new(1, 8, 1, 8), Color3.fromRGB(23, 27, 37), 28)
 	w.level.AnchorPoint = Vector2.new(1, 1)
 	w.level.BackgroundTransparency = 0
 	w.level.BackgroundColor3 = colors.gold
@@ -107,14 +107,14 @@ function ProfilePage.build(ui)
 	ui.art.stroke(w.level, Color3.fromRGB(90, 60, 10), 2, 0)
 	w.stars = ui.makeText(frame, UDim2.fromOffset(70, 26), UDim2.fromOffset(-8, -8), colors.gold, 14)
 	w.stars.BackgroundTransparency = 0
-	w.stars.BackgroundColor3 = Color3.fromRGB(24, 18, 14)
+	w.stars.BackgroundColor3 = Color3.fromRGB(15, 19, 27)
 	w.stars.Font = Enum.Font.GothamBlack
 	w.stars.TextXAlignment = Enum.TextXAlignment.Center
 	w.stars.ZIndex = frame.ZIndex + 5
 	ui.addCorner(w.stars, 6)
 
 	-- Name card.
-	local nameCard = ui.makeFrame(body, UDim2.fromOffset(250, 62), UDim2.fromOffset(16, 226), Color3.fromRGB(24, 18, 14))
+	local nameCard = ui.makeFrame(body, UDim2.fromOffset(250, 62), UDim2.fromOffset(16, 226), Color3.fromRGB(15, 19, 27))
 	nameCard.BackgroundTransparency = 0.1
 	ui.addCorner(nameCard, 6)
 	w.name = ui.makeText(nameCard, UDim2.new(1, -16, 0, 28), UDim2.fromOffset(8, 6), colors.text, 20)
@@ -129,7 +129,7 @@ function ProfilePage.build(ui)
 	header(ui, body, 300, "EQUIPPED")
 	w.slots = {}
 	for index, slot in SLOTS do
-		local tile = ui.makeFrame(body, UDim2.fromOffset(76, 76), UDim2.fromOffset(16 + (index - 1) * 87, 340), Color3.fromRGB(24, 18, 14))
+		local tile = ui.makeFrame(body, UDim2.fromOffset(76, 76), UDim2.fromOffset(16 + (index - 1) * 87, 340), Color3.fromRGB(15, 19, 27))
 		ui.addCorner(tile, 6)
 		local stroke = ui.art.stroke(tile, colors.dim, 2, 0.2)
 		local art = ui.makeFrame(tile, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(0, 0, 0))
@@ -152,7 +152,7 @@ function ProfilePage.build(ui)
 	local right = ui.makeFrame(body, UDim2.new(1, -310, 1, -40), UDim2.fromOffset(290, 20), Color3.new(0, 0, 0))
 	right.BackgroundTransparency = 1
 	header(ui, right, 0, "STATS")
-	local statBox = ui.makeFrame(right, UDim2.new(1, 0, 0, 232), UDim2.fromOffset(0, 36), Color3.fromRGB(26, 22, 20))
+	local statBox = ui.makeFrame(right, UDim2.new(1, 0, 0, 232), UDim2.fromOffset(0, 36), Color3.fromRGB(18, 22, 31))
 	ui.addCorner(statBox, 4)
 	ui.art.stroke(statBox, Color3.new(0, 0, 0), 1, 0.4)
 	w.stats = {}
@@ -199,7 +199,7 @@ function ProfilePage.build(ui)
 	w.statColors = { attack = ATTACK_COLOR, defense = DEFENSE_COLOR }
 
 	header(ui, right, 284, "ACTIVITY")
-	local activity = ui.makeFrame(right, UDim2.new(1, 0, 0, 96), UDim2.fromOffset(0, 320), Color3.fromRGB(26, 22, 20))
+	local activity = ui.makeFrame(right, UDim2.new(1, 0, 0, 96), UDim2.fromOffset(0, 320), Color3.fromRGB(18, 22, 31))
 	ui.addCorner(activity, 4)
 	w.since = ui.makeText(activity, UDim2.new(1, -28, 0, 44), UDim2.fromOffset(14, 4), colors.text, 18)
 	w.since.RichText = true
@@ -207,7 +207,7 @@ function ProfilePage.build(ui)
 	w.best.RichText = true
 
 	-- Breakdown pop-over (hover or tap attack / defense).
-	local pop = ui.makeFrame(body, UDim2.fromOffset(330, 240), UDim2.new(1, -350, 0, 212), Color3.fromRGB(22, 18, 16))
+	local pop = ui.makeFrame(body, UDim2.fromOffset(330, 240), UDim2.new(1, -350, 0, 212), Color3.fromRGB(15, 18, 26))
 	pop.ZIndex = 600
 	pop.Visible = false
 	ui.addCorner(pop, 6)

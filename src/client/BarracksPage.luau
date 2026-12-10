@@ -76,7 +76,7 @@ local function buildYard(ui, page: Instance)
 	capTitle.RichText = true
 	w.capTitle = capTitle
 	-- capacity bar split in three
-	local back = ui.makeFrame(panel, UDim2.new(1, -230, 0, 22), UDim2.fromOffset(14, 36), Color3.fromRGB(16, 14, 12))
+	local back = ui.makeFrame(panel, UDim2.new(1, -230, 0, 22), UDim2.fromOffset(14, 36), Color3.fromRGB(11, 14, 21))
 	back.ClipsDescendants = true
 	ui.addCorner(back, 6)
 	local function segment(color)
@@ -141,7 +141,7 @@ local function buildTroop(ui, grid: Instance, index: number, troop)
 
 	chip(ui, card, UDim2.fromOffset(12, 88), 74, Color3.fromRGB(150, 60, 50)).Text = `\u{2694}\u{FE0F} {troop.attack}`
 	chip(ui, card, UDim2.fromOffset(92, 88), 74, Color3.fromRGB(60, 90, 150)).Text = `\u{1F6E1}\u{FE0F} {troop.defense}`
-	chip(ui, card, UDim2.fromOffset(172, 88), 66, Color3.fromRGB(70, 60, 46)).Text = `\u{23F3} {troop.seconds}s`
+	chip(ui, card, UDim2.fromOffset(172, 88), 66, Color3.fromRGB(49, 59, 78)).Text = `\u{23F3} {troop.seconds}s`
 	local note = ui.makeText(card, UDim2.new(1, -24, 0, 18), UDim2.fromOffset(12, 114), Kit.GOLD, 12)
 	note.Font = Enum.Font.GothamBold
 	note.Text = `\u{2728} {troop.note}`
@@ -193,7 +193,7 @@ end
 
 function BarracksPage.build(ui)
 	local page = ui.pages.Barracks
-	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(110, 60, 40), Color3.fromRGB(36, 22, 16), "Barracks", "\u{1F6E1}\u{FE0F}")
+	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(58, 70, 92), Color3.fromRGB(20, 24, 34), "Barracks", "\u{1F6E1}\u{FE0F}")
 	w.status = Kit.line(ui, banner, 120, 66, UDim.new(0.5, -120), 18, Color3.new(1, 1, 1))
 	w.status.Font = Enum.Font.GothamBlack
 	local note = Kit.line(ui, banner, 0, 0, UDim.new(0.4, 0), 13, Color3.fromRGB(255, 225, 205))

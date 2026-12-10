@@ -96,7 +96,7 @@ local function card(ui, parent: Instance, order: number, color: Color3): Frame
 	ui.art.stroke(frame, color, 2, 0.15)
 	local gradient = Instance.new("UIGradient")
 	gradient.Rotation = 90
-	gradient.Color = ColorSequence.new(color:Lerp(Color3.new(0, 0, 0), 0.45), Color3.fromRGB(26, 22, 18))
+	gradient.Color = ColorSequence.new(color:Lerp(Color3.new(0, 0, 0), 0.45), Color3.fromRGB(18, 22, 31))
 	gradient.Parent = frame
 	ui.art.shine(frame, 5)
 	local scale = Instance.new("UIScale")
@@ -172,7 +172,7 @@ end
 
 local function buildTabs(ui, page: Instance)
 	local colors = ui.colors
-	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 50), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 50), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	bar.LayoutOrder = 2
 	ui.addCorner(bar, 6)
 	ui.art.stroke(bar, colors.gold, 1.5, 0.4)
@@ -219,7 +219,7 @@ local function buildCrowns(ui, page: Instance)
 			amount.Font = Enum.Font.GothamBlack
 			amount.Text = `{Format.short(product.crowns)} {CROWN}`
 			if product.tag then
-				local ribbon = ui.makeText(frame, UDim2.fromOffset(150, 24), UDim2.new(1, -110, 0, 18), Color3.fromRGB(30, 20, 6), 12)
+				local ribbon = ui.makeText(frame, UDim2.fromOffset(150, 24), UDim2.new(1, -110, 0, 18), Color3.fromRGB(17, 21, 29), 12)
 				ribbon.BackgroundTransparency = 0
 				ribbon.BackgroundColor3 = GOLD
 				ribbon.Font = Enum.Font.GothamBlack
@@ -278,7 +278,7 @@ local function rewardTiles(ui, parent: Instance, rewards, y: number)
 	layout.Padding = UDim.new(0, 8)
 	layout.Parent = row
 	for index, reward in rewards do
-		local tile = ui.makeFrame(row, UDim2.fromOffset(84, 84), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 18, 14))
+		local tile = ui.makeFrame(row, UDim2.fromOffset(84, 84), UDim2.fromOffset(0, 0), Color3.fromRGB(15, 18, 26))
 		tile.LayoutOrder = index
 		ui.addCorner(tile, 8)
 		if reward.kind == "chest" then
@@ -325,7 +325,7 @@ local function buildPasses(ui, page: Instance)
 	local passGrid = grid(ui, holder, 1, 250, 4)
 	for index, pass in StoreConfig.Passes do
 		local frame = card(ui, passGrid, index, GOLD)
-		local back = ui.makeFrame(frame, UDim2.fromOffset(84, 84), UDim2.new(0.5, -42, 0, 14), Color3.fromRGB(40, 30, 14))
+		local back = ui.makeFrame(frame, UDim2.fromOffset(84, 84), UDim2.new(0.5, -42, 0, 14), Color3.fromRGB(25, 30, 41))
 		ui.addCorner(back, 42)
 		ui.art.gloss(back, 1, 0.7)
 		ui.art.stroke(back, GOLD, 2, 0)
@@ -396,7 +396,7 @@ local function buildCoffers(ui, page: Instance)
 			local chip = ui.makeText(chips, UDim2.fromOffset(120, 30), UDim2.fromOffset(0, 0), rarity.color, 13)
 			chip.LayoutOrder = order
 			chip.BackgroundTransparency = 0
-			chip.BackgroundColor3 = Color3.fromRGB(20, 16, 12)
+			chip.BackgroundColor3 = Color3.fromRGB(13, 16, 23)
 			chip.Font = Enum.Font.GothamBlack
 			chip.TextXAlignment = Enum.TextXAlignment.Center
 			chip.Text = `{string.upper(rarity.id)} {pair[2]}%`

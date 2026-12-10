@@ -90,7 +90,7 @@ local function hazard(ui, parent: Instance, y: number, z: number)
 	tape.ZIndex = z
 	tape.ClipsDescendants = true
 	for index = 0, 60 do
-		local stripe = ui.makeFrame(tape, UDim2.fromOffset(7, 28), UDim2.fromOffset(index * 16, -8), Color3.fromRGB(30, 26, 20))
+		local stripe = ui.makeFrame(tape, UDim2.fromOffset(7, 28), UDim2.fromOffset(index * 16, -8), Color3.fromRGB(21, 25, 35))
 		stripe.Rotation = 35
 		stripe.ZIndex = z + 1
 	end
@@ -103,7 +103,7 @@ end
 
 local function buildTabs(ui, page: Instance)
 	local colors = ui.colors
-	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 52), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 52), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	bar.LayoutOrder = 1
 	ui.addCorner(bar, 6)
 	ui.art.stroke(bar, colors.gold, 1.5, 0.4)
@@ -130,7 +130,7 @@ local function buildChips(ui, page: Instance)
 	local count = #EstateConfig.Resources
 	for index, resource in EstateConfig.Resources do
 		local color = Color3.fromHex(resource.color)
-		local frame = ui.makeFrame(row, UDim2.new(1 / count, -8, 1, 0), UDim2.new((index - 1) / count, (index - 1) * 8 / count * 1.0, 0, 0), Color3.fromRGB(30, 25, 20))
+		local frame = ui.makeFrame(row, UDim2.new(1 / count, -8, 1, 0), UDim2.new((index - 1) / count, (index - 1) * 8 / count * 1.0, 0, 0), Color3.fromRGB(21, 25, 35))
 		ui.addCorner(frame, 8)
 		ui.art.stroke(frame, colors.dim, 1, 0.6)
 		local icon = ui.art.icon(frame, RESOURCE_ICONS[resource.key] or "", 30, UDim2.fromOffset(12, 10))
@@ -146,7 +146,7 @@ local function buildChips(ui, page: Instance)
 		local amount = ui.makeText(frame, UDim2.new(1, -24, 0, 30), UDim2.fromOffset(12, 40), color, 24)
 		amount.Font = Enum.Font.GothamBlack
 		amount.RichText = true
-		local barBack = ui.makeFrame(frame, UDim2.new(1, -24, 0, 8), UDim2.fromOffset(12, 72), Color3.fromRGB(18, 14, 10))
+		local barBack = ui.makeFrame(frame, UDim2.new(1, -24, 0, 8), UDim2.fromOffset(12, 72), Color3.fromRGB(12, 14, 21))
 		ui.addCorner(barBack, 4)
 		local fill = ui.makeFrame(barBack, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), color)
 		ui.addCorner(fill, 4)
@@ -167,13 +167,13 @@ local function buildBanner(ui, page: Instance)
 	banner.ClipsDescendants = true
 	ui.addCorner(banner, 8)
 	local gradient = Instance.new("UIGradient")
-	gradient.Color = ColorSequence.new(Color3.fromRGB(24, 20, 16), Color3.fromRGB(60, 48, 30))
+	gradient.Color = ColorSequence.new(Color3.fromRGB(17, 20, 28), Color3.fromRGB(40, 48, 63))
 	gradient.Parent = banner
 	ui.art.skyline(banner, Color3.new(0, 0, 0), 0.6)
 	w.bannerStroke = ui.art.stroke(banner, colors.gold, 1.5, 0.4)
 	w.banner = banner
 
-	local picture = ui.makeFrame(banner, UDim2.new(0, 210, 1, -16), UDim2.fromOffset(8, 8), Color3.fromRGB(20, 16, 12))
+	local picture = ui.makeFrame(banner, UDim2.new(0, 210, 1, -16), UDim2.fromOffset(8, 8), Color3.fromRGB(13, 16, 23))
 	picture.ClipsDescendants = true
 	picture.ZIndex = banner.ZIndex + 2
 	ui.addCorner(picture, 6)
@@ -192,7 +192,7 @@ local function buildBanner(ui, page: Instance)
 	w.bannerText.RichText = true
 	w.bannerText.ZIndex = banner.ZIndex + 2
 	w.bannerText.TextYAlignment = Enum.TextYAlignment.Top
-	local barBack = ui.makeFrame(banner, UDim2.new(1, -470, 0, 14), UDim2.new(0, 234, 1, -30), Color3.fromRGB(18, 14, 10))
+	local barBack = ui.makeFrame(banner, UDim2.new(1, -470, 0, 14), UDim2.new(0, 234, 1, -30), Color3.fromRGB(12, 14, 21))
 	barBack.ZIndex = banner.ZIndex + 2
 	ui.addCorner(barBack, 5)
 	w.bannerBar = barBack
@@ -237,13 +237,13 @@ local function buildCards(ui, page: Instance)
 		return page.Visible
 	end
 	for order, building in EstateConfig.Buildings do
-		local card = ui.makeButton(grid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(36, 30, 24))
+		local card = ui.makeButton(grid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(25, 30, 41))
 		card.LayoutOrder = order
 		card.Text = ""
 		card.ClipsDescendants = true
 		ui.addCorner(card, 8)
 		local stroke = ui.art.stroke(card, colors.dim, 1.5, 0.5)
-		local picture = ui.makeFrame(card, UDim2.new(0, 220, 1, -12), UDim2.fromOffset(6, 6), Color3.fromRGB(20, 16, 12))
+		local picture = ui.makeFrame(card, UDim2.new(0, 220, 1, -12), UDim2.fromOffset(6, 6), Color3.fromRGB(13, 16, 23))
 		picture.ClipsDescendants = true
 		ui.addCorner(picture, 6)
 		Scenes.building(picture, building.key, onPage, 165)
@@ -252,7 +252,7 @@ local function buildCards(ui, page: Instance)
 		level.TextWrapped = false
 		level.Font = Enum.Font.GothamBlack
 		level.BackgroundTransparency = 0.15
-		level.BackgroundColor3 = Color3.fromRGB(26, 20, 16)
+		level.BackgroundColor3 = Color3.fromRGB(17, 20, 29)
 		level.ZIndex = 450
 		ui.addCorner(level, 4)
 		local pad = Instance.new("UIPadding")
@@ -276,7 +276,7 @@ local function buildCards(ui, page: Instance)
 		price.RichText = true
 		price.TextYAlignment = Enum.TextYAlignment.Top
 		-- Level out of the max, as blocks of 5.
-		local track = ui.makeFrame(card, UDim2.new(1, -250, 0, 8), UDim2.new(0, 238, 1, -20), Color3.fromRGB(18, 14, 10))
+		local track = ui.makeFrame(card, UDim2.new(1, -250, 0, 8), UDim2.new(0, 238, 1, -20), Color3.fromRGB(12, 14, 21))
 		ui.addCorner(track, 4)
 		local fill = ui.makeFrame(track, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), colors.gold)
 		ui.addCorner(fill, 4)

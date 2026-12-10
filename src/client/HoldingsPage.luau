@@ -76,7 +76,7 @@ end
 
 local function chip(ui, parent: Instance, index: number, title: string)
 	local colors = ui.colors
-	local frame = ui.makeFrame(parent, UDim2.new(1 / 3, -8, 1, 0), UDim2.new((index - 1) / 3, (index - 1) * 4, 0, 0), Color3.fromRGB(30, 25, 20))
+	local frame = ui.makeFrame(parent, UDim2.new(1 / 3, -8, 1, 0), UDim2.new((index - 1) / 3, (index - 1) * 4, 0, 0), Color3.fromRGB(21, 25, 35))
 	ui.addCorner(frame, 8)
 	ui.art.stroke(frame, colors.dim, 1, 0.6)
 	local label = ui.makeText(frame, UDim2.new(1, -20, 0, 18), UDim2.fromOffset(14, 8), colors.dim, 13)
@@ -86,7 +86,7 @@ local function chip(ui, parent: Instance, index: number, title: string)
 end
 
 local function pill(ui, parent: Instance, position: UDim2, width: number): TextButton
-	local button = ui.makeButton(parent, UDim2.fromOffset(width, 24), position, Color3.fromRGB(22, 18, 14))
+	local button = ui.makeButton(parent, UDim2.fromOffset(width, 24), position, Color3.fromRGB(15, 18, 26))
 	button.TextSize = 12
 	button.Font = Enum.Font.GothamMedium
 	button.TextColor3 = ui.colors.text
@@ -97,7 +97,7 @@ end
 local function buildHeader(ui, page: Instance)
 	local colors = ui.colors
 	-- Tabs.
-	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 52), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 52), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	bar.LayoutOrder = 1
 	ui.addCorner(bar, 6)
 	ui.art.stroke(bar, colors.gold, 1.5, 0.4)
@@ -158,7 +158,7 @@ local function buildHeader(ui, page: Instance)
 	w.lotsFull.TextXAlignment = Enum.TextXAlignment.Center
 	w.lotsFull.Text = "FULL"
 	ui.art.stroke(w.lotsFull, colors.gold, 1, 0.2)
-	w.lotsBar = ui.makeFrame(lots, UDim2.new(1, -28, 0, 14), UDim2.fromOffset(14, 66), Color3.fromRGB(18, 14, 10))
+	w.lotsBar = ui.makeFrame(lots, UDim2.new(1, -28, 0, 14), UDim2.fromOffset(14, 66), Color3.fromRGB(12, 14, 21))
 	ui.addCorner(w.lotsBar, 3)
 	w.lotsFill = ui.makeFrame(w.lotsBar, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), colors.gold)
 	ui.addCorner(w.lotsFill, 3)
@@ -174,7 +174,7 @@ local function landCard(ui, index: number)
 		return card
 	end
 	local colors = ui.colors
-	local frame = ui.makeButton(w.landsGrid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(40, 32, 24))
+	local frame = ui.makeButton(w.landsGrid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(27, 32, 44))
 	frame.LayoutOrder = index
 	frame.Text = ""
 	frame.ClipsDescendants = true
@@ -189,7 +189,7 @@ local function landCard(ui, index: number)
 	name.Font = Enum.Font.GothamBold
 	name.TextXAlignment = Enum.TextXAlignment.Center
 	name.BackgroundTransparency = 0.15
-	name.BackgroundColor3 = Color3.fromRGB(26, 20, 16)
+	name.BackgroundColor3 = Color3.fromRGB(17, 20, 29)
 	name.ZIndex = 450
 	ui.addCorner(name, 4)
 	local namePad = Instance.new("UIPadding")
@@ -203,7 +203,7 @@ local function landCard(ui, index: number)
 	income.Font = Enum.Font.GothamBlack
 	income.TextXAlignment = Enum.TextXAlignment.Center
 	income.BackgroundTransparency = 0.15
-	income.BackgroundColor3 = Color3.fromRGB(26, 20, 16)
+	income.BackgroundColor3 = Color3.fromRGB(17, 20, 29)
 	income.ZIndex = 450
 	ui.addCorner(income, 4)
 	local incomePad = Instance.new("UIPadding")
@@ -211,10 +211,10 @@ local function landCard(ui, index: number)
 	incomePad.PaddingRight = UDim.new(0, 12)
 	incomePad.Parent = income
 	-- The pay cycle: fills up, then the holding pays.
-	local bar = ui.makeFrame(frame, UDim2.new(0.5, 0, 0, 8), UDim2.new(0.25, 0, 1, -16), Color3.fromRGB(20, 16, 12))
+	local bar = ui.makeFrame(frame, UDim2.new(0.5, 0, 0, 8), UDim2.new(0.25, 0, 1, -16), Color3.fromRGB(13, 16, 23))
 	bar.ZIndex = 450
 	ui.addCorner(bar, 4)
-	ui.art.stroke(bar, Color3.fromRGB(20, 16, 12), 1.5, 0)
+	ui.art.stroke(bar, Color3.fromRGB(13, 16, 23), 1.5, 0)
 	local fill = ui.makeFrame(bar, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), GREEN)
 	fill.ZIndex = 451
 	ui.addCorner(fill, 4)
@@ -234,7 +234,7 @@ end
 -- hazard stripes, the seconds left and a bar.
 function HoldingsPage.makeBuildingCard(ui)
 	local colors = ui.colors
-	local frame = ui.makeFrame(w.landsGrid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(40, 32, 24))
+	local frame = ui.makeFrame(w.landsGrid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(27, 32, 44))
 	frame.LayoutOrder = 99999
 	frame.ClipsDescendants = true
 	frame.Visible = false
@@ -251,7 +251,7 @@ function HoldingsPage.makeBuildingCard(ui)
 		tape.ZIndex = 461
 		tape.ClipsDescendants = true
 		for index = 0, 40 do
-			local stripe = ui.makeFrame(tape, UDim2.fromOffset(8, 30), UDim2.fromOffset(index * 18, -8), Color3.fromRGB(30, 26, 20))
+			local stripe = ui.makeFrame(tape, UDim2.fromOffset(8, 30), UDim2.fromOffset(index * 18, -8), Color3.fromRGB(21, 25, 35))
 			stripe.Rotation = 35
 			stripe.ZIndex = 462
 		end
@@ -269,7 +269,7 @@ function HoldingsPage.makeBuildingCard(ui)
 	time.Font = Enum.Font.GothamBlack
 	time.TextXAlignment = Enum.TextXAlignment.Center
 	time.ZIndex = 463
-	local bar = ui.makeFrame(frame, UDim2.new(0.7, 0, 0, 12), UDim2.new(0.15, 0, 1, -42), Color3.fromRGB(20, 16, 12))
+	local bar = ui.makeFrame(frame, UDim2.new(0.7, 0, 0, 12), UDim2.new(0.15, 0, 1, -42), Color3.fromRGB(13, 16, 23))
 	bar.ZIndex = 463
 	ui.addCorner(bar, 5)
 	local fill = ui.makeFrame(bar, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(240, 196, 80))
@@ -281,7 +281,7 @@ end
 -- An empty lot on YOUR LANDS: a big "+" that opens the BUILD tab.
 function emptyCard(ui, slot: number)
 	local colors = ui.colors
-	local frame = ui.makeButton(w.landsGrid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(28, 23, 18))
+	local frame = ui.makeButton(w.landsGrid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(19, 23, 32))
 	frame.LayoutOrder = 100000 + slot
 	frame.Text = ""
 	ui.addCorner(frame, 8)
@@ -329,7 +329,7 @@ local function buildBuildTab(ui, page: Instance)
 		banner.ClipsDescendants = true
 		banner:SetAttribute("NoGlow", true)
 		local gradient = Instance.new("UIGradient")
-		gradient.Color = ColorSequence.new(Color3.fromRGB(24, 20, 16), ui.art.shade(color, -0.35))
+		gradient.Color = ColorSequence.new(Color3.fromRGB(17, 20, 28), ui.art.shade(color, -0.35))
 		gradient.Parent = banner
 		ui.art.skyline(banner, Color3.new(0, 0, 0), 0.6)
 		ui.art.stroke(banner, colors.gold, 1.5, 0.45)
@@ -347,7 +347,7 @@ local function buildBuildTab(ui, page: Instance)
 		local toggle = ui.makeText(banner, UDim2.fromOffset(70, 70), UDim2.new(1, -86, 0, 13), colors.gold, 44)
 		toggle.Font = Enum.Font.GothamBlack
 		toggle.TextXAlignment = Enum.TextXAlignment.Center
-		toggle.BackgroundColor3 = Color3.fromRGB(20, 16, 12)
+		toggle.BackgroundColor3 = Color3.fromRGB(13, 16, 23)
 		toggle.BackgroundTransparency = 0.2
 		toggle.ZIndex = banner.ZIndex + 2
 		ui.art.stroke(toggle, colors.gold, 2, 0)
@@ -380,13 +380,13 @@ local function buildBuildTab(ui, page: Instance)
 
 		for order, holding in GameConfig.Holdings do
 			if holding.region == region.id then
-				local card = ui.makeButton(grid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(36, 30, 24))
+				local card = ui.makeButton(grid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(25, 30, 41))
 				card.LayoutOrder = order
 				card.Text = ""
 				card.AutoButtonColor = true
 				ui.addCorner(card, 8)
 				local stroke = ui.art.stroke(card, colors.dim, 1.5, 0.5)
-				local picture = ui.makeFrame(card, UDim2.new(0, 220, 1, -12), UDim2.fromOffset(6, 6), Color3.fromRGB(20, 16, 12))
+				local picture = ui.makeFrame(card, UDim2.new(0, 220, 1, -12), UDim2.fromOffset(6, 6), Color3.fromRGB(13, 16, 23))
 				ui.addCorner(picture, 6)
 				picture.ClipsDescendants = true
 				Scenes.holding(picture, holding.id, gateBuild, 165)
@@ -428,7 +428,7 @@ local function buildPopups(ui)
 	local colors = ui.colors
 	-- One holding: picture, numbers, build another or demolish one.
 	local page = ui.pages.Holding
-	local picture = ui.makeFrame(page, UDim2.new(1, -10, 0, 190), UDim2.fromOffset(0, 0), Color3.fromRGB(20, 16, 12))
+	local picture = ui.makeFrame(page, UDim2.new(1, -10, 0, 190), UDim2.fromOffset(0, 0), Color3.fromRGB(13, 16, 23))
 	picture.LayoutOrder = 1
 	picture.ClipsDescendants = true
 	ui.addCorner(picture, 8)
@@ -563,7 +563,7 @@ function HoldingsPage.demolish(ui, id: string)
 		frame.Rotation = 0
 	end)
 	-- Darken and sink the picture.
-	local cover = ui.makeFrame(frame, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 24, 18))
+	local cover = ui.makeFrame(frame, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(20, 24, 34))
 	cover.BackgroundTransparency = 1
 	cover.ZIndex = 470
 	TweenService:Create(cover, TweenInfo.new(0.9), { BackgroundTransparency = 0.25 }):Play()
@@ -618,7 +618,7 @@ function HoldingsPage.pop(ui, card, amount: number)
 	label.Font = Enum.Font.GothamBlack
 	label.TextXAlignment = Enum.TextXAlignment.Center
 	label.TextStrokeTransparency = 0.2
-	label.TextStrokeColor3 = Color3.fromRGB(40, 28, 12)
+	label.TextStrokeColor3 = Color3.fromRGB(24, 29, 39)
 	label.ZIndex = 480
 	local shown = Format.short(math.floor(amount + 0.5))
 	label.Text = `+{shown} {ui.art.Icons.gold}`
@@ -684,7 +684,7 @@ local function drawHeader(state, ui)
 			segment.Visible = true
 			segment.Size = UDim2.new(1 / lots, -2, 1, 0)
 			segment.Position = UDim2.new((index - 1) / lots, 1, 0, 0)
-			segment.BackgroundColor3 = if index <= used then colors.gold else Color3.fromRGB(70, 58, 40)
+			segment.BackgroundColor3 = if index <= used then colors.gold else Color3.fromRGB(48, 57, 76)
 		elseif segment then
 			segment.Visible = false
 		end

@@ -14,7 +14,7 @@ local Kit = {}
 Kit.GOLD = Color3.fromRGB(240, 196, 80)
 Kit.GREEN = Color3.fromRGB(110, 210, 110)
 Kit.RED = Color3.fromRGB(230, 90, 80)
-Kit.CARD = Color3.fromRGB(32, 28, 24)
+Kit.CARD = Color3.fromRGB(23, 28, 38)
 
 Kit.REWARD_GLYPHS = {
 	crowns = "\u{1F451}",
@@ -73,7 +73,7 @@ end
 
 -- A heading strip with a colored band on the left.
 function Kit.heading(ui, page: Instance, order: number, text: string, color: Color3?)
-	local frame = ui.makeFrame(page, UDim2.new(1, -10, 0, 40), UDim2.fromOffset(0, 0), Color3.fromRGB(40, 33, 24))
+	local frame = ui.makeFrame(page, UDim2.new(1, -10, 0, 40), UDim2.fromOffset(0, 0), Color3.fromRGB(27, 33, 45))
 	frame.LayoutOrder = order
 	ui.addCorner(frame, 6)
 	local band = ui.makeFrame(frame, UDim2.new(0, 6, 1, 0), UDim2.fromOffset(0, 0), color or ui.colors.gold)
@@ -128,7 +128,7 @@ end
 
 -- A progress bar. Returns { back, fill, text }.
 function Kit.bar(ui, parent: Instance, size: UDim2, position: UDim2, color: Color3)
-	local back = ui.makeFrame(parent, size, position, Color3.fromRGB(16, 14, 12))
+	local back = ui.makeFrame(parent, size, position, Color3.fromRGB(11, 14, 21))
 	ui.addCorner(back, 6)
 	local fill = ui.makeFrame(back, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), color)
 	ui.addCorner(fill, 6)

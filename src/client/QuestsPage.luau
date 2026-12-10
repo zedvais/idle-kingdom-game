@@ -46,7 +46,7 @@ end
 
 local function buildBar(ui, page: Instance)
 	local colors = ui.colors
-	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 60), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 60), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	bar.LayoutOrder = 1
 	ui.addCorner(bar, 6)
 	ui.art.stroke(bar, colors.gold, 1.5, 0.4)
@@ -54,7 +54,7 @@ local function buildBar(ui, page: Instance)
 	w.boost.Font = Enum.Font.GothamBold
 	w.dot = ui.makeFrame(bar, UDim2.fromOffset(14, 14), UDim2.new(1, -290, 0.5, -7), Color3.fromRGB(90, 200, 90))
 	ui.addCorner(w.dot, 3)
-	w.auto = ui.makeButton(bar, UDim2.fromOffset(250, 44), UDim2.new(1, -262, 0, 8), Color3.fromRGB(30, 24, 16))
+	w.auto = ui.makeButton(bar, UDim2.fromOffset(250, 44), UDim2.new(1, -262, 0, 8), Color3.fromRGB(20, 24, 33))
 	w.auto.TextSize = 20
 	w.auto.Font = Enum.Font.GothamBlack
 	ui.art.stroke(w.auto, colors.gold, 2, 0)
@@ -71,7 +71,7 @@ end
 local function pill(ui, parent: Instance, x: number, width: number): TextLabel
 	local label = ui.makeText(parent, UDim2.fromOffset(width, 30), UDim2.fromOffset(x, 48), ui.colors.text, 16)
 	label.BackgroundTransparency = 0
-	label.BackgroundColor3 = Color3.fromRGB(22, 18, 14)
+	label.BackgroundColor3 = Color3.fromRGB(15, 18, 26)
 	label.TextXAlignment = Enum.TextXAlignment.Center
 	label.RichText = true
 	ui.addCorner(label, 4)
@@ -93,7 +93,7 @@ end
 
 local function buildCard(ui, parent: Instance, quest, order: number)
 	local colors = ui.colors
-	local card = ui.makeFrame(parent, UDim2.new(1, 0, 0, 136), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 29, 24))
+	local card = ui.makeFrame(parent, UDim2.new(1, 0, 0, 136), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 29, 40))
 	card.LayoutOrder = order
 	card.ClipsDescendants = true
 	ui.addCorner(card, 6)
@@ -111,7 +111,7 @@ local function buildCard(ui, parent: Instance, quest, order: number)
 	local drop = pill(ui, card, 346, 210)
 
 	-- Mastery bar with its three medals at the right end.
-	local bar = ui.makeFrame(card, UDim2.new(1, -470, 0, 30), UDim2.fromOffset(18, 90), Color3.fromRGB(22, 18, 14))
+	local bar = ui.makeFrame(card, UDim2.new(1, -470, 0, 30), UDim2.fromOffset(18, 90), Color3.fromRGB(15, 18, 26))
 	ui.addCorner(bar, 4)
 	local fill = ui.makeFrame(bar, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), colors.gold)
 	ui.addCorner(fill, 4)
@@ -173,12 +173,12 @@ local function buildRegions(ui, page: Instance)
 		local toggle = ui.makeText(banner, UDim2.fromOffset(72, 72), UDim2.new(1, -90, 0, 13), colors.gold, 46)
 		toggle.Font = Enum.Font.GothamBlack
 		toggle.TextXAlignment = Enum.TextXAlignment.Center
-		toggle.BackgroundColor3 = Color3.fromRGB(20, 16, 12)
+		toggle.BackgroundColor3 = Color3.fromRGB(13, 16, 23)
 		toggle.BackgroundTransparency = 0.2
 		toggle.ZIndex = banner.ZIndex + 2
 		ui.art.stroke(toggle, colors.gold, 2, 0)
 
-		local holder = ui.makeFrame(page, UDim2.new(1, -10, 0, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 20, 16))
+		local holder = ui.makeFrame(page, UDim2.new(1, -10, 0, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(17, 20, 28))
 		holder.LayoutOrder = 11 + index * 2
 		holder.AutomaticSize = Enum.AutomaticSize.Y
 		ui.addCorner(holder, 6)
@@ -280,7 +280,7 @@ function QuestsPage.draw(state, ui)
 	local owns = state.passes.autoquest == true
 	local running = owns and state.autoQuestOn == true
 	w.dot.Visible = owns
-	w.dot.BackgroundColor3 = if running then Color3.fromRGB(90, 200, 90) else Color3.fromRGB(120, 110, 100)
+	w.dot.BackgroundColor3 = if running then Color3.fromRGB(90, 200, 90) else Color3.fromRGB(89, 107, 139)
 	w.auto.Text = if not owns then "\u{1F512} AUTO QUESTS" elseif running then "AUTO QUESTS ON" else "AUTO QUESTS OFF"
 	w.auto.TextColor3 = colors.gold
 	w.boost.Text = if (state.xpBoostLeft or 0) > 0 then `{STAR} Double XP: {ui.formatClock(state.xpBoostLeft)} left` else ""
@@ -319,7 +319,7 @@ function QuestsPage.draw(state, ui)
 			card.fill.Size = UDim2.fromScale(1, 1)
 			card.fill.BackgroundColor3 = MEDAL_COLORS[3]
 			card.barText.Text = "GOLD MASTERY"
-			card.barText.TextColor3 = Color3.fromRGB(40, 28, 12)
+			card.barText.TextColor3 = Color3.fromRGB(24, 29, 39)
 		else
 			local into = done % GameConfig.MasteryPerRank
 			card.fill.Size = UDim2.fromScale(into / GameConfig.MasteryPerRank, 1)

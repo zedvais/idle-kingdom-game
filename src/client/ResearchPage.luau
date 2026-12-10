@@ -83,7 +83,7 @@ local function buildBranch(ui, page: Instance, order: number, branch)
 		local pips = {}
 		for pip = 1, tech.maxLevel do
 			local width = 1 / tech.maxLevel
-			local dot = ui.makeFrame(pipRow, UDim2.new(width, -3, 1, 0), UDim2.new(width * (pip - 1), 0, 0, 0), Color3.fromRGB(60, 54, 46))
+			local dot = ui.makeFrame(pipRow, UDim2.new(width, -3, 1, 0), UDim2.new(width * (pip - 1), 0, 0, 0), Color3.fromRGB(44, 53, 70))
 			ui.addCorner(dot, 3)
 			pips[pip] = dot
 		end
@@ -200,7 +200,7 @@ function ResearchPage.draw(state, ui)
 		local level = research.levels[key] or 0
 		part.level.Text = `LEVEL {level} / {tech.maxLevel}`
 		for pip, dot in part.pips do
-			dot.BackgroundColor3 = if pip <= level then part.color else Color3.fromRGB(60, 54, 46)
+			dot.BackgroundColor3 = if pip <= level then part.color else Color3.fromRGB(44, 53, 70)
 		end
 		part.now.Text = if level > 0 then `Now: <font color="#FFFFFF">{ResearchConfig.describe(tech, level)}</font>` else "Now: nothing yet"
 		local locked = false

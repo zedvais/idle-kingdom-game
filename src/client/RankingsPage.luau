@@ -50,7 +50,7 @@ local function myScore(state, key: string): number
 end
 
 local function buildPodium(ui, page: Instance)
-	local stage = ui.makeFrame(page, UDim2.new(1, -10, 0, 230), UDim2.fromOffset(0, 0), Color3.fromRGB(26, 22, 18))
+	local stage = ui.makeFrame(page, UDim2.new(1, -10, 0, 230), UDim2.fromOffset(0, 0), Color3.fromRGB(18, 22, 31))
 	stage.LayoutOrder = 3
 	stage.ClipsDescendants = true
 	ui.addCorner(stage, 10)
@@ -108,7 +108,7 @@ local function buildRows(ui, page: Instance)
 		local scale = Instance.new("UIScale")
 		scale.Name = "Pop"
 		scale.Parent = row
-		local disc = ui.makeFrame(row, UDim2.fromOffset(30, 30), UDim2.fromOffset(8, 5), Color3.fromRGB(70, 60, 46))
+		local disc = ui.makeFrame(row, UDim2.fromOffset(30, 30), UDim2.fromOffset(8, 5), Color3.fromRGB(49, 59, 78))
 		ui.addCorner(disc, 15)
 		local rank = ui.makeText(disc, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), ui.colors.text, 13)
 		rank.Font = Enum.Font.GothamBlack
@@ -123,7 +123,7 @@ local function buildRows(ui, page: Instance)
 		rows[index] = { row = row, stroke = stroke, name = name, score = score }
 	end
 	-- you
-	local mine = ui.makeFrame(list, UDim2.new(1, 0, 0, 48), UDim2.fromOffset(0, 0), Color3.fromRGB(56, 44, 22))
+	local mine = ui.makeFrame(list, UDim2.new(1, 0, 0, 48), UDim2.fromOffset(0, 0), Color3.fromRGB(36, 43, 58))
 	mine.LayoutOrder = 100
 	ui.addCorner(mine, 8)
 	ui.art.stroke(mine, ui.colors.gold, 2, 0.1)
@@ -151,7 +151,7 @@ end
 function RankingsPage.build(ui)
 	uiRef = ui
 	local page = ui.pages.Rankings
-	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(150, 110, 40), Color3.fromRGB(50, 34, 12), "Hall of Fame", "\u{1F3C6}")
+	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(150, 110, 40), Color3.fromRGB(29, 35, 47), "Hall of Fame", "\u{1F3C6}")
 	w.status = Kit.line(ui, banner, 120, 66, UDim.new(0.5, -120), 18, Color3.new(1, 1, 1))
 	w.status.Font = Enum.Font.GothamBlack
 	local note = Kit.line(ui, banner, 0, 0, UDim.new(0.4, 0), 13, Color3.fromRGB(255, 235, 200))
@@ -242,7 +242,7 @@ function RankingsPage.draw(state, ui)
 			part.name.Text = if you then `<font color="#F0C450"><b>{entry[1]} (you)</b></font>` else entry[1]
 			part.score.Text = Format.short(entry[2])
 			part.stroke.Color = if you then colors.gold else colors.dim
-			part.row.BackgroundColor3 = if you then Color3.fromRGB(56, 44, 22) else Kit.CARD
+			part.row.BackgroundColor3 = if you then Color3.fromRGB(36, 43, 58) else Kit.CARD
 		end
 	end
 	w.empty.Visible = #list == 0

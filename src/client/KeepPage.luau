@@ -61,7 +61,7 @@ local function makePanel(ui, grid, title: string, rows, linkText: string?)
 	ui.addCorner(frame, 8)
 	ui.addStroke(frame)
 	art.card(frame)
-	local strip = ui.makeFrame(frame, UDim2.new(1, 0, 0, 34), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 23, 17))
+	local strip = ui.makeFrame(frame, UDim2.new(1, 0, 0, 34), UDim2.fromOffset(0, 0), Color3.fromRGB(20, 23, 33))
 	ui.addCorner(strip, 8)
 	label(ui, strip, UDim2.new(1, -150, 1, 0), UDim2.fromOffset(12, 0), ui.colors.text, 14).Text = string.upper(title)
 	local link = nil
@@ -176,7 +176,7 @@ local function buildSkillWindow(ui)
 	top.LayoutOrder = 0
 	local available = label(ui, top, UDim2.fromOffset(170, 30), UDim2.fromOffset(0, 2), colors.text, 15)
 	available.BackgroundTransparency = 0
-	available.BackgroundColor3 = Color3.fromRGB(30, 23, 17)
+	available.BackgroundColor3 = Color3.fromRGB(20, 23, 33)
 	available.TextXAlignment = Enum.TextXAlignment.Center
 	ui.addCorner(available, 6)
 	skillWindow.available = available
@@ -190,7 +190,7 @@ local function buildSkillWindow(ui)
 		ui.addCorner(row, 6)
 		ui.addStroke(row)
 		art.card(row)
-		local iconBox = ui.makeFrame(row, UDim2.fromOffset(44, 44), UDim2.fromOffset(7, 7), Color3.fromRGB(30, 23, 17))
+		local iconBox = ui.makeFrame(row, UDim2.fromOffset(44, 44), UDim2.fromOffset(7, 7), Color3.fromRGB(20, 23, 33))
 		ui.addCorner(iconBox, 6)
 		art.stroke(iconBox, colors.gold, 1, 0.5)
 		local icon = art.icon(iconBox, SKILL_ICONS[skill.id] or "", 30, UDim2.fromScale(0.5, 0.5))
@@ -336,9 +336,9 @@ local function buildRebirth(ui, page)
 	local gives = label(ui, frame, UDim2.new(0.56, 0, 0, 16), UDim2.new(0.17, 0, 0, 114), ui.colors.gold, 12, Enum.Font.GothamBlack)
 	gives.Text = "EVERY STAR GIVES"
 	for index, tile in STAR_TILES do
-		local box = ui.makeFrame(frame, UDim2.new(0.112, -6, 0, 66), UDim2.new(0.17 + (index - 1) * 0.112, 0, 0, 136), Color3.fromRGB(40, 32, 24))
+		local box = ui.makeFrame(frame, UDim2.new(0.112, -6, 0, 66), UDim2.new(0.17 + (index - 1) * 0.112, 0, 0, 136), Color3.fromRGB(27, 32, 44))
 		ui.addCorner(box, 4)
-		art.stroke(box, Color3.fromRGB(120, 96, 50), 1.5, 0)
+		art.stroke(box, Color3.fromRGB(78, 94, 122), 1.5, 0)
 		local glyph = label(ui, box, UDim2.fromOffset(30, 30), UDim2.fromOffset(6, 6), ui.colors.text, 22)
 		glyph.Text = tile[2]
 		local amount = label(ui, box, UDim2.new(1, -40, 0, 28), UDim2.fromOffset(38, 6), tile[4], 20, Enum.Font.GothamBlack)
@@ -420,7 +420,7 @@ local function drawRebirth(state)
 		reborn.button.AutoButtonColor = false
 	elseif armed then
 		reborn.button.Text = "PRESS AGAIN\nTO CONFIRM"
-		reborn.button.TextColor3 = Color3.fromRGB(40, 24, 10)
+		reborn.button.TextColor3 = Color3.fromRGB(22, 26, 36)
 		reborn.button.BackgroundColor3 = Color3.fromRGB(240, 196, 80)
 		reborn.button.AutoButtonColor = true
 	else
@@ -449,11 +449,11 @@ function KeepPage.build(ui)
 	local art = ui.art
 
 	-- The picture block sits above everything else on the page.
-	local block = ui.makeFrame(page, UDim2.new(1, -10, 0, 330), UDim2.fromOffset(0, 0), Color3.fromRGB(20, 15, 11))
+	local block = ui.makeFrame(page, UDim2.new(1, -10, 0, 330), UDim2.fromOffset(0, 0), Color3.fromRGB(13, 15, 23))
 	block.LayoutOrder = -10
 	ui.addCorner(block, 8)
 	art.stroke(block, colors.gold, 1.5, 0.3)
-	local picture = ui.makeFrame(block, UDim2.new(1, -16, 0, 200), UDim2.fromOffset(8, 8), Color3.fromRGB(12, 9, 7))
+	local picture = ui.makeFrame(block, UDim2.new(1, -16, 0, 200), UDim2.fromOffset(8, 8), Color3.fromRGB(8, 9, 15))
 	picture.ClipsDescendants = true
 	ui.addCorner(picture, 6)
 	show.picture = picture
@@ -468,7 +468,7 @@ function KeepPage.build(ui)
 	show.name = name
 
 	local function statBox(x: number, width: number, title: string)
-		local box = ui.makeFrame(block, UDim2.new(width, -8, 0, 52), UDim2.new(x, 16, 0, 266), Color3.fromRGB(34, 27, 20))
+		local box = ui.makeFrame(block, UDim2.new(width, -8, 0, 52), UDim2.new(x, 16, 0, 266), Color3.fromRGB(23, 27, 38))
 		ui.addCorner(box, 6)
 		local small = label(ui, box, UDim2.new(1, -16, 0, 14), UDim2.fromOffset(10, 6), colors.dim, 10)
 		small.Text = title

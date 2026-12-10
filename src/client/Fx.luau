@@ -112,7 +112,7 @@ local function makeChest(parent: Instance, zindex: number, royal: boolean): (Fra
 	local box = frame(parent, UDim2.fromOffset(150, 96), UDim2.fromScale(0.5, 0.56), wood, zindex)
 	Art.corner(box, 8)
 	Art.grain(box, 0)
-	Art.stroke(box, Color3.fromRGB(30, 18, 10), 3, 0)
+	Art.stroke(box, Color3.fromRGB(17, 20, 28), 3, 0)
 	for _, x in { 0.2, 0.8 } do
 		local strap = frame(box, UDim2.new(0, 14, 1, 0), UDim2.fromScale(x, 0.5), band, zindex + 1)
 		Art.gloss(strap, 1, 0.6)
@@ -120,14 +120,14 @@ local function makeChest(parent: Instance, zindex: number, royal: boolean): (Fra
 	local lock = frame(box, UDim2.fromOffset(26, 30), UDim2.new(0.5, 0, 0, 14), band, zindex + 2)
 	Art.corner(lock, 5)
 	Art.gloss(lock, 1, 0.55)
-	Art.stroke(lock, Color3.fromRGB(30, 18, 10), 2, 0)
-	local hole = frame(lock, UDim2.fromOffset(6, 10), UDim2.fromScale(0.5, 0.55), Color3.fromRGB(30, 18, 10), zindex + 3)
+	Art.stroke(lock, Color3.fromRGB(17, 20, 28), 2, 0)
+	local hole = frame(lock, UDim2.fromOffset(6, 10), UDim2.fromScale(0.5, 0.55), Color3.fromRGB(17, 20, 28), zindex + 3)
 	Art.corner(hole, 3)
 
 	local lid = frame(parent, UDim2.fromOffset(160, 44), UDim2.new(0.5, 0, 0.56, -66), wood, zindex + 4)
 	Art.corner(lid, 14)
 	Art.gloss(lid, 1, 0.7)
-	Art.stroke(lid, Color3.fromRGB(30, 18, 10), 3, 0)
+	Art.stroke(lid, Color3.fromRGB(17, 20, 28), 3, 0)
 	for _, x in { 0.2, 0.8 } do
 		local strap = frame(lid, UDim2.new(0, 14, 1, 0), UDim2.fromScale(x, 0.5), band, zindex + 5)
 		Art.gloss(strap, 1, 0.6)
@@ -137,7 +137,7 @@ end
 
 -- A banner for recruits: a shield with crossed swords.
 local function makeShield(parent: Instance, zindex: number, color: Color3): (Frame, Frame)
-	local shield = frame(parent, UDim2.fromOffset(120, 140), UDim2.fromScale(0.5, 0.5), Color3.fromRGB(70, 46, 30), zindex)
+	local shield = frame(parent, UDim2.fromOffset(120, 140), UDim2.fromScale(0.5, 0.5), Color3.fromRGB(41, 49, 66), zindex)
 	local shape = Instance.new("UICorner")
 	shape.CornerRadius = UDim.new(0.35, 0)
 	shape.Parent = shield
@@ -248,7 +248,7 @@ local function playReveal(info)
 	-- The prize card: one prize, or a grid of up to ten (Open 10).
 	local many = type(info.items) == "table" and #info.items > 1
 	local cardSize = if many then UDim2.fromOffset(520, 300) else UDim2.fromOffset(320, 196)
-	local card = frame(stage, cardSize, UDim2.fromScale(0.5, 0.5), Color3.fromRGB(34, 26, 20), Z + 10)
+	local card = frame(stage, cardSize, UDim2.fromScale(0.5, 0.5), Color3.fromRGB(22, 27, 37), Z + 10)
 	Art.corner(card, 12)
 	Art.gloss(card, 1, 0.8)
 	Art.stroke(card, color, 3, 0)
@@ -270,7 +270,7 @@ local function playReveal(info)
 			end
 			local itemRarity = rarityOf(item.rarity or "Common")
 			local column, row = (index - 1) % 5, (index - 1) // 5
-			local cell = frame(card, UDim2.fromOffset(92, 120), UDim2.fromOffset(60 + column * 100, 100 + row * 128), Color3.fromRGB(48, 38, 30), Z + 11)
+			local cell = frame(card, UDim2.fromOffset(92, 120), UDim2.fromOffset(60 + column * 100, 100 + row * 128), Color3.fromRGB(32, 38, 52), Z + 11)
 			Art.corner(cell, 8)
 			Art.stroke(cell, itemRarity.color, 2, 0)
 			prizePicture(cell, item, 72, UDim2.new(0.5, 0, 0, 42), Z + 12)
@@ -291,7 +291,7 @@ local function playReveal(info)
 	name.Text = info.name or ""
 	name.TextScaled = true
 	name.Visible = not many
-	local note = text(card, UDim2.new(1, -20, 0, 32), UDim2.new(0.5, 0, 0, 170), Color3.fromRGB(220, 208, 186), 13, Z + 11)
+	local note = text(card, UDim2.new(1, -20, 0, 32), UDim2.new(0.5, 0, 0, 170), Color3.fromRGB(201, 209, 224), 13, Z + 11)
 	note.Font = Enum.Font.GothamMedium
 	note.TextStrokeTransparency = 1
 	note.Visible = not many
@@ -328,7 +328,7 @@ local function playReveal(info)
 			button.AnchorPoint = Vector2.new(0.5, 0.5)
 			button.Size = UDim2.fromOffset(width, 42)
 			button.Position = UDim2.new(0.5, x, 0.5, y)
-			button.BackgroundColor3 = if choice.count == 0 then Color3.fromRGB(70, 60, 52) elseif choice.count == 1 then Color3.fromRGB(200, 150, 50) else Color3.fromRGB(60, 150, 80)
+			button.BackgroundColor3 = if choice.count == 0 then Color3.fromRGB(50, 60, 79) elseif choice.count == 1 then Color3.fromRGB(200, 150, 50) else Color3.fromRGB(60, 150, 80)
 			button.TextColor3 = Color3.new(1, 1, 1)
 			button.Font = Enum.Font.GothamBold
 			button.TextSize = 16
@@ -425,7 +425,7 @@ function Fx.drop(info)
 	local rarity = rarityOf(info.rarity or "Common")
 	dropCount += 1
 	local lane = dropCount % 3
-	local card = frame(layer, UDim2.fromOffset(250, 52), UDim2.new(0.5, 0, 1, -110 - lane * 58), Color3.fromRGB(34, 26, 20), 30)
+	local card = frame(layer, UDim2.fromOffset(250, 52), UDim2.new(0.5, 0, 1, -110 - lane * 58), Color3.fromRGB(22, 27, 37), 30)
 	Art.corner(card, 10)
 	Art.gloss(card, 1, 0.8)
 	Art.stroke(card, rarity.color, 2, 0)
@@ -466,7 +466,7 @@ function Fx.chestGot(info)
 	local rarity = rarityOf(info.rarity or "Common")
 	dropCount += 1
 	local lane = dropCount % 3
-	local card = frame(layer, UDim2.fromOffset(250, 52), UDim2.new(0.5, 0, 1, -110 - lane * 58), Color3.fromRGB(34, 26, 20), 30)
+	local card = frame(layer, UDim2.fromOffset(250, 52), UDim2.new(0.5, 0, 1, -110 - lane * 58), Color3.fromRGB(22, 27, 37), 30)
 	Art.corner(card, 10)
 	Art.gloss(card, 1, 0.8)
 	Art.stroke(card, rarity.color, 2, 0)

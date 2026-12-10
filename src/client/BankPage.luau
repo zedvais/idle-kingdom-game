@@ -79,7 +79,7 @@ local function buildVault(ui, parent: Instance)
 end
 
 local function balanceCard(ui, parent: Instance, x: number, title: string, color: Color3, glyph: string)
-	local card = ui.makeFrame(parent, UDim2.new(0.3, 0, 0, 110), UDim2.new(x, 0, 0, 236), Color3.fromRGB(22, 18, 14))
+	local card = ui.makeFrame(parent, UDim2.new(0.3, 0, 0, 110), UDim2.new(x, 0, 0, 236), Color3.fromRGB(15, 18, 26))
 	card.BackgroundTransparency = 0.05
 	ui.addCorner(card, 10)
 	ui.art.stroke(card, color, 2, 0.1)
@@ -126,7 +126,7 @@ end
 
 local function buildControls(ui, page: Instance)
 	local colors = ui.colors
-	local panel = ui.makeFrame(page, UDim2.new(1, -10, 0, 196), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 29, 24))
+	local panel = ui.makeFrame(page, UDim2.new(1, -10, 0, 196), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 29, 40))
 	panel.LayoutOrder = 2
 	ui.addCorner(panel, 10)
 	ui.art.stroke(panel, colors.gold, 1.5, 0.4)
@@ -134,7 +134,7 @@ local function buildControls(ui, page: Instance)
 	local box = Instance.new("TextBox")
 	box.Size = UDim2.new(1, -32, 0, 52)
 	box.Position = UDim2.fromOffset(16, 14)
-	box.BackgroundColor3 = Color3.fromRGB(20, 17, 14)
+	box.BackgroundColor3 = Color3.fromRGB(14, 17, 24)
 	box.TextColor3 = colors.text
 	box.PlaceholderText = "Amount, like 5000 or 2.5m"
 	box.PlaceholderColor3 = colors.dim
@@ -148,7 +148,7 @@ local function buildControls(ui, page: Instance)
 	w.box = box
 
 	local function quick(text: string, x: UDim, y: number, width: number, source: string, share: number)
-		local button = ui.makeButton(panel, UDim2.new(0, width, 0, 34), UDim2.new(x.Scale, x.Offset, 0, y), Color3.fromRGB(50, 42, 34))
+		local button = ui.makeButton(panel, UDim2.new(0, width, 0, 34), UDim2.new(x.Scale, x.Offset, 0, y), Color3.fromRGB(35, 42, 56))
 		button.Text = text
 		button.TextSize = 14
 		button.Font = Enum.Font.GothamBlack
@@ -200,7 +200,7 @@ function BankPage.build(ui)
 	ui.art.stroke(scene, colors.gold, 2, 0.2)
 	local gradient = Instance.new("UIGradient")
 	gradient.Rotation = 90
-	gradient.Color = ColorSequence.new(Color3.fromRGB(70, 56, 40), Color3.fromRGB(26, 20, 14))
+	gradient.Color = ColorSequence.new(Color3.fromRGB(47, 56, 74), Color3.fromRGB(17, 20, 29))
 	gradient.Parent = scene
 	ui.art.grain(scene)
 	w.scene = scene
@@ -209,7 +209,7 @@ function BankPage.build(ui)
 	w.bank = balanceCard(ui, scene, 0.66, "BANKED (SAFE)", BLUE, "\u{1F3E6}")
 	w.fee = ui.makeText(scene, UDim2.new(0.3, 0, 0, 26), UDim2.new(0.35, 0, 0, 300), colors.text, 14)
 	w.fee.BackgroundTransparency = 0.1
-	w.fee.BackgroundColor3 = Color3.fromRGB(22, 18, 14)
+	w.fee.BackgroundColor3 = Color3.fromRGB(15, 18, 26)
 	w.fee.Font = Enum.Font.GothamBlack
 	w.fee.TextXAlignment = Enum.TextXAlignment.Center
 	w.fee.RichText = true

@@ -33,9 +33,9 @@ local Landmarks = require(script.Parent:WaitForChild("Landmarks"))
 
 local RealmPage = {}
 
-local DARK = Color3.fromRGB(26, 24, 22)
-local PANEL = Color3.fromRGB(36, 33, 30)
-local LINE = Color3.fromRGB(70, 62, 50)
+local DARK = Color3.fromRGB(19, 23, 33)
+local PANEL = Color3.fromRGB(27, 32, 44)
+local LINE = Color3.fromRGB(50, 61, 80)
 local GOLD = Color3.fromRGB(240, 196, 80)
 local GREEN_TEXT = "#6ED26E"
 local PARCHMENT = Color3.fromRGB(196, 170, 120)
@@ -133,7 +133,7 @@ end
 
 local function setOutline(button: TextButton, label: string, usable: boolean, color: Color3?)
 	button.Text = label
-	local tint = if usable then (color or GOLD) else Color3.fromRGB(110, 104, 96)
+	local tint = if usable then (color or GOLD) else Color3.fromRGB(84, 101, 131)
 	button.TextColor3 = tint
 	local stroke = button:FindFirstChildOfClass("UIStroke")
 	if stroke then
@@ -325,7 +325,7 @@ local function buildMap(ui, page: Instance)
 	w.regionName.TextXAlignment = Enum.TextXAlignment.Center
 	w.regionName.TextScaled = true
 	w.regionName.ZIndex = 602
-	w.regionTier = text(ui, middle, UDim2.new(1, -50, 0, 18), UDim2.fromOffset(44, 34), Color3.fromRGB(200, 190, 170), 12)
+	w.regionTier = text(ui, middle, UDim2.new(1, -50, 0, 18), UDim2.fromOffset(44, 34), Color3.fromRGB(183, 191, 204), 12)
 	w.regionTier.TextXAlignment = Enum.TextXAlignment.Center
 	w.regionTier.ZIndex = 602
 	local right = outlineButton(ui, selector, UDim2.fromOffset(64, 58), UDim2.fromOffset(312, 4))
@@ -510,16 +510,16 @@ end
 local function block(ui, parent: Instance, order: number, height: number, title: string)
 	local frame = dark(ui, parent, UDim2.new(1, 0, 0, height), UDim2.fromOffset(0, 0))
 	frame.LayoutOrder = order
-	local head = text(ui, frame, UDim2.new(1, -24, 0, 22), UDim2.fromOffset(14, 8), Color3.fromRGB(200, 190, 175), 15)
+	local head = text(ui, frame, UDim2.new(1, -24, 0, 22), UDim2.fromOffset(14, 8), Color3.fromRGB(184, 191, 205), 15)
 	head.Text = title
 	local big = text(ui, frame, UDim2.new(1, -24, 0, 36), UDim2.fromOffset(14, 32), Color3.new(1, 1, 1), 28, Enum.Font.Gotham)
-	local note = text(ui, frame, UDim2.new(1, -24, 0, 34), UDim2.fromOffset(14, 70), Color3.fromRGB(170, 160, 145), 13, Enum.Font.GothamMedium)
+	local note = text(ui, frame, UDim2.new(1, -24, 0, 34), UDim2.fromOffset(14, 70), Color3.fromRGB(155, 161, 173), 13, Enum.Font.GothamMedium)
 	note.TextYAlignment = Enum.TextYAlignment.Top
 	return { frame = frame, head = head, big = big, note = note }
 end
 
 local function listRow(ui, parent: Instance, order: number, height: number, withButton: boolean)
-	local row = dark(ui, parent, UDim2.new(1, 0, 0, height), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 38, 30))
+	local row = dark(ui, parent, UDim2.new(1, 0, 0, height), UDim2.fromOffset(0, 0), Color3.fromRGB(31, 37, 50))
 	row.LayoutOrder = order
 	local label = text(ui, row, UDim2.new(1, if withButton then -150 else -24, 1, 0), UDim2.fromOffset(12, 0), Color3.new(1, 1, 1), 14, Enum.Font.GothamBold)
 	label.TextTruncate = Enum.TextTruncate.AtEnd
@@ -547,8 +547,8 @@ local function buildPopup(ui)
 	pop.picture = ui.makeFrame(picture, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(0, 0, 0))
 	pop.picture.BackgroundTransparency = 1
 	pop.picture.ZIndex = 400
-	pop.region = text(ui, header, UDim2.new(1, -520, 0, 34), UDim2.fromOffset(144, 10), Color3.fromRGB(200, 196, 190), 26)
-	pop.held = text(ui, header, UDim2.new(1, -520, 0, 26), UDim2.fromOffset(144, 48), Color3.fromRGB(200, 196, 190), 18)
+	pop.region = text(ui, header, UDim2.new(1, -520, 0, 34), UDim2.fromOffset(144, 10), Color3.fromRGB(189, 197, 210), 26)
+	pop.held = text(ui, header, UDim2.new(1, -520, 0, 26), UDim2.fromOffset(144, 48), Color3.fromRGB(189, 197, 210), 18)
 	pop.flags = text(ui, header, UDim2.new(1, -520, 0, 18), UDim2.fromOffset(144, 74), Color3.fromRGB(255, 220, 190), 12, Enum.Font.GothamBold)
 	pop.surrender = outlineButton(ui, header, UDim2.fromOffset(170, 40), UDim2.new(1, -360, 0, 10), Kit.RED)
 	pop.surrender.TextSize = 16
@@ -631,7 +631,7 @@ local function buildPopup(ui)
 		stationing = not stationing
 		ui.redraw()
 	end)
-	pop.garrisonEmpty = text(ui, rightColumn, UDim2.new(1, 0, 0, 30), UDim2.fromOffset(0, 0), Color3.fromRGB(180, 172, 160), 17, Enum.Font.GothamMedium)
+	pop.garrisonEmpty = text(ui, rightColumn, UDim2.new(1, 0, 0, 30), UDim2.fromOffset(0, 0), Color3.fromRGB(166, 173, 185), 17, Enum.Font.GothamMedium)
 	pop.garrisonEmpty.LayoutOrder = 2
 	pop.mineRows = {}
 	for index = 1, ROWS do
@@ -676,11 +676,11 @@ local function buildPopup(ui)
 		pop.bodies[key] = frame
 		local card = dark(ui, frame, UDim2.new(1, 0, 0, 250), UDim2.fromOffset(0, 0))
 		card.LayoutOrder = 1
-		local head = text(ui, card, UDim2.new(1, -28, 0, 24), UDim2.fromOffset(14, 12), Color3.fromRGB(200, 190, 175), 16)
+		local head = text(ui, card, UDim2.new(1, -28, 0, 24), UDim2.fromOffset(14, 12), Color3.fromRGB(184, 191, 205), 16)
 		local big = text(ui, card, UDim2.new(1, -28, 0, 40), UDim2.fromOffset(14, 40), Color3.new(1, 1, 1), 30, Enum.Font.Gotham)
 		local bar = Kit.bar(ui, card, UDim2.new(1, -28, 0, 34), UDim2.fromOffset(14, 88), Color3.fromRGB(190, 80, 70))
 		bar.text.TextSize = 18
-		local note = text(ui, card, UDim2.new(1, -28, 0, 56), UDim2.fromOffset(14, 128), Color3.fromRGB(180, 170, 155), 15, Enum.Font.GothamMedium)
+		local note = text(ui, card, UDim2.new(1, -28, 0, 56), UDim2.fromOffset(14, 128), Color3.fromRGB(164, 171, 183), 15, Enum.Font.GothamMedium)
 		note.TextYAlignment = Enum.TextYAlignment.Top
 		local button = outlineButton(ui, card, UDim2.new(1, -28, 0, 52), UDim2.new(0, 14, 1, -64), Kit.RED)
 		button.TextSize = 22
@@ -716,7 +716,7 @@ local function buildPopup(ui)
 		end
 	end)
 	pop.residentCard.note.Size = UDim2.new(1, -28, 0, 70)
-	pop.residentNames = text(ui, residents, UDim2.new(1, 0, 0, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(180, 170, 155), 14, Enum.Font.GothamMedium)
+	pop.residentNames = text(ui, residents, UDim2.new(1, 0, 0, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(164, 171, 183), 14, Enum.Font.GothamMedium)
 	pop.residentNames.AutomaticSize = Enum.AutomaticSize.Y
 	pop.residentNames.LayoutOrder = 2
 
@@ -840,24 +840,24 @@ local function buildPopup(ui)
 		local scale = Instance.new("UIScale")
 		scale.Name = "Pop"
 		scale.Parent = card
-		local picture = dark(ui, card, UDim2.fromOffset(110, 110), UDim2.fromOffset(12, 12), Color3.fromRGB(18, 16, 14))
+		local picture = dark(ui, card, UDim2.fromOffset(110, 110), UDim2.fromOffset(12, 12), Color3.fromRGB(13, 16, 23))
 		local glyph = text(ui, picture, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(1, 1, 1), 60)
 		glyph.TextXAlignment = Enum.TextXAlignment.Center
 		glyph.Text = FORT_GLYPHS[fort.key]
 		local name = text(ui, card, UDim2.new(1, -230, 0, 32), UDim2.fromOffset(134, 10), Color3.new(1, 1, 1), 26, ui.art.Fonts.heading)
 		local pips = {}
 		for pip = 1, SocialConfig.FortMax do
-			pips[pip] = ui.makeFrame(card, UDim2.fromOffset(16, 16), UDim2.new(1, -106 + (pip - 1) * 19, 0, 16), Color3.fromRGB(60, 56, 52))
+			pips[pip] = ui.makeFrame(card, UDim2.fromOffset(16, 16), UDim2.new(1, -106 + (pip - 1) * 19, 0, 16), Color3.fromRGB(45, 54, 72))
 		end
-		local nowHead = text(ui, card, UDim2.new(0.5, -80, 0, 18), UDim2.fromOffset(134, 46), Color3.fromRGB(170, 160, 145), 12)
+		local nowHead = text(ui, card, UDim2.new(0.5, -80, 0, 18), UDim2.fromOffset(134, 46), Color3.fromRGB(155, 161, 173), 12)
 		nowHead.Text = string.upper(fort.about)
 		local nowValue = text(ui, card, UDim2.new(0.5, -80, 0, 26), UDim2.fromOffset(134, 64), Color3.new(1, 1, 1), 18, Enum.Font.GothamBold)
-		local nextHead = text(ui, card, UDim2.new(0.5, -60, 0, 18), UDim2.new(0.5, 60, 0, 46), Color3.fromRGB(170, 160, 145), 12)
+		local nextHead = text(ui, card, UDim2.new(0.5, -60, 0, 18), UDim2.new(0.5, 60, 0, 46), Color3.fromRGB(155, 161, 173), 12)
 		local nextValue = text(ui, card, UDim2.new(0.5, -60, 0, 26), UDim2.new(0.5, 60, 0, 64), Color3.new(1, 1, 1), 18, Enum.Font.GothamBold)
-		local goldLabel = text(ui, card, UDim2.new(1, -146, 0, 18), UDim2.fromOffset(134, 98), Color3.fromRGB(200, 190, 175), 13)
+		local goldLabel = text(ui, card, UDim2.new(1, -146, 0, 18), UDim2.fromOffset(134, 98), Color3.fromRGB(184, 191, 205), 13)
 		local goldBar = Kit.bar(ui, card, UDim2.new(1, -146, 0, 8), UDim2.fromOffset(134, 118), GOLD)
 		goldBar.text.Visible = false
-		local energyLabel = text(ui, card, UDim2.new(1, -146, 0, 18), UDim2.fromOffset(134, 132), Color3.fromRGB(200, 190, 175), 13)
+		local energyLabel = text(ui, card, UDim2.new(1, -146, 0, 18), UDim2.fromOffset(134, 132), Color3.fromRGB(184, 191, 205), 13)
 		local energyBar = Kit.bar(ui, card, UDim2.new(1, -146, 0, 8), UDim2.fromOffset(134, 152), Color3.fromRGB(230, 150, 60))
 		energyBar.text.Visible = false
 		local giveGold = outlineButton(ui, card, UDim2.new(0.5, -18, 0, 42), UDim2.new(0, 12, 1, -54))
@@ -887,7 +887,7 @@ local function buildPopup(ui)
 	for index = 1, SocialConfig.HistoryKept do
 		pop.historyRows[index] = listRow(ui, history, index, 40, false)
 	end
-	pop.noHistory = text(ui, history, UDim2.new(1, 0, 0, 30), UDim2.fromOffset(0, 0), Color3.fromRGB(180, 170, 155), 16, Enum.Font.GothamMedium)
+	pop.noHistory = text(ui, history, UDim2.new(1, 0, 0, 30), UDim2.fromOffset(0, 0), Color3.fromRGB(164, 171, 183), 16, Enum.Font.GothamMedium)
 	pop.noHistory.LayoutOrder = 0
 	pop.noHistory.Text = "Nothing has happened here yet."
 end
@@ -968,7 +968,7 @@ local function drawPopup(state, ui)
 
 	for key, entry in pop.tabs do
 		local on = key == tab
-		entry.button.TextColor3 = if on then Color3.new(1, 1, 1) else Color3.fromRGB(170, 160, 145)
+		entry.button.TextColor3 = if on then Color3.new(1, 1, 1) else Color3.fromRGB(155, 161, 173)
 		entry.underline.Visible = on
 	end
 	for key, frame in pop.bodies do
@@ -1122,8 +1122,8 @@ local function drawPopup(state, ui)
 	pop.residentNames.Text = if #names > 0 then `Residents: {table.concat(names, ", ")}{if info.residents > #names then ` and {info.residents - #names} more` else ""}` else "Nobody lives here yet."
 	pop.rules.Visible = mine and realm.officer
 	for mode, button in pop.modes do
-		setOutline(button, button.Text, true, if mode == policy.mode then GOLD else Color3.fromRGB(150, 140, 125))
-		button.BackgroundColor3 = if mode == policy.mode then Color3.fromRGB(60, 50, 26) else DARK
+		setOutline(button, button.Text, true, if mode == policy.mode then GOLD else Color3.fromRGB(136, 141, 151))
+		button.BackgroundColor3 = if mode == policy.mode then Color3.fromRGB(40, 48, 64) else DARK
 	end
 	pop.levelRule.Text = `Level needed: <font color="#F0C450">{policy.level or 0}+</font>`
 	pop.rentRule.Text = `Rent every 2 hours: <font color="#F0C450">{Format.short(policy.rent or 0)}</font> gold <font color="#B2A690">(most {Format.short(SocialConfig.rentMax(territory.tier))}, paid to your guild as guild experience)</font>`
@@ -1149,7 +1149,7 @@ local function drawPopup(state, ui)
 		local maxed = level >= SocialConfig.FortMax
 		part.name.Text = tier.forts[index]
 		for pip, dot in part.pips do
-			dot.BackgroundColor3 = if pip <= level then GOLD else Color3.fromRGB(60, 56, 52)
+			dot.BackgroundColor3 = if pip <= level then GOLD else Color3.fromRGB(45, 54, 72)
 		end
 		part.nowValue.Text = if level == 0 and fort.key == "walls" then "Base walls" else fortEffect(territory, fort.key, level)
 		part.nextHead.Text = if maxed then "FULLY BUILT" else `AT LEVEL {level + 1}`
@@ -1193,35 +1193,35 @@ function RealmPage.build(ui)
 	local page = ui.pages["Realm Map"]
 
 	-- top bar: TERRITORIES ?  TOP GUILDS #1 #2 #3   STIPEND
-	local top = ui.makeFrame(page, UDim2.new(1, -10, 0, 70), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 38, 26))
+	local top = ui.makeFrame(page, UDim2.new(1, -10, 0, 70), UDim2.fromOffset(0, 0), Color3.fromRGB(31, 37, 50))
 	top.LayoutOrder = 1
 	ui.addCorner(top, 4)
-	ui.art.stroke(top, Color3.fromRGB(110, 90, 50), 2, 0)
+	ui.art.stroke(top, Color3.fromRGB(73, 88, 115), 2, 0)
 	local title = text(ui, top, UDim2.fromOffset(230, 70), UDim2.fromOffset(16, 0), GOLD, 34, ui.art.Fonts.title)
 	title.Text = "TERRITORIES"
-	local help = ui.makeButton(top, UDim2.fromOffset(34, 40), UDim2.fromOffset(246, 15), Color3.fromRGB(44, 38, 26))
+	local help = ui.makeButton(top, UDim2.fromOffset(34, 40), UDim2.fromOffset(246, 15), Color3.fromRGB(31, 37, 50))
 	help.BackgroundTransparency = 1
 	help.Text = "?"
 	help.TextSize = 30
 	help.Font = Enum.Font.GothamBlack
-	help.TextColor3 = Color3.fromRGB(180, 170, 150)
+	help.TextColor3 = Color3.fromRGB(164, 171, 183)
 	help.Activated:Connect(function()
 		ui.openModal("RealmBonuses", "Territories")
 	end)
-	local topLabel = text(ui, top, UDim2.fromOffset(140, 70), UDim2.fromOffset(290, 0), Color3.fromRGB(190, 180, 160), 16)
+	local topLabel = text(ui, top, UDim2.fromOffset(140, 70), UDim2.fromOffset(290, 0), Color3.fromRGB(173, 181, 193), 16)
 	topLabel.Text = "TOP GUILDS"
 	w.top = {}
 	for place = 1, 3 do
-		local chip = outlineButton(ui, top, UDim2.fromOffset(210, 54), UDim2.fromOffset(420 + (place - 1) * 220, 8), if place == 1 then GOLD else Color3.fromRGB(150, 140, 120))
+		local chip = outlineButton(ui, top, UDim2.fromOffset(210, 54), UDim2.fromOffset(420 + (place - 1) * 220, 8), if place == 1 then GOLD else Color3.fromRGB(135, 141, 151))
 		chip.Text = ""
 		chip.AutoButtonColor = false
 		local rank = text(ui, chip, UDim2.fromOffset(48, 54), UDim2.fromOffset(6, 0), if place == 1 then GOLD else Color3.new(1, 1, 1), 26, ui.art.Fonts.title)
 		rank.Text = `#{place}`
-		local swatch = ui.makeFrame(chip, UDim2.fromOffset(30, 30), UDim2.fromOffset(54, 12), Color3.fromRGB(60, 56, 52))
+		local swatch = ui.makeFrame(chip, UDim2.fromOffset(30, 30), UDim2.fromOffset(54, 12), Color3.fromRGB(45, 54, 72))
 		ui.addCorner(swatch, 4)
 		local name = text(ui, chip, UDim2.new(1, -96, 0, 24), UDim2.fromOffset(92, 6), Color3.new(1, 1, 1), 15)
 		name.TextTruncate = Enum.TextTruncate.AtEnd
-		local score = text(ui, chip, UDim2.new(1, -96, 0, 18), UDim2.fromOffset(92, 30), Color3.fromRGB(170, 160, 145), 12)
+		local score = text(ui, chip, UDim2.new(1, -96, 0, 18), UDim2.fromOffset(92, 30), Color3.fromRGB(155, 161, 173), 12)
 		w.top[place] = { chip = chip, swatch = swatch, name = name, score = score }
 	end
 	w.stipend = text(ui, top, UDim2.new(1, -1110, 1, 0), UDim2.fromOffset(1090, 0), GOLD, 14)
@@ -1231,14 +1231,14 @@ function RealmPage.build(ui)
 	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 56), UDim2.fromOffset(0, 0), Color3.new(0, 0, 0))
 	bar.BackgroundTransparency = 1
 	bar.LayoutOrder = 2
-	local list = ui.makeButton(bar, UDim2.fromOffset(200, 50), UDim2.fromOffset(0, 3), Color3.fromRGB(58, 56, 54))
+	local list = ui.makeButton(bar, UDim2.fromOffset(200, 50), UDim2.fromOffset(0, 3), Color3.fromRGB(45, 54, 72))
 	list.Font = Enum.Font.GothamBlack
 	list.TextSize = 20
 	list.Text = "TERRITORIES  \u{25BE}"
 	list.Activated:Connect(function()
 		ui.openModal("RealmList", "Territories")
 	end)
-	w.mine = ui.makeButton(bar, UDim2.fromOffset(160, 50), UDim2.fromOffset(208, 3), Color3.fromRGB(58, 56, 54))
+	w.mine = ui.makeButton(bar, UDim2.fromOffset(160, 50), UDim2.fromOffset(208, 3), Color3.fromRGB(45, 54, 72))
 	w.mine.Font = Enum.Font.GothamBlack
 	w.mine.TextSize = 20
 	w.mine.Text = "MY GUILD"
@@ -1246,8 +1246,8 @@ function RealmPage.build(ui)
 		onlyMine = not onlyMine
 		ui.redraw()
 	end)
-	w.holds = text(ui, bar, UDim2.new(1, -620, 1, 0), UDim2.fromOffset(384, 0), Color3.fromRGB(200, 190, 175), 20)
-	local bonuses = ui.makeButton(bar, UDim2.fromOffset(220, 50), UDim2.new(1, -220, 0, 3), Color3.fromRGB(58, 56, 54))
+	w.holds = text(ui, bar, UDim2.new(1, -620, 1, 0), UDim2.fromOffset(384, 0), Color3.fromRGB(184, 191, 205), 20)
+	local bonuses = ui.makeButton(bar, UDim2.fromOffset(220, 50), UDim2.new(1, -220, 0, 3), Color3.fromRGB(45, 54, 72))
 	bonuses.Font = Enum.Font.GothamBlack
 	bonuses.TextSize = 20
 	bonuses.Text = "ALL BONUSES  \u{25BE}"
@@ -1257,7 +1257,7 @@ function RealmPage.build(ui)
 
 	buildMap(ui, page)
 
-	w.footer = text(ui, page, UDim2.new(1, -10, 0, 30), UDim2.fromOffset(0, 0), Color3.fromRGB(180, 170, 155), 13, Enum.Font.GothamBold)
+	w.footer = text(ui, page, UDim2.new(1, -10, 0, 30), UDim2.fromOffset(0, 0), Color3.fromRGB(164, 171, 183), 13, Enum.Font.GothamBold)
 	w.footer.LayoutOrder = 4
 
 	-- bonuses + help window
@@ -1332,14 +1332,14 @@ function RealmPage.draw(state, ui)
 			chip.name.Text = `[{entry.tag}] {string.upper(entry.name)}`
 			chip.score.Text = `SCORE {entry.score}  \u{2022}  {entry.held} HELD`
 		else
-			chip.swatch.BackgroundColor3 = Color3.fromRGB(60, 56, 52)
+			chip.swatch.BackgroundColor3 = Color3.fromRGB(45, 54, 72)
 			chip.name.Text = "\u{2014}"
 			chip.score.Text = "NOBODY YET"
 		end
 	end
 	w.stipend.Text = if realm.stipendNext > 0 then `STIPEND IN {hms(realm.stipendIn)}\n<font color="{GREEN_TEXT}">+{Format.short(realm.stipendNext)} GOLD</font>` else ""
 	w.holds.Text = if guildId == "" then "JOIN A GUILD TO CLAIM TERRITORIES" else `YOUR GUILD HOLDS <font color="#FFFFFF">{realm.held}</font> OF {#SocialConfig.Territories} TERRITORIES  <font color="#B2A690">(MOST {realm.maxHeld})</font>`
-	w.mine.BackgroundColor3 = if onlyMine then Color3.fromRGB(120, 96, 40) else Color3.fromRGB(58, 56, 54)
+	w.mine.BackgroundColor3 = if onlyMine then Color3.fromRGB(120, 96, 40) else Color3.fromRGB(45, 54, 72)
 
 	drawMap(state)
 

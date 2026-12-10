@@ -38,7 +38,7 @@ local function buildCard(ui, list: Instance, index: number)
 	ui.addCorner(card, 10)
 	local stroke = ui.art.stroke(card, ui.colors.dim, 1.5, 0.3)
 	local ribbon = ui.makeFrame(card, UDim2.new(0, 8, 1, 0), UDim2.fromOffset(0, 0), ui.colors.dim)
-	local disc, glyph = Kit.badge(ui, card, "\u{2694}\u{FE0F}", 56, UDim2.fromOffset(20, 14), Color3.fromRGB(70, 56, 40))
+	local disc, glyph = Kit.badge(ui, card, "\u{2694}\u{FE0F}", 56, UDim2.fromOffset(20, 14), Color3.fromRGB(47, 56, 74))
 	local tag = ui.makeText(card, UDim2.fromOffset(96, 22), UDim2.fromOffset(88, 12), Color3.new(1, 1, 1), 12)
 	tag.BackgroundTransparency = 0
 	tag.Font = Enum.Font.GothamBlack
