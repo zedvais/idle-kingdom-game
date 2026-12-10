@@ -14,7 +14,7 @@ local Format = require(Shared:WaitForChild("Format"))
 local MenuPopups = {}
 
 local GREEN = Color3.fromRGB(90, 200, 100)
-local OFF = Color3.fromRGB(70, 62, 54)
+local OFF = Color3.fromRGB(51, 61, 80)
 local MAX_TITLES = 24
 
 -- Newest first. Shown in Updates.
@@ -89,7 +89,7 @@ local function section(ui, page: Instance, title: string)
 end
 
 local function panel(ui, page: Instance, height: number): Frame
-	local frame = ui.makeFrame(page, UDim2.new(1, -10, 0, height), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 26, 22))
+	local frame = ui.makeFrame(page, UDim2.new(1, -10, 0, height), UDim2.fromOffset(0, 0), Color3.fromRGB(21, 26, 36))
 	frame.LayoutOrder = ui.nextOrder()
 	ui.addCorner(frame, 8)
 	ui.art.stroke(frame, ui.colors.dim, 1, 0.5)
@@ -259,7 +259,7 @@ local function buildStats(ui)
 	layout.Parent = grid
 	w.tiles = {}
 	for index, tile in TILES do
-		local card = ui.makeFrame(grid, UDim2.fromOffset(100, 66), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 26, 22))
+		local card = ui.makeFrame(grid, UDim2.fromOffset(100, 66), UDim2.fromOffset(0, 0), Color3.fromRGB(21, 26, 36))
 		card.LayoutOrder = index
 		ui.addCorner(card, 8)
 		ui.art.stroke(card, colors.dim, 1, 0.5)
@@ -342,7 +342,7 @@ local function buildUpdates(ui)
 	local page = ui.pages.Updates
 	local colors = ui.colors
 	for index, entry in UPDATES do
-		local card = ui.makeFrame(page, UDim2.new(1, -10, 0, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 26, 22))
+		local card = ui.makeFrame(page, UDim2.new(1, -10, 0, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(21, 26, 36))
 		card.LayoutOrder = ui.nextOrder()
 		card.AutomaticSize = Enum.AutomaticSize.Y
 		ui.addCorner(card, 8)

@@ -63,7 +63,7 @@ end
 
 local function buildHeader(ui, page: Instance)
 	local colors = ui.colors
-	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 64), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 64), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	bar.LayoutOrder = -20
 	ui.addCorner(bar, 6)
 	ui.art.stroke(bar, colors.gold, 1.5, 0.3)
@@ -74,7 +74,7 @@ local function buildHeader(ui, page: Instance)
 	local box = Instance.new("TextBox")
 	box.Size = UDim2.new(0.4, -120, 0, 44)
 	box.Position = UDim2.fromOffset(210, 10)
-	box.BackgroundColor3 = Color3.fromRGB(24, 20, 16)
+	box.BackgroundColor3 = Color3.fromRGB(17, 20, 28)
 	box.TextColor3 = colors.text
 	box.PlaceholderText = "Search items"
 	box.PlaceholderColor3 = colors.dim
@@ -103,7 +103,7 @@ local function buildHeader(ui, page: Instance)
 		InventoryPage.draw(latest, ui)
 	end)
 
-	w.warband = ui.makeButton(bar, UDim2.new(0.3, -20, 0, 44), UDim2.new(0.4, 100, 0, 10), Color3.fromRGB(30, 24, 16))
+	w.warband = ui.makeButton(bar, UDim2.new(0.3, -20, 0, 44), UDim2.new(0.4, 100, 0, 10), Color3.fromRGB(20, 24, 33))
 	w.warband.TextSize = 18
 	w.warband.Font = Enum.Font.GothamBlack
 	w.warband.TextColor3 = colors.gold
@@ -113,7 +113,7 @@ local function buildHeader(ui, page: Instance)
 	end)
 	w.count = ui.makeText(bar, UDim2.new(0.3, -100, 0, 44), UDim2.new(0.7, 90, 0, 10), colors.text, 18)
 	w.count.BackgroundTransparency = 0
-	w.count.BackgroundColor3 = Color3.fromRGB(24, 20, 16)
+	w.count.BackgroundColor3 = Color3.fromRGB(17, 20, 28)
 	w.count.Font = Enum.Font.GothamBlack
 	w.count.TextXAlignment = Enum.TextXAlignment.Center
 	ui.addCorner(w.count, 6)
@@ -128,7 +128,7 @@ local function buildTabs(ui, page: Instance)
 	local share = 1 / (#TABS + 1.4)
 	w.tabs = {}
 	for index, info in TABS do
-		local button = ui.makeButton(row, UDim2.new(share, -6, 1, 0), UDim2.new(share * (index - 1), 0, 0, 0), Color3.fromRGB(40, 34, 28))
+		local button = ui.makeButton(row, UDim2.new(share, -6, 1, 0), UDim2.new(share * (index - 1), 0, 0, 0), Color3.fromRGB(28, 34, 46))
 		button.TextSize = 14
 		button.Font = Enum.Font.GothamBlack
 		button.Text = info[2]
@@ -140,7 +140,7 @@ local function buildTabs(ui, page: Instance)
 		end)
 	end
 	-- Rarity drop-down.
-	local drop = ui.makeButton(row, UDim2.new(share * 1.4, -4, 1, 0), UDim2.new(share * #TABS, 0, 0, 0), Color3.fromRGB(30, 24, 16))
+	local drop = ui.makeButton(row, UDim2.new(share * 1.4, -4, 1, 0), UDim2.new(share * #TABS, 0, 0, 0), Color3.fromRGB(20, 24, 33))
 	drop.TextSize = 14
 	drop.Font = Enum.Font.GothamBlack
 	drop.TextColor3 = colors.text
@@ -152,7 +152,7 @@ local function buildTabs(ui, page: Instance)
 		arm.Rotation = if side == 0 then 45 else -45
 		ui.addCorner(arm, 2)
 	end
-	local list = ui.makeFrame(drop, UDim2.new(1, 0, 0, 0), UDim2.new(0, 0, 1, 6), Color3.fromRGB(26, 22, 18))
+	local list = ui.makeFrame(drop, UDim2.new(1, 0, 0, 0), UDim2.new(0, 0, 1, 6), Color3.fromRGB(18, 22, 31))
 	list.AutomaticSize = Enum.AutomaticSize.Y
 	list.Visible = false
 	list.ZIndex = 700
@@ -163,7 +163,7 @@ local function buildTabs(ui, page: Instance)
 	layout.Parent = list
 	for rank = 0, #GameConfig.Rarities do
 		local rarity = GameConfig.Rarities[rank]
-		local option = ui.makeButton(list, UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 0), Color3.fromRGB(26, 22, 18))
+		local option = ui.makeButton(list, UDim2.new(1, 0, 0, 40), UDim2.fromOffset(0, 0), Color3.fromRGB(18, 22, 31))
 		option.BackgroundTransparency = 1
 		option.LayoutOrder = rank
 		option.ZIndex = 701
@@ -198,13 +198,13 @@ end
 
 local function makeCard(ui, index: number)
 	local colors = ui.colors
-	local card = ui.makeFrame(w.grid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 27, 24))
+	local card = ui.makeFrame(w.grid, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 26, 37))
 	card.LayoutOrder = index
 	ui.addCorner(card, 6)
 	local stroke = ui.art.stroke(card, colors.gold, 2.5, 0)
 	local slot = ui.makeText(card, UDim2.new(1, -24, 0, 22), UDim2.fromOffset(16, 10), colors.dim, 14)
 	slot.Font = Enum.Font.GothamBlack
-	local pictureBack = ui.makeFrame(card, UDim2.new(1, -24, 0, 140), UDim2.fromOffset(12, 34), Color3.fromRGB(22, 20, 18))
+	local pictureBack = ui.makeFrame(card, UDim2.new(1, -24, 0, 140), UDim2.fromOffset(12, 34), Color3.fromRGB(16, 20, 28))
 	ui.addCorner(pictureBack, 4)
 	local picture = ui.makeFrame(pictureBack, UDim2.fromOffset(130, 130), UDim2.new(0.5, -65, 0, 5), Color3.new(0, 0, 0))
 	picture.BackgroundTransparency = 1
@@ -213,7 +213,7 @@ local function makeCard(ui, index: number)
 	count.TextXAlignment = Enum.TextXAlignment.Right
 	count.TextStrokeTransparency = 0.2
 	count.ZIndex = 420
-	local worn = ui.makeText(pictureBack, UDim2.fromOffset(110, 22), UDim2.fromOffset(6, 6), Color3.fromRGB(30, 20, 6), 11)
+	local worn = ui.makeText(pictureBack, UDim2.fromOffset(110, 22), UDim2.fromOffset(6, 6), Color3.fromRGB(17, 21, 29), 11)
 	worn.BackgroundTransparency = 0
 	worn.BackgroundColor3 = colors.gold
 	worn.Font = Enum.Font.GothamBlack
@@ -227,7 +227,7 @@ local function makeCard(ui, index: number)
 	local stats = ui.makeText(card, UDim2.new(1, -20, 0, 22), UDim2.fromOffset(10, 228), GREEN, 15)
 	stats.Font = Enum.Font.GothamBold
 	stats.TextXAlignment = Enum.TextXAlignment.Center
-	local band = ui.makeText(card, UDim2.new(1, -24, 0, 32), UDim2.new(0, 12, 1, -42), Color3.fromRGB(30, 20, 10), 16)
+	local band = ui.makeText(card, UDim2.new(1, -24, 0, 32), UDim2.new(0, 12, 1, -42), Color3.fromRGB(17, 21, 30), 16)
 	band.BackgroundTransparency = 0
 	band.Font = Enum.Font.GothamBlack
 	band.TextXAlignment = Enum.TextXAlignment.Center
@@ -251,7 +251,7 @@ local function buildSets(ui, page: Instance)
 	local colors = ui.colors
 	w.sets = grid(ui, page, 2, 150, 2)
 	for index, set in GameConfig.GearSets do
-		local card = ui.makeFrame(w.sets, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 27, 24))
+		local card = ui.makeFrame(w.sets, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 26, 37))
 		card.LayoutOrder = index
 		ui.addCorner(card, 6)
 		local stroke = ui.art.stroke(card, colors.dim, 2, 0.2)
@@ -263,7 +263,7 @@ local function buildSets(ui, page: Instance)
 		note.Text = `Full set: {perkText(set.perk)}`
 		local pieces = {}
 		for slotIndex, slot in GameConfig.GearSlots do
-			local tile = ui.makeFrame(card, UDim2.fromOffset(76, 76), UDim2.fromOffset(14 + (slotIndex - 1) * 84, 60), Color3.fromRGB(22, 20, 18))
+			local tile = ui.makeFrame(card, UDim2.fromOffset(76, 76), UDim2.fromOffset(14 + (slotIndex - 1) * 84, 60), Color3.fromRGB(16, 20, 28))
 			ui.addCorner(tile, 6)
 			local art = ui.makeFrame(tile, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(0, 0, 0))
 			art.BackgroundTransparency = 1
@@ -280,7 +280,7 @@ local function buildTrophies(ui, page: Instance)
 	local colors = ui.colors
 	w.trophies = grid(ui, page, 3, 130, 3)
 	for index, trophy in GameConfig.Trophies do
-		local card = ui.makeFrame(w.trophies, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 27, 24))
+		local card = ui.makeFrame(w.trophies, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 26, 37))
 		card.LayoutOrder = index
 		ui.addCorner(card, 6)
 		local stroke = ui.art.stroke(card, colors.dim, 2, 0.2)
@@ -296,7 +296,7 @@ local function buildTrophies(ui, page: Instance)
 		local bonus = ui.makeText(card, UDim2.new(1, -20, 0, 18), UDim2.fromOffset(10, 76), GREEN, 13)
 		bonus.Font = Enum.Font.GothamBold
 		bonus.Text = perkText(trophy)
-		local back = ui.makeFrame(card, UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 1, -26), Color3.fromRGB(18, 16, 14))
+		local back = ui.makeFrame(card, UDim2.new(1, -20, 0, 18), UDim2.new(0, 10, 1, -26), Color3.fromRGB(13, 16, 23))
 		ui.addCorner(back, 5)
 		local fill = ui.makeFrame(back, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), colors.gold)
 		ui.addCorner(fill, 5)
@@ -311,11 +311,11 @@ end
 local function buildItemPopup(ui)
 	local page = ui.pages.Item
 	local colors = ui.colors
-	local box = ui.makeFrame(page, UDim2.new(1, -10, 0, 440), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 27, 24))
+	local box = ui.makeFrame(page, UDim2.new(1, -10, 0, 440), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 26, 37))
 	box.LayoutOrder = 1
 	ui.addCorner(box, 8)
 	w.itemStroke = ui.art.stroke(box, colors.gold, 2.5, 0)
-	local back = ui.makeFrame(box, UDim2.fromOffset(170, 170), UDim2.fromOffset(16, 16), Color3.fromRGB(22, 20, 18))
+	local back = ui.makeFrame(box, UDim2.fromOffset(170, 170), UDim2.fromOffset(16, 16), Color3.fromRGB(16, 20, 28))
 	ui.addCorner(back, 6)
 	w.itemPicture = ui.makeFrame(back, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(0, 0, 0))
 	w.itemPicture.BackgroundTransparency = 1
@@ -583,7 +583,7 @@ function InventoryPage.draw(state, ui)
 	-- Tabs and drop-down.
 	for key, part in w.tabs do
 		local on = key == tab
-		part.button.BackgroundColor3 = if on then Color3.fromRGB(70, 56, 24) else Color3.fromRGB(40, 34, 28)
+		part.button.BackgroundColor3 = if on then Color3.fromRGB(45, 54, 72) else Color3.fromRGB(28, 34, 46)
 		part.button.TextColor3 = if on then colors.gold else colors.dim
 		part.stroke.Transparency = if on then 0 else 1
 	end

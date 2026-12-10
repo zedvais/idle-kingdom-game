@@ -34,7 +34,7 @@ function TrainPopup.build(ui)
 	local top = ui.makeFrame(page, UDim2.new(1, -10, 0, 150), UDim2.fromOffset(0, 0), colors.panel)
 	top.BackgroundTransparency = 1
 	top.LayoutOrder = 1
-	local portrait = ui.makeFrame(top, UDim2.fromOffset(90, 90), UDim2.new(0.5, -45, 0, 0), Color3.fromRGB(26, 20, 16))
+	local portrait = ui.makeFrame(top, UDim2.fromOffset(90, 90), UDim2.new(0.5, -45, 0, 0), Color3.fromRGB(17, 20, 29))
 	ui.addCorner(portrait, 8)
 	widgets.portraitStroke = art.stroke(portrait, colors.dim, 2, 0)
 	widgets.glyph = art.icon(portrait, "", 56, UDim2.fromScale(0.5, 0.5))
@@ -50,7 +50,7 @@ function TrainPopup.build(ui)
 	boxes.BackgroundTransparency = 1
 	boxes.LayoutOrder = 2
 	local function box(index: number, title: string)
-		local frame = ui.makeFrame(boxes, UDim2.new(0.5, -4, 1, 0), UDim2.new((index - 1) * 0.5, (index - 1) * 4, 0, 0), Color3.fromRGB(22, 18, 14))
+		local frame = ui.makeFrame(boxes, UDim2.new(0.5, -4, 1, 0), UDim2.new((index - 1) * 0.5, (index - 1) * 4, 0, 0), Color3.fromRGB(15, 18, 26))
 		ui.addCorner(frame, 6)
 		local label = ui.makeText(frame, UDim2.new(1, 0, 0, 22), UDim2.fromOffset(0, 6), colors.dim, 13)
 		label.Font = Enum.Font.GothamBold

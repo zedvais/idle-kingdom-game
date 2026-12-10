@@ -129,7 +129,7 @@ local function tag(ui, parent, text: string, color: Color3, position: UDim2): Te
 	local label = ui.makeText(parent, UDim2.fromOffset(0, 18), position, color, 11)
 	label.AutomaticSize = Enum.AutomaticSize.X
 	label.BackgroundTransparency = 0
-	label.BackgroundColor3 = Color3.fromRGB(28, 22, 17)
+	label.BackgroundColor3 = Color3.fromRGB(19, 22, 31)
 	label.Font = Enum.Font.GothamBold
 	label.TextWrapped = false
 	label.Text = text
@@ -186,7 +186,7 @@ local function makeCard(ui, grid, entry, order: number)
 	local edge = art.stroke(card, colors.dim, 1.5, 0.6)
 
 	-- Picture: the slot's icon on the rarity color.
-	local picture = ui.makeFrame(card, UDim2.fromOffset(84, 84), UDim2.fromOffset(8, 8), Color3.fromRGB(30, 24, 20))
+	local picture = ui.makeFrame(card, UDim2.fromOffset(84, 84), UDim2.fromOffset(8, 8), Color3.fromRGB(20, 24, 34))
 	ui.addCorner(picture, 6)
 	art.gloss(picture, 0.55, 0.2)
 	art.stroke(picture, rarity.color, 1.5, 0.2)
@@ -220,7 +220,7 @@ local function makeCard(ui, grid, entry, order: number)
 	status.TextTruncate = Enum.TextTruncate.AtEnd
 
 	-- Progress to the next bonus tier.
-	local tierBack = ui.makeFrame(card, UDim2.new(1, -108, 0, 6), UDim2.fromOffset(100, 100), Color3.fromRGB(14, 10, 8))
+	local tierBack = ui.makeFrame(card, UDim2.new(1, -108, 0, 6), UDim2.fromOffset(100, 100), Color3.fromRGB(9, 11, 16))
 	ui.addCorner(tierBack, 3)
 	local tierFill = ui.makeFrame(tierBack, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), rarity.color)
 	ui.addCorner(tierFill, 3)
@@ -239,7 +239,7 @@ local function makeCard(ui, grid, entry, order: number)
 	tag(ui, card, entry.source, colors.text, UDim2.new(0, 8, 1, -24))
 
 	-- The menu that opens when the card is pressed.
-	local menu = ui.makeFrame(card, UDim2.new(1, -12, 0, 68), UDim2.new(0, 6, 1, -74), Color3.fromRGB(22, 17, 12))
+	local menu = ui.makeFrame(card, UDim2.new(1, -12, 0, 68), UDim2.new(0, 6, 1, -74), Color3.fromRGB(14, 17, 25))
 	menu.Visible = false
 	menu.ZIndex = 5
 	ui.addCorner(menu, 6)
@@ -297,7 +297,7 @@ function RelicPage.build(ui)
 	buildCatalog()
 
 	-- Top strip: search, collected count and the hall's total bonus.
-	local top = ui.makeFrame(page, UDim2.new(1, -10, 0, 46), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 23, 17))
+	local top = ui.makeFrame(page, UDim2.new(1, -10, 0, 46), UDim2.fromOffset(0, 0), Color3.fromRGB(20, 23, 33))
 	top.LayoutOrder = ui.nextOrder()
 	ui.addCorner(top, 6)
 	art.stroke(top, colors.gold, 1, 0.5)
@@ -314,7 +314,7 @@ function RelicPage.build(ui)
 	local collected = ui.makeText(top, UDim2.new(0.18, 0, 1, 0), UDim2.new(0.3, 4, 0, 0), colors.text, 13)
 	collected.Font = Enum.Font.GothamBold
 	collected.Text = "\u{2B50} COLLECTED"
-	local barBack = ui.makeFrame(top, UDim2.new(0.12, 0, 0, 10), UDim2.new(0.46, 0, 0.5, -5), Color3.fromRGB(14, 10, 8))
+	local barBack = ui.makeFrame(top, UDim2.new(0.12, 0, 0, 10), UDim2.new(0.46, 0, 0.5, -5), Color3.fromRGB(9, 11, 16))
 	ui.addCorner(barBack, 4)
 	local barFill = ui.makeFrame(barBack, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), colors.gold)
 	ui.addCorner(barFill, 4)

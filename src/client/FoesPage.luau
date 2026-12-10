@@ -124,7 +124,7 @@ local function coin(ui, parent: Instance, size: number, position: UDim2): Frame
 end
 
 local function bar(ui, parent: Instance, position: UDim2, color: Color3)
-	local back = ui.makeFrame(parent, UDim2.new(1, -24, 0, 24), position, Color3.fromRGB(16, 14, 12))
+	local back = ui.makeFrame(parent, UDim2.new(1, -24, 0, 24), position, Color3.fromRGB(11, 14, 21))
 	ui.addCorner(back, 5)
 	ui.art.stroke(back, Color3.new(0, 0, 0), 1, 0.3)
 	local fill = ui.makeFrame(back, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), color)
@@ -158,7 +158,7 @@ end
 
 local function buildTabs(ui, page: Instance)
 	local colors = ui.colors
-	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 56), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local bar = ui.makeFrame(page, UDim2.new(1, -10, 0, 56), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	bar.LayoutOrder = 1
 	ui.addCorner(bar, 6)
 	ui.art.stroke(bar, colors.gold, 1.5, 0.4)
@@ -189,11 +189,11 @@ end
 
 local function buildFighter(ui, parent: Instance, x: number): any
 	local colors = ui.colors
-	local card = ui.makeFrame(parent, UDim2.new(0.34, 0, 0, 286), UDim2.new(x, 0, 0, 66), Color3.fromRGB(18, 15, 12))
+	local card = ui.makeFrame(parent, UDim2.new(0.34, 0, 0, 286), UDim2.new(x, 0, 0, 66), Color3.fromRGB(12, 15, 22))
 	card.BackgroundTransparency = 0.15
 	ui.addCorner(card, 8)
 	local stroke = ui.art.stroke(card, colors.gold, 2, 0.3)
-	local portrait = ui.makeFrame(card, UDim2.fromOffset(96, 96), UDim2.new(0.5, -48, 0, 12), Color3.fromRGB(40, 34, 28))
+	local portrait = ui.makeFrame(card, UDim2.fromOffset(96, 96), UDim2.new(0.5, -48, 0, 12), Color3.fromRGB(28, 34, 46))
 	ui.addCorner(portrait, 10)
 	local ring = ui.art.stroke(portrait, colors.gold, 2, 0)
 	local glyph = ui.makeText(portrait, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(1, 1, 1), 60)
@@ -224,7 +224,7 @@ local function buildFight(ui, holder: Instance)
 	w.sky = Instance.new("UIGradient")
 	w.sky.Rotation = 90
 	w.sky.Parent = panel
-	ui.art.skyline(panel, Color3.fromRGB(14, 12, 10), 0.35)
+	ui.art.skyline(panel, Color3.fromRGB(10, 12, 18), 0.35)
 	ui.art.grain(panel)
 	w.panel = panel
 
@@ -298,7 +298,7 @@ end
 
 -- One reward tile: a glyph and an amount.
 local function tile(ui, parent: Instance, order: number): any
-	local frame = ui.makeFrame(parent, UDim2.fromOffset(128, 58), UDim2.fromOffset(0, 0), Color3.fromRGB(26, 22, 18))
+	local frame = ui.makeFrame(parent, UDim2.fromOffset(128, 58), UDim2.fromOffset(0, 0), Color3.fromRGB(18, 22, 31))
 	frame.LayoutOrder = order
 	ui.addCorner(frame, 6)
 	local stroke = ui.art.stroke(frame, ui.colors.dim, 1, 0.4)
@@ -331,7 +331,7 @@ end
 
 local function buildRewards(ui, holder: Instance)
 	local colors = ui.colors
-	local strip = ui.makeFrame(holder, UDim2.new(1, -326, 0, 160), UDim2.fromOffset(0, 450), Color3.fromRGB(34, 29, 24))
+	local strip = ui.makeFrame(holder, UDim2.new(1, -326, 0, 160), UDim2.fromOffset(0, 450), Color3.fromRGB(24, 29, 40))
 	ui.addCorner(strip, 8)
 	ui.art.stroke(strip, colors.dim, 1, 0.5)
 	local daily = rewardRow(ui, strip, 8, "DAILY CLEAR")
@@ -365,7 +365,7 @@ end
 
 local function buildSidebar(ui, holder: Instance)
 	local colors = ui.colors
-	local side = ui.makeFrame(holder, UDim2.new(0, 316, 0, 610), UDim2.new(1, -316, 0, 0), Color3.fromRGB(30, 26, 21))
+	local side = ui.makeFrame(holder, UDim2.new(0, 316, 0, 610), UDim2.new(1, -316, 0, 0), Color3.fromRGB(21, 26, 35))
 	ui.addCorner(side, 8)
 	ui.art.stroke(side, colors.gold, 1.5, 0.4)
 	local title = ui.makeText(side, UDim2.new(1, -20, 0, 30), UDim2.fromOffset(12, 6), colors.gold, 24)
@@ -405,7 +405,7 @@ local function buildSidebar(ui, holder: Instance)
 			heading.Text = string.upper(house and house.name or stage.houseName)
 		end
 		order += 1
-		local row = ui.makeButton(list, UDim2.new(1, -10, 0, 60), UDim2.fromOffset(0, 0), Color3.fromRGB(42, 36, 29))
+		local row = ui.makeButton(list, UDim2.new(1, -10, 0, 60), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 36, 48))
 		row.LayoutOrder = order
 		row.Text = ""
 		row:SetAttribute("NoGlow", true)
@@ -448,7 +448,7 @@ end
 ---------------------------------------------------------------------------
 
 local function heading(ui, parent: Instance, order: number, title: string, color: Color3): any
-	local frame = ui.makeFrame(parent, UDim2.new(1, 0, 0, 58), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 29, 24))
+	local frame = ui.makeFrame(parent, UDim2.new(1, 0, 0, 58), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 29, 40))
 	frame.LayoutOrder = order
 	ui.addCorner(frame, 6)
 	local band = ui.makeFrame(frame, UDim2.new(0, 6, 1, 0), UDim2.fromOffset(0, 0), color)
@@ -483,11 +483,11 @@ end
 
 local function buildSupplyCard(ui, parent: Instance, item, order: number)
 	local colors = ui.colors
-	local card = ui.makeFrame(parent, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 29, 24))
+	local card = ui.makeFrame(parent, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 29, 40))
 	card.LayoutOrder = order
 	ui.addCorner(card, 8)
 	ui.art.stroke(card, colors.dim, 1, 0.5)
-	local picture = ui.makeFrame(card, UDim2.fromOffset(72, 72), UDim2.fromOffset(12, 12), Color3.fromRGB(22, 18, 14))
+	local picture = ui.makeFrame(card, UDim2.fromOffset(72, 72), UDim2.fromOffset(12, 12), Color3.fromRGB(15, 18, 26))
 	ui.addCorner(picture, 8)
 	if item.kind == "chest" then
 		local art = ui.makeFrame(picture, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(0, 0, 0))
@@ -525,13 +525,13 @@ local function buildSetCard(ui, parent: Instance, entry, order: number)
 	ui.art.stroke(card, rarity.color, 2.5, 0.1)
 	local glow = Instance.new("UIGradient")
 	glow.Rotation = 90
-	glow.Color = ColorSequence.new(rarity.color:Lerp(Color3.new(0, 0, 0), 0.55), Color3.fromRGB(30, 26, 22))
+	glow.Color = ColorSequence.new(rarity.color:Lerp(Color3.new(0, 0, 0), 0.55), Color3.fromRGB(21, 26, 36))
 	glow.Parent = card
 	ui.art.shine(card, 4)
 
 	local tag = ui.makeText(card, UDim2.fromOffset(96, 22), UDim2.fromOffset(10, 10), colors.text, 11)
 	tag.BackgroundTransparency = 0.2
-	tag.BackgroundColor3 = Color3.fromRGB(16, 14, 12)
+	tag.BackgroundColor3 = Color3.fromRGB(11, 14, 21)
 	tag.Font = Enum.Font.GothamBlack
 	tag.TextXAlignment = Enum.TextXAlignment.Center
 	tag.Text = "SET PIECE"
@@ -782,7 +782,7 @@ local function drawSidebar(state, ui)
 		local row = stageRows[stage.id]
 		local known = reached(state, stage)
 		local on = stage.id == selected
-		row.row.BackgroundColor3 = if on then Color3.fromRGB(120, 92, 36) else Color3.fromRGB(42, 36, 29)
+		row.row.BackgroundColor3 = if on then Color3.fromRGB(120, 92, 36) else Color3.fromRGB(30, 36, 48)
 		row.stroke.Transparency = if on then 0 else 1
 		row.portrait.BackgroundColor3 = if known then HOUSE_COLORS[stage.house] or colors.row else Color3.new(0, 0, 0)
 		row.glyph.Text = if known then FOE_GLYPHS[stage.index] or "" else "?"

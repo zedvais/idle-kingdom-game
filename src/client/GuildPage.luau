@@ -37,10 +37,10 @@ local function textBox(ui, parent: Instance, size: UDim2, position: UDim2, place
 	local box = Instance.new("TextBox")
 	box.Size = size
 	box.Position = position
-	box.BackgroundColor3 = Color3.fromRGB(18, 15, 12)
+	box.BackgroundColor3 = Color3.fromRGB(12, 15, 22)
 	box.TextColor3 = ui.colors.text
 	box.PlaceholderText = placeholder
-	box.PlaceholderColor3 = Color3.fromRGB(120, 110, 96)
+	box.PlaceholderColor3 = Color3.fromRGB(89, 107, 139)
 	box.Font = Enum.Font.GothamBold
 	box.TextSize = 15
 	box.Text = ""
@@ -83,7 +83,7 @@ local function buildNoGuild(ui, page: Instance)
 	found.LayoutOrder = 1
 	ui.addCorner(found, 10)
 	ui.art.stroke(found, ui.colors.gold, 2, 0.2)
-	Kit.badge(ui, found, "\u{1F3F0}", 70, UDim2.fromOffset(16, 16), Color3.fromRGB(110, 80, 40))
+	Kit.badge(ui, found, "\u{1F3F0}", 70, UDim2.fromOffset(16, 16), Color3.fromRGB(68, 81, 106))
 	local title = ui.makeText(found, UDim2.new(1, -120, 0, 28), UDim2.fromOffset(100, 12), ui.colors.gold, 22)
 	title.Font = ui.art.Fonts.heading
 	title.Text = "Found a guild"
@@ -133,7 +133,7 @@ local function buildNoGuild(ui, page: Instance)
 		card.Visible = false
 		local tag = ui.makeText(card, UDim2.fromOffset(60, 60), UDim2.fromOffset(10, 10), Color3.new(1, 1, 1), 18)
 		tag.BackgroundTransparency = 0
-		tag.BackgroundColor3 = Color3.fromRGB(90, 60, 30)
+		tag.BackgroundColor3 = Color3.fromRGB(52, 63, 83)
 		tag.Font = Enum.Font.GothamBlack
 		tag.TextXAlignment = Enum.TextXAlignment.Center
 		ui.addCorner(tag, 30)
@@ -283,7 +283,7 @@ local function buildInGuild(ui, page: Instance)
 
 	-- wall
 	Kit.heading(ui, holder, 4, "\u{1F4DC}  Guild wall", Color3.fromRGB(200, 160, 100))
-	local wall = ui.makeFrame(holder, UDim2.new(1, 0, 0, 300), UDim2.fromOffset(0, 0), Color3.fromRGB(40, 32, 22))
+	local wall = ui.makeFrame(holder, UDim2.new(1, 0, 0, 300), UDim2.fromOffset(0, 0), Color3.fromRGB(27, 32, 44))
 	wall.LayoutOrder = 5
 	ui.addCorner(wall, 10)
 	ui.art.stroke(wall, Color3.fromRGB(150, 110, 60), 1.5, 0.3)

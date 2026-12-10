@@ -19,7 +19,7 @@ local FestivalPage = {}
 
 local FESTIVAL_GLYPHS = { harvest = "\u{1F33D}", tournament = "\u{1F3C7}", muster = "\u{1F6E1}\u{FE0F}", merchants = "\u{1F3AA}" }
 local FESTIVAL_COLORS = {
-	harvest = { Color3.fromRGB(200, 130, 40), Color3.fromRGB(80, 50, 16) },
+	harvest = { Color3.fromRGB(200, 130, 40), Color3.fromRGB(44, 53, 70) },
 	tournament = { Color3.fromRGB(170, 50, 50), Color3.fromRGB(60, 20, 24) },
 	muster = { Color3.fromRGB(60, 110, 170), Color3.fromRGB(20, 34, 60) },
 	merchants = { Color3.fromRGB(140, 70, 160), Color3.fromRGB(50, 24, 60) },
@@ -49,8 +49,8 @@ local function buildBanner(ui, page: Instance)
 	w.bunting = bunting
 	w.bonus = Kit.line(ui, banner, 120, 64, UDim.new(0.55, -120), 18, Color3.fromRGB(255, 230, 160))
 	w.bonus.Font = Enum.Font.GothamBlack
-	w.ends = Kit.line(ui, banner, 120, 96, UDim.new(0.55, -120), 14, Color3.fromRGB(240, 230, 220))
-	local box = ui.makeFrame(banner, UDim2.fromOffset(230, 90), UDim2.new(1, -250, 0, 34), Color3.fromRGB(20, 14, 10))
+	w.ends = Kit.line(ui, banner, 120, 96, UDim.new(0.55, -120), 14, Color3.fromRGB(223, 232, 248))
+	local box = ui.makeFrame(banner, UDim2.fromOffset(230, 90), UDim2.new(1, -250, 0, 34), Color3.fromRGB(12, 15, 22))
 	box.BackgroundTransparency = 0.15
 	box.ZIndex = 410
 	ui.addCorner(box, 10)
@@ -82,7 +82,7 @@ local function buildMilestones(ui, page: Instance)
 		local art = ui.makeFrame(holder, UDim2.fromOffset(64, 64), UDim2.new(0.5, -32, 0, 4), Color3.new(0, 0, 0))
 		art.BackgroundTransparency = 1
 		Kit.rewardArt(ui, art, milestone.reward)
-		local dot = ui.makeFrame(holder, UDim2.fromOffset(22, 22), UDim2.new(0.5, -11, 0, 85), Color3.fromRGB(60, 50, 40))
+		local dot = ui.makeFrame(holder, UDim2.fromOffset(22, 22), UDim2.new(0.5, -11, 0, 85), Color3.fromRGB(41, 50, 66))
 		ui.addCorner(dot, 11)
 		local ring = ui.art.stroke(dot, Kit.GOLD, 2, 0)
 		local points = Kit.centered(ui, holder, 110, 18, 13, Kit.GOLD)
@@ -130,14 +130,14 @@ local function buildBoard(ui, page: Instance)
 	pad.PaddingRight = UDim.new(0, 8)
 	pad.Parent = board
 	for index = 1, FestivalConfig.LeaderboardSize do
-		local row = ui.makeFrame(board, UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 0), Color3.fromRGB(40, 34, 28))
+		local row = ui.makeFrame(board, UDim2.new(1, 0, 0, 44), UDim2.fromOffset(0, 0), Color3.fromRGB(28, 34, 46))
 		row.LayoutOrder = index
 		ui.addCorner(row, 6)
 		local stroke = ui.art.stroke(row, Kit.GOLD, 2, 1)
-		local medal = ui.makeFrame(row, UDim2.fromOffset(34, 34), UDim2.fromOffset(6, 5), PODIUM[index] or Color3.fromRGB(70, 60, 50))
+		local medal = ui.makeFrame(row, UDim2.fromOffset(34, 34), UDim2.fromOffset(6, 5), PODIUM[index] or Color3.fromRGB(49, 59, 78))
 		ui.addCorner(medal, 17)
 		ui.art.gloss(medal, 1, 0.6)
-		local number = ui.makeText(medal, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(40, 26, 8), 16)
+		local number = ui.makeText(medal, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(23, 27, 37), 16)
 		number.Font = Enum.Font.GothamBlack
 		number.TextXAlignment = Enum.TextXAlignment.Center
 		number.Text = tostring(index)
@@ -269,7 +269,7 @@ function FestivalPage.draw(state, ui)
 		if reached and not claimed then
 			ready += 1
 		end
-		part.dot.BackgroundColor3 = if reached then Kit.GOLD else Color3.fromRGB(60, 50, 40)
+		part.dot.BackgroundColor3 = if reached then Kit.GOLD else Color3.fromRGB(41, 50, 66)
 		ui.setButton(part.button, if claimed then "\u{2714} CLAIMED" elseif reached then "CLAIM!" else `{Format.short(points)} / {milestone.points}`, reached and not claimed, colors.claim)
 		Kit.setPulse(part.ring, reached and not claimed, Kit.GOLD)
 	end

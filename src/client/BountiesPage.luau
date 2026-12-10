@@ -71,12 +71,12 @@ local function buildTasks(ui, page: Instance, order: number, list, key: string)
 	local grid = Kit.grid(ui, page, order + 1, 96, 2)
 	for index, task in list do
 		local card, stroke = Kit.card(ui, grid, index)
-		Kit.badge(ui, card, TASK_GLYPHS[task.stat] or "\u{2B50}", 60, UDim2.fromOffset(14, 18), Color3.fromRGB(70, 56, 40))
+		Kit.badge(ui, card, TASK_GLYPHS[task.stat] or "\u{2B50}", 60, UDim2.fromOffset(14, 18), Color3.fromRGB(47, 56, 74))
 		local name = ui.makeText(card, UDim2.new(1, -230, 0, 24), UDim2.fromOffset(86, 12), ui.colors.text, 16)
 		name.Font = Enum.Font.GothamBold
 		name.Text = task.name
 		name.TextTruncate = Enum.TextTruncate.AtEnd
-		local seals = ui.makeText(card, UDim2.fromOffset(110, 24), UDim2.new(1, -124, 0, 12), Color3.fromRGB(40, 24, 6), 13)
+		local seals = ui.makeText(card, UDim2.fromOffset(110, 24), UDim2.new(1, -124, 0, 12), Color3.fromRGB(21, 26, 36), 13)
 		seals.BackgroundTransparency = 0
 		seals.BackgroundColor3 = Kit.GOLD
 		seals.Font = Enum.Font.GothamBlack
@@ -112,7 +112,7 @@ local function buildShop(ui, page: Instance)
 		note.Text = StoreConfig.describe(item.reward)
 		local left = ui.makeText(card, UDim2.fromOffset(84, 22), UDim2.fromOffset(8, 8), ui.colors.text, 11)
 		left.BackgroundTransparency = 0
-		left.BackgroundColor3 = Color3.fromRGB(16, 14, 12)
+		left.BackgroundColor3 = Color3.fromRGB(11, 14, 21)
 		left.Font = Enum.Font.GothamBlack
 		left.TextXAlignment = Enum.TextXAlignment.Center
 		ui.addCorner(left, 4)
@@ -129,7 +129,7 @@ end
 
 function BountiesPage.build(ui)
 	local page = ui.pages.Bounties
-	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(150, 90, 40), Color3.fromRGB(60, 34, 16), "Bounty Board", SEAL)
+	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(150, 90, 40), Color3.fromRGB(32, 38, 51), "Bounty Board", SEAL)
 	w.seals = Kit.line(ui, banner, 120, 66, UDim.new(0.5, -120), 22, Color3.new(1, 1, 1))
 	w.seals.Font = Enum.Font.GothamBlack
 	local note = Kit.line(ui, banner, 0, 0, UDim.new(0.4, 0), 13, Color3.fromRGB(255, 230, 200))

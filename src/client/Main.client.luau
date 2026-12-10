@@ -25,22 +25,23 @@ local stateRemote = remotes:WaitForChild("State")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
--- Colors. Gold buttons are the main action, red is attack or danger,
--- blue is help, green is claim.
-local COLOR_BACKGROUND = Color3.fromRGB(22, 17, 13)
-local COLOR_PANEL = Color3.fromRGB(38, 30, 23)
-local COLOR_ROW = Color3.fromRGB(54, 43, 33)
-local COLOR_EDGE = Color3.fromRGB(96, 76, 50)
-local COLOR_HEADER = Color3.fromRGB(226, 192, 120)
-local COLOR_TEXT = Color3.fromRGB(242, 234, 216)
-local COLOR_DIM = Color3.fromRGB(178, 166, 144)
+-- Colors: a sleek dark theme (charcoal and navy, thin edges). Gold
+-- buttons are the main action, red is attack or danger, blue is help,
+-- green is claim.
+local COLOR_BACKGROUND = Color3.fromRGB(11, 14, 20)
+local COLOR_PANEL = Color3.fromRGB(18, 22, 31)
+local COLOR_ROW = Color3.fromRGB(28, 34, 46)
+local COLOR_EDGE = Color3.fromRGB(48, 58, 76)
+local COLOR_HEADER = Color3.fromRGB(240, 242, 246)
+local COLOR_TEXT = Color3.fromRGB(224, 230, 240)
+local COLOR_DIM = Color3.fromRGB(138, 148, 166)
 local COLOR_GOLD = Color3.fromRGB(240, 196, 80)
-local COLOR_ACTION = Color3.fromRGB(168, 58, 46)
-local COLOR_BUY = Color3.fromRGB(218, 166, 60)
-local COLOR_CLAIM = Color3.fromRGB(72, 142, 82)
-local COLOR_INFO = Color3.fromRGB(70, 128, 176)
-local COLOR_SELECTED = Color3.fromRGB(104, 76, 42)
-local COLOR_DISABLED = Color3.fromRGB(78, 70, 62)
+local COLOR_ACTION = Color3.fromRGB(196, 58, 58)
+local COLOR_BUY = Color3.fromRGB(232, 178, 58)
+local COLOR_CLAIM = Color3.fromRGB(58, 160, 92)
+local COLOR_INFO = Color3.fromRGB(52, 120, 200)
+local COLOR_SELECTED = Color3.fromRGB(34, 44, 62)
+local COLOR_DISABLED = Color3.fromRGB(46, 52, 64)
 local COLOR_ENERGY = Color3.fromRGB(215, 170, 60)
 local COLOR_STAMINA = Color3.fromRGB(70, 130, 190)
 local COLOR_HEALTH = Color3.fromRGB(180, 65, 65)
@@ -66,16 +67,15 @@ do
 	backdrop.BackgroundColor3 = Color3.new(1, 1, 1)
 	backdrop.BorderSizePixel = 0
 	backdrop.Parent = backdropGui
-	-- Night sky fading to a warm glow at the horizon.
+	-- A plain dark gradient behind the panels.
 	local sky = Instance.new("UIGradient")
 	sky.Rotation = 90
 	sky.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 12, 26)),
-		ColorSequenceKeypoint.new(0.6, COLOR_BACKGROUND),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(70, 30, 18)),
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(16, 20, 30)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(6, 8, 12)),
 	})
 	sky.Parent = backdrop
-	for _ = 1, 40 do
+	for _ = 1, 0 do
 		local star = Instance.new("Frame")
 		local size = math.random(1, 3)
 		star.Size = UDim2.fromOffset(size, size)
@@ -91,8 +91,11 @@ do
 	skyline.AnchorPoint = Vector2.new(0, 1)
 	skyline.BackgroundTransparency = 1
 	skyline.Parent = backdrop
-	Art.skyline(skyline, Color3.fromRGB(10, 7, 6), 0)
+	skyline.Visible = false
 end
+
+-- Swap emoji for the painted icons (once their sheets are uploaded).
+require(script.Parent:WaitForChild("Glyphs")).watch(playerGui)
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "KingdomMenus"
@@ -166,7 +169,7 @@ local function setButton(button: TextButton, text: string, usable: boolean, colo
 	button.Text = text
 	button.BackgroundColor3 = if usable then color else COLOR_DISABLED
 	local bright = usable and (color.R * 0.299 + color.G * 0.587 + color.B * 0.114) > 0.55
-	button.TextColor3 = if bright then Color3.fromRGB(40, 28, 12) else Color3.new(1, 1, 1)
+	button.TextColor3 = if bright then Color3.fromRGB(24, 29, 39) else Color3.new(1, 1, 1)
 end
 
 local function send(action: string, id: string?)
@@ -233,7 +236,7 @@ do
 		end
 	end)
 
-	levelBadge = makeText(avatar, UDim2.fromOffset(26, 18), UDim2.new(1, 4, 1, 2), Color3.fromRGB(40, 28, 12), 12)
+	levelBadge = makeText(avatar, UDim2.fromOffset(26, 18), UDim2.new(1, 4, 1, 2), Color3.fromRGB(24, 29, 39), 12)
 	levelBadge.AnchorPoint = Vector2.new(1, 1)
 	levelBadge.BackgroundTransparency = 0
 	levelBadge.BackgroundColor3 = COLOR_GOLD
@@ -631,7 +634,7 @@ do
 end
 local eyebrow = makeText(main, UDim2.new(0.5, 0, 0, 14), UDim2.fromOffset(72, 8), COLOR_DIM, 11)
 eyebrow.Font = Enum.Font.GothamBold
-local pageTitle = makeText(main, UDim2.new(0.5, 0, 0, 30), UDim2.fromOffset(72, 18), COLOR_HEADER, 32)
+local pageTitle = makeText(main, UDim2.new(0.5, 0, 0, 30), UDim2.fromOffset(72, 18), COLOR_HEADER, 26)
 pageTitle.Font = Art.Fonts.title
 pageTitle.TextStrokeTransparency = 0.5
 local pageAbout = makeText(main, UDim2.new(0.55, -58, 0, 16), UDim2.fromOffset(72, 45), COLOR_TEXT, 12)
@@ -708,7 +711,7 @@ showPage = function(name: string)
 	local changed = currentPage ~= name
 	currentPage = name
 	eyebrow.Text = string.upper(pageGroup[name] or "")
-	pageTitle.Text = name
+	pageTitle.Text = string.upper(name)
 	pageAbout.Text = if PAGE_INFO[name] then PAGE_INFO[name].about else ""
 	local groupColor = Art.GroupColors[pageGroup[name] or ""] or COLOR_SELECTED
 	headerArt.banner.BackgroundColor3 = groupColor
@@ -758,9 +761,9 @@ end
 local railOrder = 0
 for _, group in PAGE_GROUPS do
 	railOrder += 1
-	local heading = makeText(rail, UDim2.new(1, -16, 0, 22), UDim2.fromOffset(0, 0), COLOR_HEADER, 15)
+	local heading = makeText(rail, UDim2.new(1, -16, 0, 22), UDim2.fromOffset(0, 0), COLOR_DIM, 12)
 	heading.Font = Art.Fonts.heading
-	heading.Text = group.name
+	heading.Text = string.upper(group.name)
 	heading.LayoutOrder = railOrder
 	heading.TextYAlignment = Enum.TextYAlignment.Bottom
 	do
@@ -951,7 +954,7 @@ end
 -- A region header that folds its rows away when clicked, like the
 -- reference's city bars. Returns a function that registers a row under it.
 local function makeRegionHeader(page: Instance, order: number, region)
-	local header = makeButton(page, UDim2.new(1, -10, 0, 40), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 38, 28))
+	local header = makeButton(page, UDim2.new(1, -10, 0, 40), UDim2.fromOffset(0, 0), Color3.fromRGB(31, 37, 50))
 	header.LayoutOrder = order
 	header.TextXAlignment = Enum.TextXAlignment.Left
 	header.TextColor3 = COLOR_HEADER
@@ -1229,7 +1232,7 @@ local function makeCrewRow(order: number)
 	down.Text = "\u{25BC}"
 	down.TextSize = 12
 
-	local portrait = makeFrame(row, UDim2.fromOffset(64, 64), UDim2.fromOffset(42, 6), Color3.fromRGB(26, 20, 16))
+	local portrait = makeFrame(row, UDim2.fromOffset(64, 64), UDim2.fromOffset(42, 6), Color3.fromRGB(17, 20, 29))
 	addCorner(portrait, 8)
 	local portraitStroke = Art.stroke(portrait, COLOR_DIM, 2, 0)
 	local glyph = Art.icon(portrait, "", 38, UDim2.fromScale(0.5, 0.5))
@@ -1261,7 +1264,7 @@ local function makeCrewRow(order: number)
 		tile.Text = ""
 		tile.AutoButtonColor = true
 		local tileStroke = Art.stroke(tile, COLOR_DIM, 1.5, 0.3)
-		local picture = makeFrame(tile, UDim2.fromOffset(56, 56), UDim2.fromOffset(8, 11), Color3.fromRGB(14, 12, 10))
+		local picture = makeFrame(tile, UDim2.fromOffset(56, 56), UDim2.fromOffset(8, 11), Color3.fromRGB(10, 12, 18))
 		picture.BackgroundTransparency = 0.3
 		addCorner(picture, 6)
 		local name = makeText(tile, UDim2.new(1, -76, 0, 22), UDim2.fromOffset(70, 6), COLOR_TEXT, 15)
@@ -1948,7 +1951,7 @@ do
 	cancelButton.Text = "CANCEL"
 	local startButton = makeButton(recruitWindow, UDim2.new(0.5, -24, 0, 44), UDim2.new(1, -16, 1, -14), COLOR_GOLD)
 	startButton.AnchorPoint = Vector2.new(1, 1)
-	startButton.TextColor3 = Color3.fromRGB(35, 28, 10)
+	startButton.TextColor3 = Color3.fromRGB(22, 27, 37)
 	startButton.TextSize = 15
 	startButton.Text = "START AUTO ROLL"
 
@@ -2071,7 +2074,7 @@ do
 			startButton.Text = if state.passes.autoroll then "START AUTO ROLL" else `START AUTO ROLL\n<font size="11">pass {robuxText(StoreConfig.getPass("autoroll").price)}</font>`
 			startButton.RichText = true
 			startButton.BackgroundColor3 = if ready or not state.passes.autoroll then COLOR_GOLD else COLOR_DISABLED
-			startButton.TextColor3 = Color3.fromRGB(35, 28, 10)
+			startButton.TextColor3 = Color3.fromRGB(22, 27, 37)
 		end
 	end
 
@@ -2473,7 +2476,7 @@ do
 		local button = makeButton(window, UDim2.fromOffset(160, 42), UDim2.new(0.5, 0, 1, -14), COLOR_BUY)
 		button.AnchorPoint = Vector2.new(0.5, 1)
 		button.Text = "Splendid"
-		button.TextColor3 = Color3.fromRGB(40, 28, 12)
+		button.TextColor3 = Color3.fromRGB(24, 29, 39)
 		button.TextSize = 16
 		button.ZIndex = 11
 		Art.shine(button, 2)

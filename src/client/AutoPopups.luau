@@ -74,7 +74,7 @@ end
 
 local function statBox(ui, parent: Instance, x: number, y: number, title: string, color: Color3): TextLabel
 	local colors = ui.colors
-	local box = ui.makeFrame(parent, UDim2.new(0.5, -6, 0, 70), UDim2.new(x, if x > 0 then 6 else 0, 0, y), Color3.fromRGB(30, 26, 22))
+	local box = ui.makeFrame(parent, UDim2.new(0.5, -6, 0, 70), UDim2.new(x, if x > 0 then 6 else 0, 0, y), Color3.fromRGB(21, 26, 36))
 	ui.addCorner(box, 6)
 	local label = ui.makeText(box, UDim2.new(1, -20, 0, 20), UDim2.fromOffset(12, 8), colors.dim, 14)
 	label.Font = Enum.Font.GothamBold
@@ -110,7 +110,7 @@ local function buildAutoQuest(ui)
 	widgets.questStatus.Font = Enum.Font.GothamBlack
 	widgets.questStatus.TextXAlignment = Enum.TextXAlignment.Center
 	widgets.questStatus.BackgroundTransparency = 0
-	widgets.questStatus.BackgroundColor3 = Color3.fromRGB(30, 26, 22)
+	widgets.questStatus.BackgroundColor3 = Color3.fromRGB(21, 26, 36)
 	ui.addCorner(widgets.questStatus, 4)
 
 	-- RULE tab.
@@ -141,7 +141,7 @@ local function buildAutoQuest(ui)
 	widgets.questPick = ui.makeText(rule, UDim2.new(1, -190, 0, 50), UDim2.fromOffset(190, 84), colors.text, 18)
 	widgets.questPick.Font = Enum.Font.GothamBold
 	widgets.questPick.BackgroundTransparency = 0
-	widgets.questPick.BackgroundColor3 = Color3.fromRGB(30, 26, 22)
+	widgets.questPick.BackgroundColor3 = Color3.fromRGB(21, 26, 36)
 	widgets.questPick.RichText = true
 	ui.addCorner(widgets.questPick, 6)
 	local pickPad = Instance.new("UIPadding")
@@ -158,7 +158,7 @@ local function buildAutoQuest(ui)
 	activity.LayoutOrder = 3
 	widgets.questActivity = activity
 	sectionLabel(ui, activity, 4, "NOW DOING")
-	local now = ui.makeFrame(activity, UDim2.new(1, 0, 0, 80), UDim2.fromOffset(0, 32), Color3.fromRGB(30, 26, 22))
+	local now = ui.makeFrame(activity, UDim2.new(1, 0, 0, 80), UDim2.fromOffset(0, 32), Color3.fromRGB(21, 26, 36))
 	ui.addCorner(now, 6)
 	widgets.questNowName = ui.makeText(now, UDim2.new(1, -24, 0, 30), UDim2.fromOffset(14, 6), colors.text, 20)
 	widgets.questNowName.Font = Enum.Font.GothamBold
@@ -168,7 +168,7 @@ local function buildAutoQuest(ui)
 	local energyLabel = ui.makeText(activity, UDim2.fromOffset(90, 20), UDim2.fromOffset(0, 124), colors.dim, 15)
 	energyLabel.Font = Enum.Font.GothamBold
 	energyLabel.Text = "ENERGY"
-	local energyBack = ui.makeFrame(activity, UDim2.new(1, -220, 0, 10), UDim2.fromOffset(94, 129), Color3.fromRGB(30, 26, 22))
+	local energyBack = ui.makeFrame(activity, UDim2.new(1, -220, 0, 10), UDim2.fromOffset(94, 129), Color3.fromRGB(21, 26, 36))
 	ui.addCorner(energyBack, 4)
 	widgets.questEnergyFill = ui.makeFrame(energyBack, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(230, 140, 50))
 	ui.addCorner(widgets.questEnergyFill, 4)
@@ -366,7 +366,7 @@ function AutoPopups.draw(state, ui)
 		for index, mode in GameConfig.AutoQuestModes do
 			local chosen = quest.mode == mode.id
 			local piece = widgets.questModes[index]
-			piece.button.BackgroundColor3 = if chosen then Color3.fromRGB(52, 42, 22) else colors.row
+			piece.button.BackgroundColor3 = if chosen then Color3.fromRGB(34, 41, 55) else colors.row
 			piece.button.TextColor3 = if chosen then colors.gold else colors.dim
 			piece.stroke.Color = if chosen then colors.gold else colors.dim
 			piece.stroke.Transparency = if chosen then 0 else 0.6

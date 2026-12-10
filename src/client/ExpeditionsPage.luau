@@ -16,7 +16,7 @@ local ExpeditionsPage = {}
 
 local ENEMY_STYLE = {
 	cavalry = { glyph = "\u{1F40E}", top = Color3.fromRGB(70, 110, 60), bottom = Color3.fromRGB(26, 40, 22) },
-	spear = { glyph = "\u{1F531}", top = Color3.fromRGB(130, 100, 60), bottom = Color3.fromRGB(48, 34, 20) },
+	spear = { glyph = "\u{1F531}", top = Color3.fromRGB(130, 100, 60), bottom = Color3.fromRGB(29, 35, 48) },
 	archer = { glyph = "\u{1F3F9}", top = Color3.fromRGB(80, 110, 130), bottom = Color3.fromRGB(26, 36, 48) },
 	fort = { glyph = "\u{1F3F0}", top = Color3.fromRGB(110, 100, 110), bottom = Color3.fromRGB(36, 30, 40) },
 	mixed = { glyph = "\u{1F480}", top = Color3.fromRGB(100, 60, 110), bottom = Color3.fromRGB(32, 18, 40) },
@@ -41,7 +41,7 @@ local troopChips = {}
 local wasAway = false
 
 local function lootTile(ui, row: Instance, order: number, glyph: string, text: string, color: Color3)
-	local tile = ui.makeFrame(row, UDim2.fromOffset(0, 26), UDim2.fromOffset(0, 0), Color3.fromRGB(20, 18, 15))
+	local tile = ui.makeFrame(row, UDim2.fromOffset(0, 26), UDim2.fromOffset(0, 0), Color3.fromRGB(15, 18, 25))
 	tile.AutomaticSize = Enum.AutomaticSize.X
 	tile.LayoutOrder = order
 	ui.addCorner(tile, 6)
@@ -69,7 +69,7 @@ local function buildMarch(ui, page: Instance)
 	w.marchNote.Font = Enum.Font.GothamBold
 
 	-- the road (shown while away)
-	local road = ui.makeFrame(panel, UDim2.new(1, -140, 0, 10), UDim2.fromOffset(70, 86), Color3.fromRGB(90, 70, 46))
+	local road = ui.makeFrame(panel, UDim2.new(1, -140, 0, 10), UDim2.fromOffset(70, 86), Color3.fromRGB(59, 70, 92))
 	ui.addCorner(road, 5)
 	local walked = ui.makeFrame(road, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), ui.colors.gold)
 	ui.addCorner(walked, 5)
@@ -99,7 +99,7 @@ local function buildMarch(ui, page: Instance)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = chips
 	for index, troop in ArmyConfig.Troops do
-		local chip = ui.makeFrame(chips, UDim2.new(0.2, -7, 1, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 38, 30))
+		local chip = ui.makeFrame(chips, UDim2.new(0.2, -7, 1, 0), UDim2.fromOffset(0, 0), Color3.fromRGB(31, 37, 50))
 		chip.LayoutOrder = index
 		ui.addCorner(chip, 8)
 		ui.art.gloss(chip, 1, 0.8)
@@ -170,7 +170,7 @@ local function buildCard(ui, grid: Instance, index: number, expedition)
 		return a.resource < b.resource
 	end)
 	for _, entry in plunder do
-		add(RESOURCE_GLYPHS[entry.resource] or "\u{1F4E6}", Format.short(entry.amount), Color3.fromRGB(190, 180, 160))
+		add(RESOURCE_GLYPHS[entry.resource] or "\u{1F4E6}", Format.short(entry.amount), Color3.fromRGB(173, 181, 193))
 	end
 	if expedition.chest then
 		add("\u{1F381}", `{math.floor(expedition.chestChance * 100)}% {expedition.chest}`, Color3.fromRGB(170, 140, 230))
@@ -191,7 +191,7 @@ end
 
 function ExpeditionsPage.build(ui)
 	local page = ui.pages.Expeditions
-	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(120, 70, 40), Color3.fromRGB(40, 24, 14), "Expeditions", "\u{1F5FA}\u{FE0F}")
+	local banner = Kit.banner(ui, page, 1, 120, Color3.fromRGB(120, 70, 40), Color3.fromRGB(22, 27, 37), "Expeditions", "\u{1F5FA}\u{FE0F}")
 	w.status = Kit.line(ui, banner, 120, 66, UDim.new(0.5, -120), 18, Color3.new(1, 1, 1))
 	w.status.Font = Enum.Font.GothamBlack
 	local note = Kit.line(ui, banner, 0, 0, UDim.new(0.4, 0), 13, Color3.fromRGB(255, 225, 200))

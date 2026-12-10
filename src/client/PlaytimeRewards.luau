@@ -64,7 +64,7 @@ local function buildTimeline(ui, page: Instance, order: number)
 	ui.addCorner(panel, 10)
 	ui.art.stroke(panel, ui.colors.gold, 1.5, 0.3)
 	ui.art.grain(panel)
-	local _, clockGlyph = Kit.badge(ui, panel, "\u{23F1}\u{FE0F}", 56, UDim2.fromOffset(14, 18), Color3.fromRGB(90, 70, 40))
+	local _, clockGlyph = Kit.badge(ui, panel, "\u{23F1}\u{FE0F}", 56, UDim2.fromOffset(14, 18), Color3.fromRGB(58, 70, 92))
 	w.clockGlyph = clockGlyph
 	local played = ui.makeText(panel, UDim2.new(0.5, -80, 0, 24), UDim2.fromOffset(82, 10), ui.colors.text, 17)
 	played.Font = Enum.Font.GothamBlack
@@ -76,7 +76,7 @@ local function buildTimeline(ui, page: Instance, order: number)
 	nextText.RichText = true
 	w.nextText = nextText
 
-	local track = ui.makeFrame(panel, UDim2.new(1, -110, 0, 14), UDim2.fromOffset(88, 56), Color3.fromRGB(16, 14, 12))
+	local track = ui.makeFrame(panel, UDim2.new(1, -110, 0, 14), UDim2.fromOffset(88, 56), Color3.fromRGB(11, 14, 21))
 	ui.addCorner(track, 7)
 	local fill = ui.makeFrame(track, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), Kit.GOLD)
 	ui.addCorner(fill, 7)
@@ -85,10 +85,10 @@ local function buildTimeline(ui, page: Instance, order: number)
 	local total = lastMinutes()
 	for index, reward in GameConfig.PlaytimeRewards do
 		local share = reward.minutes / total
-		local dot = ui.makeFrame(track, UDim2.fromOffset(20, 20), UDim2.new(share, -10, 0.5, -10), Color3.fromRGB(60, 52, 42))
+		local dot = ui.makeFrame(track, UDim2.fromOffset(20, 20), UDim2.new(share, -10, 0.5, -10), Color3.fromRGB(43, 51, 68))
 		dot.ZIndex = fill.ZIndex + 2
 		ui.addCorner(dot, 10)
-		local stroke = ui.art.stroke(dot, Color3.fromRGB(20, 16, 12), 2, 0)
+		local stroke = ui.art.stroke(dot, Color3.fromRGB(13, 16, 23), 2, 0)
 		local label = ui.makeText(track, UDim2.fromOffset(50, 14), UDim2.new(share, -25, 1, 6), ui.colors.dim, 10)
 		label.Font = Enum.Font.GothamBlack
 		label.TextXAlignment = Enum.TextXAlignment.Center
@@ -105,7 +105,7 @@ local function buildCard(ui, grid: Instance, index: number, reward)
 	gradient.Rotation = 90
 	gradient.Color = ColorSequence.new(color:Lerp(Color3.new(0, 0, 0), 0.45), Kit.CARD)
 	gradient.Parent = glow
-	local tag = ui.makeText(card, UDim2.fromOffset(64, 20), UDim2.fromOffset(8, 8), Color3.fromRGB(30, 20, 8), 11)
+	local tag = ui.makeText(card, UDim2.fromOffset(64, 20), UDim2.fromOffset(8, 8), Color3.fromRGB(17, 21, 29), 11)
 	tag.BackgroundTransparency = 0
 	tag.BackgroundColor3 = color
 	tag.Font = Enum.Font.GothamBlack
@@ -212,7 +212,7 @@ function PlaytimeRewards.draw(state, ui)
 		end
 		local marker = markers[index]
 		local reached = played >= need
-		marker.dot.BackgroundColor3 = if claimed then Kit.GREEN elseif reached then Kit.GOLD else Color3.fromRGB(60, 52, 42)
+		marker.dot.BackgroundColor3 = if claimed then Kit.GREEN elseif reached then Kit.GOLD else Color3.fromRGB(43, 51, 68)
 		marker.label.TextColor3 = if reached then Kit.GOLD else ui.colors.dim
 
 		part.check.Visible = claimed

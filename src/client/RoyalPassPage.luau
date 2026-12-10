@@ -39,7 +39,7 @@ local KIND_COLORS = {
 	gold = Color3.fromRGB(120, 86, 24),
 	crowns = Color3.fromRGB(92, 52, 130),
 	xpBoost = Color3.fromRGB(46, 84, 140),
-	tokens = Color3.fromRGB(110, 70, 40),
+	tokens = Color3.fromRGB(63, 75, 99),
 	skill = Color3.fromRGB(46, 110, 64),
 }
 local KIND_GLYPHS = {
@@ -163,12 +163,12 @@ local function buildHero(ui, page: Instance)
 	ui.art.gloss(badge, 1, 0.55)
 	ui.art.stroke(badge, Color3.fromRGB(90, 60, 10), 4, 0)
 	badge.ZIndex = 410
-	local tierWord = ui.makeText(badge, UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 14), Color3.fromRGB(70, 40, 10), 14)
+	local tierWord = ui.makeText(badge, UDim2.new(1, 0, 0, 20), UDim2.fromOffset(0, 14), Color3.fromRGB(36, 44, 59), 14)
 	tierWord.Font = Enum.Font.GothamBlack
 	tierWord.TextXAlignment = Enum.TextXAlignment.Center
 	tierWord.Text = "TIER"
 	tierWord.ZIndex = 411
-	w.tier = ui.makeText(badge, UDim2.new(1, 0, 0, 52), UDim2.fromOffset(0, 32), Color3.fromRGB(60, 30, 6), 46)
+	w.tier = ui.makeText(badge, UDim2.new(1, 0, 0, 52), UDim2.fromOffset(0, 32), Color3.fromRGB(29, 35, 47), 46)
 	w.tier.Font = Enum.Font.GothamBlack
 	w.tier.TextXAlignment = Enum.TextXAlignment.Center
 	w.tier.ZIndex = 411
@@ -220,7 +220,7 @@ local function buildNoble(ui, page: Instance)
 	ui.addCorner(strip, 10)
 	ui.art.stroke(strip, NOBLE, 2, 0)
 	local gradient = Instance.new("UIGradient")
-	gradient.Color = ColorSequence.new(Color3.fromRGB(120, 80, 20), Color3.fromRGB(60, 36, 10))
+	gradient.Color = ColorSequence.new(Color3.fromRGB(120, 80, 20), Color3.fromRGB(32, 39, 52))
 	gradient.Parent = strip
 	ui.art.shine(strip, 3)
 	local crown = ui.makeText(strip, UDim2.fromOffset(70, 78), UDim2.fromOffset(10, 0), Color3.new(1, 1, 1), 46)
@@ -261,7 +261,7 @@ local function buildCard(ui, parent: Instance, tier: number, track: string, y: n
 	local colors = ui.colors
 	local reward = StoreConfig.PassRewards[tier][track]
 	local milestone = tier % 10 == 0
-	local base = KIND_COLORS[reward.kind] or Color3.fromRGB(60, 50, 40)
+	local base = KIND_COLORS[reward.kind] or Color3.fromRGB(41, 50, 66)
 	if reward.kind == "chest" then
 		base = GameConfig.getRarity(reward.rarity).color:Lerp(Color3.new(0, 0, 0), 0.6)
 	end
@@ -279,7 +279,7 @@ local function buildCard(ui, parent: Instance, tier: number, track: string, y: n
 	gradient.Rotation = 90
 	gradient.Color = ColorSequence.new(base:Lerp(Color3.new(1, 1, 1), 0.12), base:Lerp(Color3.new(0, 0, 0), 0.55))
 	gradient.Parent = card
-	local stroke = ui.art.stroke(card, if track == "noble" then NOBLE else Color3.fromRGB(200, 190, 170), if milestone then 3 else 1.5, 0.3)
+	local stroke = ui.art.stroke(card, if track == "noble" then NOBLE else Color3.fromRGB(183, 191, 204), if milestone then 3 else 1.5, 0.3)
 
 	-- Picture.
 	local picture = ui.makeFrame(card, UDim2.fromOffset(78, 78), UDim2.new(0.5, -39, 0, 18), Color3.new(0, 0, 0))
@@ -438,7 +438,7 @@ local function buildTrack(ui, page: Instance)
 		ui.addCorner(card, 12)
 		local gradient = Instance.new("UIGradient")
 		gradient.Rotation = 90
-		gradient.Color = ColorSequence.new(Color3.fromRGB(150, 110, 30), Color3.fromRGB(50, 30, 10))
+		gradient.Color = ColorSequence.new(Color3.fromRGB(150, 110, 30), Color3.fromRGB(27, 32, 44))
 		gradient.Parent = card
 		local stroke = ui.art.stroke(card, NOBLE, 2, 0.2)
 		ui.art.shine(card, 3)
@@ -456,7 +456,7 @@ local function buildTrack(ui, page: Instance)
 		note.TextXAlignment = Enum.TextXAlignment.Center
 		note.Text = `{shortText(StoreConfig.BonusReward)} every {StoreConfig.BonusPoints} points after tier {StoreConfig.PassTiers}`
 		note.ZIndex = 405
-		local back = ui.makeFrame(card, UDim2.new(1, -16, 0, 18), UDim2.fromOffset(8, 222), Color3.fromRGB(20, 12, 6))
+		local back = ui.makeFrame(card, UDim2.new(1, -16, 0, 18), UDim2.fromOffset(8, 222), Color3.fromRGB(11, 13, 20))
 		ui.addCorner(back, 6)
 		back.ZIndex = 405
 		local fill = ui.makeFrame(back, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), NOBLE)
@@ -525,7 +525,7 @@ local CHALLENGE_GLYPHS = { energy = "\u{26A1}", foes = "\u{1F409}", market = "\u
 
 local function buildWeekly(ui, page: Instance)
 	local colors = ui.colors
-	local head = ui.makeFrame(page, UDim2.new(1, -10, 0, 44), UDim2.fromOffset(0, 0), Color3.fromRGB(44, 36, 22))
+	local head = ui.makeFrame(page, UDim2.new(1, -10, 0, 44), UDim2.fromOffset(0, 0), Color3.fromRGB(29, 35, 48))
 	head.LayoutOrder = 4
 	ui.addCorner(head, 6)
 	local title = ui.makeText(head, UDim2.new(0.5, 0, 1, 0), UDim2.fromOffset(16, 0), colors.gold, 22)
@@ -546,7 +546,7 @@ local function buildWeekly(ui, page: Instance)
 	layout.Parent = grid
 	w.challenges = {}
 	for index, challenge in StoreConfig.WeeklyChallenges do
-		local card = ui.makeFrame(grid, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 29, 24))
+		local card = ui.makeFrame(grid, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 29, 40))
 		card.LayoutOrder = index
 		ui.addCorner(card, 8)
 		local stroke = ui.art.stroke(card, colors.dim, 1, 0.5)
@@ -561,14 +561,14 @@ local function buildWeekly(ui, page: Instance)
 		name.Font = Enum.Font.GothamBold
 		name.Text = challenge.name
 		name.TextTruncate = Enum.TextTruncate.AtEnd
-		local reward = ui.makeText(card, UDim2.fromOffset(110, 26), UDim2.new(1, -124, 0, 12), Color3.fromRGB(40, 24, 6), 13)
+		local reward = ui.makeText(card, UDim2.fromOffset(110, 26), UDim2.new(1, -124, 0, 12), Color3.fromRGB(21, 26, 36), 13)
 		reward.BackgroundTransparency = 0
 		reward.BackgroundColor3 = colors.gold
 		reward.Font = Enum.Font.GothamBlack
 		reward.TextXAlignment = Enum.TextXAlignment.Center
 		reward.Text = `+{challenge.points} POINTS`
 		ui.addCorner(reward, 6)
-		local back = ui.makeFrame(card, UDim2.new(1, -250, 0, 26), UDim2.fromOffset(100, 52), Color3.fromRGB(16, 14, 12))
+		local back = ui.makeFrame(card, UDim2.new(1, -250, 0, 26), UDim2.fromOffset(100, 52), Color3.fromRGB(11, 14, 21))
 		ui.addCorner(back, 6)
 		local fill = ui.makeFrame(back, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), Color3.fromRGB(150, 100, 230))
 		ui.addCorner(fill, 6)
@@ -690,7 +690,7 @@ local function drawCard(part, reached: boolean, claimed: boolean, locked: boolea
 	else
 		part.stroke.Thickness = if part.milestone then 3 else 1.5
 		part.stroke.Transparency = if reached then 0.1 else 0.45
-		part.stroke.Color = if part.track == "noble" then NOBLE else Color3.fromRGB(200, 190, 170)
+		part.stroke.Color = if part.track == "noble" then NOBLE else Color3.fromRGB(183, 191, 204)
 		part.picture.Position = UDim2.new(0.5, -39, 0, 18)
 	end
 end
@@ -755,7 +755,7 @@ function RoyalPassPage.draw(state, ui)
 			claimable += 1
 		end
 		column.badge.BackgroundColor3 = if reached then colors.gold else Color3.fromRGB(60, 50, 70)
-		column.number.TextColor3 = if reached then Color3.fromRGB(50, 30, 6) else Color3.new(1, 1, 1)
+		column.number.TextColor3 = if reached then Color3.fromRGB(27, 32, 44) else Color3.new(1, 1, 1)
 		column.ring.Color = if index == tier + 1 then Color3.new(1, 1, 1) else Color3.fromRGB(20, 14, 26)
 	end
 	-- 50+ bonus card.
@@ -769,8 +769,8 @@ function RoyalPassPage.draw(state, ui)
 		part.claimable = ready > 0
 		part.ribbon.Visible = true
 		part.ribbon.Text = if ready > 0 then `CLAIM x{ready}!` else "KEEP EARNING"
-		part.ribbon.BackgroundColor3 = if ready > 0 then GREEN else Color3.fromRGB(70, 60, 50)
-		part.ribbon.TextColor3 = if ready > 0 then Color3.fromRGB(30, 50, 20) else Color3.fromRGB(200, 190, 170)
+		part.ribbon.BackgroundColor3 = if ready > 0 then GREEN else Color3.fromRGB(49, 59, 78)
+		part.ribbon.TextColor3 = if ready > 0 then Color3.fromRGB(30, 50, 20) else Color3.fromRGB(183, 191, 204)
 		if ready > 0 then
 			claimable += 1
 			table.insert(pulsing, part)

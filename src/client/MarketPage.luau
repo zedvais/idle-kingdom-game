@@ -19,7 +19,7 @@ local MarketPage = {}
 
 local GOLD = Color3.fromRGB(240, 196, 80)
 local GREEN = Color3.fromRGB(120, 220, 120)
-local STRIPES = { Color3.fromRGB(180, 50, 50), Color3.fromRGB(236, 226, 200) }
+local STRIPES = { Color3.fromRGB(180, 50, 50), Color3.fromRGB(217, 226, 242) }
 
 local w = {}
 local cards = {}
@@ -41,7 +41,7 @@ end
 
 local function buildBanner(ui, page: Instance)
 	local colors = ui.colors
-	local banner = ui.makeFrame(page, UDim2.new(1, -10, 0, 120), UDim2.fromOffset(0, 0), Color3.fromRGB(54, 40, 26))
+	local banner = ui.makeFrame(page, UDim2.new(1, -10, 0, 120), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 41, 55))
 	banner.LayoutOrder = 1
 	banner.ClipsDescendants = true
 	ui.addCorner(banner, 10)
@@ -71,14 +71,14 @@ local function buildBanner(ui, page: Instance)
 	w.clock = ui.makeText(banner, UDim2.new(0.36, 0, 0, 20), UDim2.new(0.32, 0, 0, 44), GOLD, 16)
 	w.clock.Font = Enum.Font.GothamBlack
 	w.clock.TextXAlignment = Enum.TextXAlignment.Right
-	local back = ui.makeFrame(banner, UDim2.new(0.36, 0, 0, 24), UDim2.new(0.32, 0, 0, 70), Color3.fromRGB(20, 16, 12))
+	local back = ui.makeFrame(banner, UDim2.new(0.36, 0, 0, 24), UDim2.new(0.32, 0, 0, 70), Color3.fromRGB(13, 16, 23))
 	ui.addCorner(back, 8)
 	local fill = ui.makeFrame(back, UDim2.fromScale(0, 1), UDim2.fromOffset(0, 0), GOLD)
 	ui.addCorner(fill, 8)
 	ui.art.gloss(fill, 1, 0.6)
 	w.fill = fill
 
-	w.auto = ui.makeButton(banner, UDim2.new(0.26, 0, 0, 56), UDim2.new(0.72, 0, 0, 44), Color3.fromRGB(30, 24, 16))
+	w.auto = ui.makeButton(banner, UDim2.new(0.26, 0, 0, 56), UDim2.new(0.72, 0, 0, 44), Color3.fromRGB(20, 24, 33))
 	w.auto.TextSize = 18
 	w.auto.Font = Enum.Font.GothamBlack
 	ui.art.stroke(w.auto, colors.gold, 2, 0)
@@ -94,7 +94,7 @@ end
 
 local function buildCard(ui, parent: Instance, index: number)
 	local colors = ui.colors
-	local card = ui.makeFrame(parent, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(30, 27, 24))
+	local card = ui.makeFrame(parent, UDim2.fromOffset(100, 100), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 26, 37))
 	card.LayoutOrder = index
 	card.ClipsDescendants = true
 	ui.addCorner(card, 8)
@@ -106,7 +106,7 @@ local function buildCard(ui, parent: Instance, index: number)
 	local level = ui.makeText(card, UDim2.new(1, -20, 0, 20), UDim2.fromOffset(8, 8), colors.dim, 12)
 	level.Font = Enum.Font.GothamBlack
 	level.TextXAlignment = Enum.TextXAlignment.Right
-	local back = ui.makeFrame(card, UDim2.new(1, -20, 0, 120), UDim2.fromOffset(10, 30), Color3.fromRGB(22, 20, 18))
+	local back = ui.makeFrame(card, UDim2.new(1, -20, 0, 120), UDim2.fromOffset(10, 30), Color3.fromRGB(16, 20, 28))
 	ui.addCorner(back, 6)
 	local picture = ui.makeFrame(back, UDim2.fromOffset(110, 110), UDim2.new(0.5, -55, 0, 5), Color3.new(0, 0, 0))
 	picture.BackgroundTransparency = 1
@@ -116,7 +116,7 @@ local function buildCard(ui, parent: Instance, index: number)
 	local stats = ui.makeText(card, UDim2.new(1, -16, 0, 20), UDim2.fromOffset(8, 194), GREEN, 13)
 	stats.Font = Enum.Font.GothamBold
 	stats.TextXAlignment = Enum.TextXAlignment.Center
-	local band = ui.makeText(card, UDim2.new(1, -20, 0, 22), UDim2.fromOffset(10, 218), Color3.fromRGB(30, 20, 10), 13)
+	local band = ui.makeText(card, UDim2.new(1, -20, 0, 22), UDim2.fromOffset(10, 218), Color3.fromRGB(17, 21, 30), 13)
 	band.BackgroundTransparency = 0
 	band.Font = Enum.Font.GothamBlack
 	band.TextXAlignment = Enum.TextXAlignment.Center
@@ -164,7 +164,7 @@ end
 
 local function buildRecent(ui, page: Instance)
 	local colors = ui.colors
-	local strip = ui.makeFrame(page, UDim2.new(1, -10, 0, 150), UDim2.fromOffset(0, 0), Color3.fromRGB(34, 29, 24))
+	local strip = ui.makeFrame(page, UDim2.new(1, -10, 0, 150), UDim2.fromOffset(0, 0), Color3.fromRGB(24, 29, 40))
 	strip.LayoutOrder = 3
 	ui.addCorner(strip, 10)
 	ui.art.stroke(strip, colors.dim, 1, 0.5)
@@ -179,7 +179,7 @@ local function buildRecent(ui, page: Instance)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = row
 	for index = 1, (GameConfig.AutoBuyRecent or 6) do
-		local tile = ui.makeFrame(row, UDim2.fromOffset(96, 96), UDim2.fromOffset(0, 0), Color3.fromRGB(22, 20, 18))
+		local tile = ui.makeFrame(row, UDim2.fromOffset(96, 96), UDim2.fromOffset(0, 0), Color3.fromRGB(16, 20, 28))
 		tile.LayoutOrder = index
 		ui.addCorner(tile, 6)
 		local stroke = ui.art.stroke(tile, colors.dim, 2, 0.2)

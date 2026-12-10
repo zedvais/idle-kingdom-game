@@ -86,7 +86,7 @@ local function buildCard(ui, grid: Instance, index: number)
 	gradient.Rotation = 90
 	gradient.Color = ColorSequence.new(Color3.fromRGB(120, 44, 36), Kit.CARD)
 	gradient.Parent = top
-	local frame = ui.makeFrame(card, UDim2.fromOffset(62, 62), UDim2.fromOffset(12, 10), Color3.fromRGB(40, 30, 24))
+	local frame = ui.makeFrame(card, UDim2.fromOffset(62, 62), UDim2.fromOffset(12, 10), Color3.fromRGB(26, 31, 42))
 	ui.addCorner(frame, 31)
 	ui.art.stroke(frame, ui.colors.gold, 2, 0)
 	local portrait = Instance.new("ImageLabel")
@@ -162,7 +162,7 @@ local function buildResult(ui)
 	shade.Text = ""
 	shade.AutoButtonColor = false
 	shade.Parent = layer
-	local box = ui.makeFrame(layer, UDim2.fromOffset(520, 330), UDim2.new(0.5, -260, 0.5, -165), Color3.fromRGB(30, 24, 18))
+	local box = ui.makeFrame(layer, UDim2.fromOffset(520, 330), UDim2.new(0.5, -260, 0.5, -165), Color3.fromRGB(20, 24, 34))
 	box.ZIndex = 5
 	ui.addCorner(box, 12)
 	ui.art.stroke(box, ui.colors.gold, 3, 0)
