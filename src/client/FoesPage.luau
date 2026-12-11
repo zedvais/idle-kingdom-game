@@ -13,6 +13,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(Shared:WaitForChild("GameConfig"))
 local Format = require(Shared:WaitForChild("Format"))
+local Assets = require(script.Parent:WaitForChild("Assets"))
 
 local FoesPage = {}
 
@@ -189,20 +190,21 @@ end
 
 local function buildFighter(ui, parent: Instance, x: number): any
 	local colors = ui.colors
-	local card = ui.makeFrame(parent, UDim2.new(0.34, 0, 0, 286), UDim2.new(x, 0, 0, 66), Color3.fromRGB(18, 15, 12))
-	card.BackgroundTransparency = 0.15
-	ui.addCorner(card, 8)
-	local stroke = ui.art.stroke(card, colors.gold, 2, 0.3)
-	local portrait = ui.makeFrame(card, UDim2.fromOffset(96, 96), UDim2.new(0.5, -48, 0, 12), Color3.fromRGB(40, 34, 28))
-	ui.addCorner(portrait, 10)
-	local ring = ui.art.stroke(portrait, colors.gold, 2, 0)
+	local card = ui.makeFrame(parent, UDim2.new(0.34, 0, 0, 300), UDim2.new(x, 0, 0, 60), Color3.fromRGB(18, 19, 17))
+	card.BackgroundTransparency = 0.08
+	ui.addCorner(card, 6)
+	local stroke = ui.art.stroke(card, colors.gold, 1, 0.38)
+	local portrait = ui.makeFrame(card, UDim2.fromOffset(126, 126), UDim2.new(0.5, -63, 0, 10), Color3.fromRGB(28, 28, 24))
+	portrait.ClipsDescendants = true
+	ui.addCorner(portrait, 5)
+	local ring = ui.art.stroke(portrait, colors.gold, 1, 0.2)
 	local glyph = ui.makeText(portrait, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(1, 1, 1), 60)
 	glyph.TextXAlignment = Enum.TextXAlignment.Center
 	glyph.TextScaled = false
 	glyph.ZIndex = portrait.ZIndex + 2
-	local name = centered(ui, card, 114, 26, 20, colors.text)
-	name.Font = Enum.Font.GothamBlack
-	local sub = centered(ui, card, 140, 18, 14, colors.dim)
+	local name = centered(ui, card, 142, 24, 19, colors.text)
+	name.Font = Enum.Font.GothamBold
+	local sub = centered(ui, card, 166, 18, 13, colors.dim)
 	sub.Font = Enum.Font.GothamBold
 	return {
 		card = card,
@@ -243,12 +245,12 @@ local function buildFight(ui, holder: Instance)
 	you.avatar.ScaleType = Enum.ScaleType.Crop
 	you.avatar.ZIndex = you.portrait.ZIndex + 1
 	you.avatar.Parent = you.portrait
-	ui.addCorner(you.avatar, 10)
-	you.health = bar(ui, you.card, UDim2.fromOffset(12, 166), RED)
-	you.stamina = bar(ui, you.card, UDim2.fromOffset(12, 196), BLUE)
-	you.stat = centered(ui, you.card, 230, 24, 18, colors.gold)
-	you.stat.Font = Enum.Font.GothamBlack
-	you.note = centered(ui, you.card, 254, 20, 13, colors.dim)
+	ui.addCorner(you.avatar, 5)
+	you.health = bar(ui, you.card, UDim2.fromOffset(12, 190), RED)
+	you.stamina = bar(ui, you.card, UDim2.fromOffset(12, 220), BLUE)
+	you.stat = centered(ui, you.card, 250, 22, 17, colors.gold)
+	you.stat.Font = Enum.Font.GothamBold
+	you.note = centered(ui, you.card, 274, 18, 12, colors.dim)
 	task.spawn(function()
 		local player = Players.LocalPlayer
 		local ok, image = pcall(Players.GetUserThumbnailAsync, Players, player.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
@@ -260,19 +262,25 @@ local function buildFight(ui, holder: Instance)
 	-- The foe.
 	local foe = buildFighter(ui, panel, 0.63)
 	w.foe = foe
-	foe.health = bar(ui, foe.card, UDim2.fromOffset(12, 166), RED)
-	foe.level = centered(ui, foe.card, 196, 24, 18, colors.text)
-	foe.level.Font = Enum.Font.GothamBlack
-	foe.stat = centered(ui, foe.card, 230, 24, 18, Color3.fromRGB(140, 190, 255))
-	foe.stat.Font = Enum.Font.GothamBlack
-	foe.note = centered(ui, foe.card, 254, 20, 13, colors.dim)
+	local portraitEntry = Assets.get("Foes", 1)
+	if portraitEntry then
+		foe.art = Assets.show(foe.portrait, portraitEntry, true, "FoePortrait")
+		foe.art.ZIndex = foe.portrait.ZIndex + 1
+		ui.addCorner(foe.art, 5)
+	end
+	foe.health = bar(ui, foe.card, UDim2.fromOffset(12, 190), RED)
+	foe.level = centered(ui, foe.card, 220, 24, 17, colors.text)
+	foe.level.Font = Enum.Font.GothamBold
+	foe.stat = centered(ui, foe.card, 250, 22, 17, Color3.fromRGB(139, 163, 177))
+	foe.stat.Font = Enum.Font.GothamBold
+	foe.note = centered(ui, foe.card, 274, 18, 12, colors.dim)
 
-	-- VS in the middle.
-	local vs = ui.makeText(panel, UDim2.new(0.26, 0, 0, 80), UDim2.new(0.37, 0, 0, 130), colors.gold, 72)
-	vs.Font = ui.art.Fonts.title
-	vs.Text = "VS"
+	-- A quiet divider rather than a bouncing arcade-style VS emblem.
+	local vs = ui.makeText(panel, UDim2.new(0.26, 0, 0, 60), UDim2.new(0.37, 0, 0, 140), colors.gold, 34)
+	vs.Font = ui.art.Fonts.heading
+	vs.Text = "VERSUS"
 	vs.TextXAlignment = Enum.TextXAlignment.Center
-	vs.TextStrokeTransparency = 0.2
+	vs.TextStrokeTransparency = 0.55
 	vs.ZIndex = 410
 	w.vs = vs
 	local hint = ui.makeText(panel, UDim2.new(0.22, 0, 0, 70), UDim2.new(0.39, 0, 0, 214), colors.text, 14)
@@ -337,8 +345,10 @@ local function buildRewards(ui, holder: Instance)
 	local daily = rewardRow(ui, strip, 8, "DAILY CLEAR")
 	daily.gold = tile(ui, daily.list, 1)
 	daily.gold.glyph.Text = "\u{1F4B0}"
+	ui.art.setIcon(daily.gold.glyph, "gold")
 	daily.xp = tile(ui, daily.list, 2)
 	daily.xp.glyph.Text = "\u{2B50}"
+	ui.art.setIcon(daily.xp.glyph, "xp")
 	daily.tokens = tile(ui, daily.list, 3)
 	daily.tokens.glyph.Text = ""
 	coin(ui, daily.tokens.frame, 28, UDim2.fromOffset(12, 15))
@@ -349,11 +359,13 @@ local function buildRewards(ui, holder: Instance)
 	daily.set = tile(ui, daily.list, 5)
 	daily.set.frame.Size = UDim2.fromOffset(150, 58)
 	daily.set.glyph.Text = "\u{1F6E1}\u{FE0F}"
+	ui.art.setIcon(daily.set.glyph, "Armor")
 	w.daily = daily
 
 	local first = rewardRow(ui, strip, 84, "FIRST CLEAR")
 	first.crowns = tile(ui, first.list, 1)
 	first.crowns.glyph.Text = "\u{1F451}"
+	ui.art.setIcon(first.crowns.glyph, "crowns")
 	first.tokens = tile(ui, first.list, 2)
 	first.tokens.glyph.Text = ""
 	coin(ui, first.tokens.frame, 28, UDim2.fromOffset(12, 15))
@@ -411,9 +423,17 @@ local function buildSidebar(ui, holder: Instance)
 		row:SetAttribute("NoGlow", true)
 		local stroke = ui.art.stroke(row, colors.gold, 2, 1)
 		local portrait = ui.makeFrame(row, UDim2.fromOffset(48, 48), UDim2.fromOffset(6, 6), HOUSE_COLORS[stage.house] or colors.row)
-		ui.addCorner(portrait, 6)
+		portrait.ClipsDescendants = true
+		ui.addCorner(portrait, 4)
 		local glyph = ui.makeText(portrait, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(1, 1, 1), 28)
 		glyph.TextXAlignment = Enum.TextXAlignment.Center
+		local portraitEntry = Assets.get("Foes", stage.index)
+		local art
+		if portraitEntry then
+			art = Assets.show(portrait, portraitEntry, true, "FoePortrait")
+			art.ZIndex = portrait.ZIndex + 1
+			ui.addCorner(art, 4)
+		end
 		local number = ui.makeText(row, UDim2.new(1, -150, 0, 16), UDim2.fromOffset(62, 8), colors.gold, 12)
 		number.Font = Enum.Font.GothamBlack
 		number.Text = `STAGE {stage.index}`
@@ -425,7 +445,7 @@ local function buildSidebar(ui, holder: Instance)
 		local status = ui.makeText(row, UDim2.fromOffset(84, 44), UDim2.new(1, -90, 0, 8), colors.dim, 11)
 		status.Font = Enum.Font.GothamBlack
 		status.TextXAlignment = Enum.TextXAlignment.Right
-		stageRows[stage.id] = { row = row, stroke = stroke, portrait = portrait, glyph = glyph, name = name, status = status, number = number }
+		stageRows[stage.id] = { row = row, stroke = stroke, portrait = portrait, glyph = glyph, art = art, name = name, status = status, number = number }
 		row.Activated:Connect(function()
 			selected = stage.id
 			FoesPage.draw(latest, ui)
@@ -497,6 +517,10 @@ local function buildSupplyCard(ui, parent: Instance, item, order: number)
 		local glyph = ui.makeText(picture, UDim2.fromScale(1, 1), UDim2.fromOffset(0, 0), Color3.new(1, 1, 1), 42)
 		glyph.TextXAlignment = Enum.TextXAlignment.Center
 		glyph.Text = SUPPLY_GLYPHS[item.kind] or "\u{1F381}"
+		local iconKey = ({ health = "health", energy = "energy", stamina = "stamina", xpBoost = "xp", skill = "Skills" })[item.kind]
+		if iconKey then
+			ui.art.setIcon(glyph, iconKey)
+		end
 	end
 	local name = ui.makeText(card, UDim2.new(1, -104, 0, 26), UDim2.fromOffset(96, 12), colors.text, 18)
 	name.Font = Enum.Font.GothamBlack
@@ -691,9 +715,17 @@ local function drawFight(state, ui, stage)
 	local foe = w.foe
 	local known = reached(state, stage)
 	foe.portrait.BackgroundColor3 = if known then color else Color3.new(0, 0, 0)
-	foe.glyph.Text = if known then FOE_GLYPHS[stage.index] or "\u{1F409}" else "???"
-	foe.glyph.TextSize = if known then 60 else 34
-	foe.glyph.Font = Enum.Font.GothamBlack
+	local portraitEntry = Assets.get("Foes", stage.index)
+	if foe.art and type(portraitEntry) == "string" then
+		foe.art.Image = portraitEntry
+		foe.art.ImageColor3 = if known then Color3.new(1, 1, 1) else Color3.fromRGB(48, 46, 42)
+		foe.art.ImageTransparency = if known then 0 else 0.3
+		foe.glyph.Text = ""
+	else
+		foe.glyph.Text = if known then FOE_GLYPHS[stage.index] or "" else ""
+		foe.glyph.TextSize = 60
+		foe.glyph.Font = Enum.Font.GothamBold
+	end
 	foe.name.Text = stage.name
 	foe.sub.Text = string.upper(stage.title)
 	local cleared = state.stageCleared[stage.id] == true
@@ -785,8 +817,14 @@ local function drawSidebar(state, ui)
 		row.row.BackgroundColor3 = if on then Color3.fromRGB(120, 92, 36) else Color3.fromRGB(42, 36, 29)
 		row.stroke.Transparency = if on then 0 else 1
 		row.portrait.BackgroundColor3 = if known then HOUSE_COLORS[stage.house] or colors.row else Color3.new(0, 0, 0)
-		row.glyph.Text = if known then FOE_GLYPHS[stage.index] or "" else "?"
-		row.glyph.TextColor3 = if known then Color3.new(1, 1, 1) else colors.dim
+		if row.art then
+			row.art.ImageColor3 = if known then Color3.new(1, 1, 1) else Color3.fromRGB(48, 46, 42)
+			row.art.ImageTransparency = if known then 0 else 0.3
+			row.glyph.Text = ""
+		else
+			row.glyph.Text = if known then FOE_GLYPHS[stage.index] or "" else ""
+			row.glyph.TextColor3 = if known then Color3.new(1, 1, 1) else colors.dim
+		end
 		local text, color
 		if state.stageCleared[stage.id] then
 			text, color = "DONE\nTODAY", GREEN
@@ -862,13 +900,13 @@ function FoesPage.draw(state, ui)
 	end
 end
 
--- The "VS" pops on every attack.
+-- A restrained impact pulse on every attack.
 function FoesPage.pulse()
 	if w.vs then
 		local scale = Instance.new("UIScale")
-		scale.Scale = 1.3
+		scale.Scale = 1.08
 		scale.Parent = w.vs
-		local tween = TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 })
+		local tween = TweenService:Create(scale, TweenInfo.new(0.18, Enum.EasingStyle.Quad), { Scale = 1 })
 		tween:Play()
 		tween.Completed:Connect(function()
 			scale:Destroy()

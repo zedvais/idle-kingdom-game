@@ -1,6 +1,5 @@
--- The game's look, drawn in code: no uploaded images. Colors, fonts,
--- icons (emoji) and small helpers that dress up frames and buttons with
--- gradients, borders, corner studs and hover effects.
+-- Grounded dark-fantasy UI: charcoal, weathered brown, parchment and antique
+-- brass. Painted icons come from Assets.luau; emoji remain fallback glyphs.
 
 local TweenService = game:GetService("TweenService")
 
@@ -20,24 +19,24 @@ Art.Fonts = {
 }
 
 Art.Colors = {
-	ink = Color3.fromRGB(14, 10, 8),
-	gold = Color3.fromRGB(240, 196, 80),
-	goldDark = Color3.fromRGB(150, 108, 40),
-	goldLight = Color3.fromRGB(255, 232, 160),
-	wood = Color3.fromRGB(62, 42, 28),
-	woodDark = Color3.fromRGB(36, 24, 16),
-	parchment = Color3.fromRGB(232, 214, 172),
-	blood = Color3.fromRGB(150, 36, 32),
+	ink = Color3.fromRGB(12, 13, 12),
+	gold = Color3.fromRGB(190, 157, 96),
+	goldDark = Color3.fromRGB(108, 88, 55),
+	goldLight = Color3.fromRGB(225, 207, 164),
+	wood = Color3.fromRGB(43, 40, 34),
+	woodDark = Color3.fromRGB(24, 25, 22),
+	parchment = Color3.fromRGB(220, 211, 188),
+	blood = Color3.fromRGB(112, 49, 43),
 }
 
 -- Banner colors for each group of pages in the left menu.
 Art.GroupColors = {
-	Realm = Color3.fromRGB(46, 84, 150),
-	Daily = Color3.fromRGB(36, 120, 110),
-	Campaign = Color3.fromRGB(150, 44, 38),
-	Arena = Color3.fromRGB(170, 96, 36),
-	Court = Color3.fromRGB(104, 58, 140),
-	Treasury = Color3.fromRGB(176, 130, 30),
+	Realm = Color3.fromRGB(60, 72, 70),
+	Daily = Color3.fromRGB(57, 77, 68),
+	Campaign = Color3.fromRGB(103, 55, 47),
+	Arena = Color3.fromRGB(104, 76, 48),
+	Court = Color3.fromRGB(72, 62, 77),
+	Treasury = Color3.fromRGB(105, 87, 51),
 }
 
 -- An emoji for every page, popup and resource.
@@ -81,6 +80,15 @@ Art.Icons = {
 	scroll = "\u{1F4DC}",
 }
 
+local iconKeyByGlyph = {}
+for key, glyph in Art.Icons do
+	if iconKeyByGlyph[glyph] == nil then
+		iconKeyByGlyph[glyph] = key
+	end
+end
+-- Crossed swords usually means equipment in the shared UI helpers.
+iconKeyByGlyph[Art.Icons.Weapon] = "Weapon"
+
 ---------------------------------------------------------------------------
 -- Small tools
 ---------------------------------------------------------------------------
@@ -117,16 +125,13 @@ local function cornerOf(instance: Instance): UDim
 	return if existing then existing.CornerRadius else UDim.new(0, 6)
 end
 
--- A vertical gradient that multiplies the background: light top, dark
--- bottom. Works with any background color, so buttons keep their color.
+-- A restrained vertical material shade, without the old glossy highlight.
 function Art.gloss(instance: Instance, top: number?, bottom: number?)
 	local gradient = Instance.new("UIGradient")
-	local hi = top or 1
-	local lo = bottom or 0.72
+	local hi = math.max(top or 0.98, 0.94)
+	local lo = math.max(bottom or 0.88, 0.82)
 	gradient.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, Color3.new(hi, hi, hi)),
-		ColorSequenceKeypoint.new(0.5, Color3.new((hi + lo) / 2 + 0.06, (hi + lo) / 2 + 0.06, (hi + lo) / 2 + 0.06)),
-		ColorSequenceKeypoint.new(0.52, Color3.new((hi + lo) / 2, (hi + lo) / 2, (hi + lo) / 2)),
 		ColorSequenceKeypoint.new(1, Color3.new(lo, lo, lo)),
 	})
 	gradient.Rotation = 90
@@ -138,7 +143,7 @@ end
 function Art.grain(instance: Instance, rotation: number?)
 	local gradient = Instance.new("UIGradient")
 	local points = {}
-	local shades = { 1, 0.9, 0.97, 0.86, 1, 0.92, 0.84, 0.96, 0.9, 1, 0.88 }
+	local shades = { 1, 0.98, 0.99, 0.96, 1, 0.98, 0.95, 0.99, 0.97, 1, 0.96 }
 	for index, value in shades do
 		table.insert(points, ColorSequenceKeypoint.new((index - 1) / (#shades - 1), Color3.new(value, value * 0.97, value * 0.94)))
 	end
@@ -158,38 +163,19 @@ function Art.stroke(instance: Instance, color: Color3, thickness: number?, trans
 	return s
 end
 
--- Four little gold diamonds on the corners of a panel, like rivets.
-function Art.studs(instance: GuiObject, size: number?)
-	local s = size or 8
-	for _, spot in { Vector2.new(0, 0), Vector2.new(1, 0), Vector2.new(0, 1), Vector2.new(1, 1) } do
-		local stud = Instance.new("Frame")
-		stud.Name = "Stud"
-		stud.Size = UDim2.fromOffset(s, s)
-		stud.AnchorPoint = Vector2.new(0.5, 0.5)
-		stud.Position = UDim2.new(spot.X, if spot.X == 0 then s else -s, spot.Y, if spot.Y == 0 then s else -s)
-		stud.Rotation = 45
-		stud.BackgroundColor3 = Art.Colors.gold
-		stud.BorderSizePixel = 0
-		stud.ZIndex = instance.ZIndex + 1
-		stud.Parent = instance
-		Art.gloss(stud, 1, 0.6)
-		Art.stroke(stud, Art.Colors.woodDark, 1, 0.3)
-	end
-end
+-- Kept as a compatibility hook for older page modules. Decorative rivets
+-- are intentionally omitted from the quieter material treatment.
+function Art.studs(_instance: GuiObject, _size: number?) end
 
--- A big panel (top bar, left menu, page area, popups): wood grain, a
--- gold rim and corner studs.
-function Art.panel(frame: GuiObject, studs: boolean?)
+-- Large surfaces use subtle grain and a thin, aged-brass edge.
+function Art.panel(frame: GuiObject, _studs: boolean?)
 	Art.grain(frame, 90)
 	for _, child in frame:GetChildren() do
 		if child:IsA("UIStroke") then
 			child:Destroy()
 		end
 	end
-	Art.stroke(frame, Art.Colors.goldDark, 2, 0.1)
-	if studs ~= false then
-		Art.studs(frame)
-	end
+	Art.stroke(frame, Art.Colors.goldDark, 1, 0.32)
 end
 
 -- A row or card inside a page: soft gradient, thin warm edge.
@@ -201,7 +187,7 @@ end
 -- dark one on press. No size change, so lists and grids never shift.
 function Art.button(button: GuiButton)
 	Art.gloss(button)
-	local edge = Art.stroke(button, Art.Colors.ink, 1.5, 0.35)
+	local edge = Art.stroke(button, Art.Colors.ink, 1, 0.48)
 	-- Clear buttons (click areas over other things) get no edge.
 	local function syncEdge()
 		edge.Enabled = button.BackgroundTransparency < 0.9
@@ -263,6 +249,10 @@ function Art.icon(parent: Instance, glyph: string, size: number, position: UDim2
 	label.Font = Enum.Font.GothamMedium
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.Parent = parent
+	local key = iconKeyByGlyph[glyph]
+	if key then
+		Art.setIcon(label, key)
+	end
 	return label
 end
 
@@ -272,8 +262,7 @@ function Art.setIcon(label: TextLabel, key: string)
 	Assets.icon(label, key, Art.Icons[key] or "")
 end
 
--- A round badge with an emoji in it, ringed in gold: page emblems and
--- popup titles.
+-- A compact painted emblem with a fine brass border.
 function Art.emblem(parent: Instance, glyph: string, size: number, position: UDim2, color: Color3): (Frame, TextLabel)
 	local disc = Instance.new("Frame")
 	disc.Name = "Emblem"
@@ -282,70 +271,37 @@ function Art.emblem(parent: Instance, glyph: string, size: number, position: UDi
 	disc.BackgroundColor3 = color
 	disc.BorderSizePixel = 0
 	disc.Parent = parent
-	corner(disc, UDim.new(0.5, 0))
-	Art.gloss(disc, 1, 0.55)
-	Art.stroke(disc, Art.Colors.gold, 2, 0)
+	corner(disc, UDim.new(0, 6))
+	Art.gloss(disc, 0.98, 0.86)
+	Art.stroke(disc, Art.Colors.goldDark, 1, 0.2)
 	local inner = Art.icon(disc, glyph, math.floor(size * 0.62), UDim2.fromScale(0.5, 0.5))
 	inner.AnchorPoint = Vector2.new(0.5, 0.5)
 	return disc, inner
 end
 
--- A castle skyline drawn with blocks, for banners. Fills its parent's
--- bottom; color is the silhouette color.
-function Art.skyline(parent: Instance, color: Color3, transparency: number)
+-- Painted landscape used behind page headers and fight panels. The function
+-- name remains for compatibility with the existing page modules.
+function Art.skyline(parent: Instance, _color: Color3, transparency: number)
 	local holder = Instance.new("Frame")
 	holder.Name = "Skyline"
 	holder.Size = UDim2.fromScale(1, 1)
 	holder.BackgroundTransparency = 1
 	holder.ClipsDescendants = true
 	holder.Parent = parent
-	-- { x share, width px, height px, merlons }
-	local shapes = {
-		{ 0.02, 26, 30, 3 },
-		{ 0.08, 60, 18, 0 },
-		{ 0.15, 34, 44, 3 },
-		{ 0.24, 80, 22, 5 },
-		{ 0.38, 22, 52, 0 },
-		{ 0.45, 70, 26, 4 },
-		{ 0.57, 30, 40, 3 },
-		{ 0.64, 90, 16, 0 },
-		{ 0.78, 28, 48, 3 },
-		{ 0.86, 64, 24, 4 },
-		{ 0.95, 24, 36, 2 },
-	}
-	for _, shape in shapes do
-		local block = Instance.new("Frame")
-		block.AnchorPoint = Vector2.new(0, 1)
-		block.Position = UDim2.new(shape[1], 0, 1, 0)
-		block.Size = UDim2.fromOffset(shape[2], shape[3])
-		block.BackgroundColor3 = color
-		block.BackgroundTransparency = transparency
-		block.BorderSizePixel = 0
-		block.Parent = holder
-		local merlons = shape[4]
-		if merlons > 0 then
-			local gap = shape[2] / (merlons * 2 - 1)
-			for index = 0, merlons - 1 do
-				local merlon = Instance.new("Frame")
-				merlon.AnchorPoint = Vector2.new(0, 1)
-				merlon.Position = UDim2.fromOffset(math.floor(index * gap * 2), 0)
-				merlon.Size = UDim2.fromOffset(math.max(2, math.floor(gap)), 6)
-				merlon.BackgroundColor3 = color
-				merlon.BackgroundTransparency = transparency
-				merlon.BorderSizePixel = 0
-				merlon.Parent = block
-			end
-		elseif shape[3] > 40 then
-			-- A spire on tall towers.
-			local spire = Instance.new("Frame")
-			spire.AnchorPoint = Vector2.new(0.5, 1)
-			spire.Position = UDim2.fromScale(0.5, 0)
-			spire.Size = UDim2.fromOffset(4, 12)
-			spire.BackgroundColor3 = color
-			spire.BackgroundTransparency = transparency
-			spire.BorderSizePixel = 0
-			spire.Parent = block
-		end
+	local entry = Assets.get("Effects", "Backdrop")
+	if entry and parent:IsA("GuiObject") then
+		holder.ZIndex = parent.ZIndex
+		local art = Assets.show(holder, entry, true, "PaintedBackdrop")
+		art.ImageColor3 = Color3.fromRGB(170, 174, 166)
+		art.ImageTransparency = math.clamp(transparency * 0.45 + 0.08, 0, 0.85)
+		art.ZIndex = holder.ZIndex
+		local shade = Instance.new("Frame")
+		shade.Size = UDim2.fromScale(1, 1)
+		shade.BackgroundColor3 = Color3.fromRGB(10, 12, 11)
+		shade.BackgroundTransparency = 0.48
+		shade.BorderSizePixel = 0
+		shade.ZIndex = holder.ZIndex
+		shade.Parent = holder
 	end
 	return holder
 end
@@ -357,7 +313,7 @@ function Art.shine(frame: GuiObject, every: number?)
 	streak.Name = "Shine"
 	streak.Size = UDim2.fromScale(1, 1)
 	streak.BackgroundColor3 = Color3.new(1, 1, 1)
-	streak.BackgroundTransparency = 0.55
+	streak.BackgroundTransparency = 0.86
 	streak.BorderSizePixel = 0
 	streak.Active = false
 	streak.ZIndex = frame.ZIndex
@@ -370,7 +326,7 @@ function Art.shine(frame: GuiObject, every: number?)
 	gradient.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1),
 		NumberSequenceKeypoint.new(0.42, 1),
-		NumberSequenceKeypoint.new(0.5, 0.2),
+		NumberSequenceKeypoint.new(0.5, 0.72),
 		NumberSequenceKeypoint.new(0.58, 1),
 		NumberSequenceKeypoint.new(1, 1),
 	})
@@ -379,8 +335,8 @@ function Art.shine(frame: GuiObject, every: number?)
 	task.spawn(function()
 		while streak.Parent do
 			gradient.Offset = Vector2.new(-1, 0)
-			Art.tween(gradient, 0.9, { Offset = Vector2.new(1, 0) }, Enum.EasingStyle.Sine)
-			task.wait((every or 4) + math.random() * 2)
+			Art.tween(gradient, 1.4, { Offset = Vector2.new(1, 0) }, Enum.EasingStyle.Sine)
+			task.wait((every or 7) + 4 + math.random() * 3)
 		end
 	end)
 	return streak

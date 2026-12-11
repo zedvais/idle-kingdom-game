@@ -195,7 +195,7 @@ function Kit.pop(object: GuiObject, from: number)
 	end
 	if scale then
 		scale.Scale = from
-		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	end
 end
 
@@ -207,7 +207,7 @@ function Kit.popAll(root: Instance)
 			index += 1
 			scale.Scale = 0.75
 			task.delay(math.min(index, 20) * 0.03, function()
-				TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+				TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 			end)
 		end
 	end

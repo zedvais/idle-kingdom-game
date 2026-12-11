@@ -232,8 +232,8 @@ local function flipIn()
 		part.scale.Scale = 0.6
 		part.card.Rotation = -6
 		task.delay(index * 0.05, function()
-			TweenService:Create(part.scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-			TweenService:Create(part.card, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
+			TweenService:Create(part.scale, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+			TweenService:Create(part.card, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
 		end)
 	end
 end
@@ -244,7 +244,7 @@ local function stampIn(part)
 	scale.Parent = part.stamp
 	scale.Scale = 2.2
 	part.stamp.TextTransparency = 1
-	TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	TweenService:Create(part.stamp, TweenInfo.new(0.2), { TextTransparency = 0 }):Play()
 end
 

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "warhorse",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/warhorse.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-_1pb7e3j/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-_1pb7e3j/worker.pid"
+  },
+  {
+    "name": "elk",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/elk.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-n1boho9r/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-n1boho9r/worker.pid"
+  },
+  {
+    "name": "griffin",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/griffin.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-z8s73a2d/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-z8s73a2d/worker.pid"
+  },
+  {
+    "name": "salamander",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/salamander.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-43c9zmy7/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-43c9zmy7/worker.pid"
+  },
+  {
+    "name": "nightmare",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/nightmare.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-91mlvt5d/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-91mlvt5d/worker.pid"
+  },
+  {
+    "name": "chest",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/chest.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-lpmca33y/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-lpmca33y/worker.pid"
+  },
+  {
+    "name": "keep",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/keep.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q56baoxp/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q56baoxp/worker.pid"
+  },
+  {
+    "name": "estate",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/estate.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-eexcwx_w/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-eexcwx_w/worker.pid"
+  },
+  {
+    "name": "holdings",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/holdings.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-lbzqovlm/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-lbzqovlm/worker.pid"
+  },
+  {
+    "name": "research",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/research.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-awo9z69m/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-awo9z69m/worker.pid"
+  },
+  {
+    "name": "bank",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/bank.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-nexr2ds5/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-nexr2ds5/worker.pid"
+  },
+  {
+    "name": "bounties",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/bounties.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-m6jgbg5k/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-m6jgbg5k/worker.pid"
+  },
+  {
+    "name": "festival",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/festival.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-f9qy_qhy/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-f9qy_qhy/worker.pid"
+  },
+  {
+    "name": "quests",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/quests.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ph020p96/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ph020p96/worker.pid"
+  },
+  {
+    "name": "foes",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/foes.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-s5do1ri_/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-s5do1ri_/worker.pid"
+  },
+  {
+    "name": "expeditions",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/expeditions.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2yy74gq8/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2yy74gq8/worker.pid"
+  },
+  {
+    "name": "rankings",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/rankings.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q2dwly3r/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q2dwly3r/worker.pid"
+  },
+  {
+    "name": "war-chronicle",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/war-chronicle.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-wcuwqdya/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-wcuwqdya/worker.pid"
+  },
+  {
+    "name": "warband",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/warband.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-aye28aze/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-aye28aze/worker.pid"
+  },
+  {
+    "name": "barracks",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/icons/barracks.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-1jieyz0v/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-1jieyz0v/worker.pid"
+  }
+]

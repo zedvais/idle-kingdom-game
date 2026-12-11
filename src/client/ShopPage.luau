@@ -482,7 +482,7 @@ function ShopPage.popIn()
 			index += 1
 			scale.Scale = 0.7
 			task.delay(index * 0.04, function()
-				TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+				TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 			end)
 		end
 	end

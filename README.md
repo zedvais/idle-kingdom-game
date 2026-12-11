@@ -18,8 +18,34 @@ folders into a Roblox place.
 
 ## Trying the game
 
-The quick way needs no tools: open the latest `IdleKingdom.rbxlx` place file
-in Roblox Studio and press Play.
+1. Copy the optimized artwork into Roblox Studio's local content folder:
+
+   ```
+   python3 tools/install_artwork.py
+   ```
+
+   The script finds the standard Studio installation on macOS and Windows. If
+   Studio is installed somewhere else, pass
+   `--studio-content /path/to/RobloxStudio/content`. Restart Studio if it was
+   open while the script ran.
+
+2. Open the latest `IdleKingdom.rbxlx` place file in Roblox Studio and press
+   Play.
+
+The game uses a painted dark-fantasy art set. `artwork/optimized/` contains the
+100 lightweight images loaded by the client; the larger originals remain under
+`artwork/` for editing. The preview installer only copies local files and does
+not upload anything or require Roblox credentials.
+
+### Publishing the artwork
+
+`rbxasset://IdleKingdom/optimized/...` works only with files installed in
+Roblox Studio's local `content` folder; it is not a published-game upload
+mechanism. Before publishing, upload the images in `artwork/optimized/` with
+Studio's Asset Manager, then replace the generated paths in
+`src/client/ArtAssets.luau` with their `rbxassetid://...` URLs. You can also
+override individual slots in `src/client/Assets.luau` without changing the
+catalog.
 
 ## Building the place file yourself
 

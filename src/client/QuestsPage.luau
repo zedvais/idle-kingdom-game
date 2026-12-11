@@ -249,7 +249,7 @@ function QuestsPage.pop(ui, card, info)
 	local scale = Instance.new("UIScale")
 	scale.Scale = 0.6
 	scale.Parent = label
-	TweenService:Create(scale, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	TweenService:Create(scale, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	local rise = TweenService:Create(label, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		Position = UDim2.new(1, -153, 0, 14),
 		TextTransparency = 1,

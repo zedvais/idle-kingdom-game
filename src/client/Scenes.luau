@@ -1,12 +1,6 @@
--- Small animated pictures drawn with plain frames: one for each Keep level
--- (Timber Hall to Sunspire Palace), each Estate building and each holding.
---
--- Kept light on purpose: every picture is a few dozen frames, all the
--- motion runs from one shared loop 20 times a second, and a picture only
--- moves while its page is open.
---
--- Every picture is drawn on a 120 x 80 canvas (pixels, y grows down) and
--- scaled to fit with a UIScale.
+-- Painted scenes for every Keep level, Estate building and holding. A shared
+-- loop adds only slow camera drift and faint mist while the page is open.
+-- The older frame drawings remain below solely as an emergency fallback.
 
 local RunService = game:GetService("RunService")
 local Assets = require(script.Parent:WaitForChild("Assets"))
@@ -778,9 +772,9 @@ end
 -- Making a picture
 ---------------------------------------------------------------------------
 
--- Uploaded art from Assets.luau, cropped to fill the holder. Nil when the
--- slot is empty (then the picture is drawn in code).
-local function uploaded(holder: GuiObject, subgroup: string, key: any): Frame?
+-- Painted art with a subtle camera drift and two translucent mist layers.
+-- The canvas is created once; resizing never rebuilds the scene.
+local function uploaded(holder: GuiObject, subgroup: string, key: any, gate: () -> boolean): Frame?
 	local entry = Assets.get("Pictures", key, subgroup)
 	if not entry then
 		return nil
@@ -793,9 +787,67 @@ local function uploaded(holder: GuiObject, subgroup: string, key: any): Frame?
 	canvas.ZIndex = holder.ZIndex
 	canvas.Parent = holder
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 6)
+	corner.CornerRadius = UDim.new(0, 4)
 	corner.Parent = canvas
-	Assets.show(canvas, entry, true)
+
+	local picture = Assets.show(canvas, entry, true, "PaintedScene")
+	picture.AnchorPoint = Vector2.new(0.5, 0.5)
+	picture.Position = UDim2.fromScale(0.5, 0.5)
+	picture.Size = UDim2.fromScale(1.06, 1.06)
+	picture.ZIndex = canvas.ZIndex + 1
+
+	local mistEntry = Assets.get("Effects", "Mist")
+	local mistBack, mistFront
+	if mistEntry then
+		mistBack = Assets.show(canvas, mistEntry, false, "MistBack")
+		mistBack.Size = UDim2.fromScale(1.3, 0.46)
+		mistBack.Position = UDim2.fromScale(-0.1, 0.5)
+		mistBack.ImageColor3 = Color3.fromRGB(174, 181, 174)
+		mistBack.ImageTransparency = 0.88
+		mistBack.ZIndex = canvas.ZIndex + 2
+		mistFront = Assets.show(canvas, mistEntry, false, "MistFront")
+		mistFront.Size = UDim2.fromScale(1.15, 0.34)
+		mistFront.Position = UDim2.fromScale(0.15, 0.68)
+		mistFront.ImageColor3 = Color3.fromRGB(193, 190, 175)
+		mistFront.ImageTransparency = 0.92
+		mistFront.ZIndex = canvas.ZIndex + 3
+	end
+
+	-- A dark lower vignette keeps names and controls readable over the art.
+	local shade = Instance.new("Frame")
+	shade.Name = "ReadabilityShade"
+	shade.Size = UDim2.fromScale(1, 1)
+	shade.BackgroundColor3 = Color3.fromRGB(8, 9, 8)
+	shade.BorderSizePixel = 0
+	shade.ZIndex = canvas.ZIndex + 4
+	shade.Parent = canvas
+	local fade = Instance.new("UIGradient")
+	fade.Rotation = 90
+	fade.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.55),
+		NumberSequenceKeypoint.new(0.42, 0.94),
+		NumberSequenceKeypoint.new(0.72, 0.82),
+		NumberSequenceKeypoint.new(1, 0.28),
+	})
+	fade.Parent = shade
+
+	local seed = (tonumber(key) or #tostring(key)) * 0.73
+	table.insert(movers, {
+		root = canvas,
+		gate = gate,
+		steps = {
+			function(t)
+				picture.Position = UDim2.fromScale(0.5 + math.sin(t * 0.035 + seed) * 0.012, 0.5 + math.cos(t * 0.028 + seed) * 0.009)
+				if mistBack then
+					mistBack.Position = UDim2.fromScale(-0.12 + math.sin(t * 0.025 + seed) * 0.07, 0.5)
+				end
+				if mistFront then
+					mistFront.Position = UDim2.fromScale(0.12 + math.cos(t * 0.021 + seed) * 0.06, 0.68)
+				end
+			end,
+		},
+	})
+	startLoop()
 	return canvas
 end
 
@@ -889,7 +941,7 @@ end
 -- width is the canvas width (default 120, the height is always 80).
 function Scenes.keep(holder: GuiObject, level: number, gate: () -> boolean, width: (number | string)?): Frame
 	level = math.clamp(level, 1, #KEEPS)
-	local art = uploaded(holder, "keep", level)
+	local art = uploaded(holder, "keep", level, gate)
 	if art then
 		return art
 	end
@@ -899,7 +951,7 @@ end
 
 -- An Estate building picture, by building key. Nil for unknown keys.
 function Scenes.building(holder: GuiObject, key: string, gate: () -> boolean, width: (number | string)?): Frame?
-	local art = uploaded(holder, "building", key)
+	local art = uploaded(holder, "building", key, gate)
 	if art then
 		return art
 	end
@@ -912,7 +964,7 @@ end
 
 -- A Holdings picture, by holding id. Nil for unknown ids.
 function Scenes.holding(holder: GuiObject, id: string, gate: () -> boolean, width: (number | string)?): Frame?
-	local art = uploaded(holder, "holding", id)
+	local art = uploaded(holder, "holding", id, gate)
 	if art then
 		return art
 	end

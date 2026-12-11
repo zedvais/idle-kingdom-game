@@ -1,5 +1,6 @@
--- Real art goes here. Every slot is "" for now, which means "keep using
--- the picture drawn in code". To use your own art:
+-- Custom art overrides. Empty slots use the generated dark-fantasy catalog
+-- in ArtAssets.luau; procedural drawings remain only as an emergency fallback.
+-- To use your own uploaded art:
 --
 --   1. Upload the image in Studio (Asset Manager > Images, or the
 --      Toolbox), right click it and Copy Asset ID.
@@ -19,10 +20,11 @@
 -- (256 x 256, transparent background).
 
 local RunService = game:GetService("RunService")
+local ArtAssets = require(script.Parent:WaitForChild("ArtAssets"))
 
 local Assets = {}
 
--- Big animated scenes.
+-- Large painted scenes (subtle drift and mist are added by Scenes.luau).
 Assets.Pictures = {
 	-- Keep levels 1 to 8 (Keep page, Estate banner).
 	keep = {
@@ -101,6 +103,18 @@ Assets.Icons = {
 --   ["Bastard Sword"] = "rbxassetid://1234567890",
 Assets.Items = {}
 
+-- Optional overrides by archetype (sword, bow, plate, horse, and so on).
+Assets.ItemTypes = {}
+
+-- Painted boss portraits, in stage order.
+Assets.Foes = {}
+
+-- Full-screen backdrop and soft mist used by scenes and reveal effects.
+Assets.Effects = {
+	Backdrop = "",
+	Mist = "",
+}
+
 -- Chest pictures, by rarity (won chests) or chest id (Market and Royal
 -- Coffer chests: sack, strongbox, warchest, and the coffer keys).
 Assets.Chests = {
@@ -117,17 +131,32 @@ Assets.Chests = {
 -- Helpers used by the drawing code. Nothing to edit below.
 ---------------------------------------------------------------------------
 
--- The slot's art, or nil when it is empty.
+-- A custom slot wins; an empty slot falls back to the generated catalog.
 function Assets.get(group: string, key: any, subgroup: string?): any
 	local list = Assets[group]
 	if subgroup and list then
 		list = list[subgroup]
 	end
 	local entry = list and list[key]
-	if entry == nil or entry == "" then
+	if entry ~= nil and entry ~= "" then
+		return entry
+	end
+
+	local fallback
+	if group == "Pictures" then
+		local pictures = ArtAssets.Pictures[subgroup or ""]
+		fallback = pictures and pictures[key]
+	elseif group == "Icons" or group == "ItemTypes" or group == "Foes" then
+		fallback = ArtAssets[group][key]
+	elseif group == "Chests" then
+		fallback = ArtAssets.Chest
+	elseif group == "Effects" then
+		fallback = ArtAssets[key]
+	end
+	if fallback == nil or fallback == "" then
 		return nil
 	end
-	return entry
+	return fallback
 end
 
 local sheets = {} -- animated ImageLabels

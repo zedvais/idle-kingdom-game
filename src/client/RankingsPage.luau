@@ -229,7 +229,7 @@ function RankingsPage.draw(state, ui)
 		end
 		if changed then
 			part.block.Size = UDim2.new(1, 0, 0, 0)
-			TweenService:Create(part.block, TweenInfo.new(0.5 + place * 0.1, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			TweenService:Create(part.block, TweenInfo.new(0.5 + place * 0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 				Size = UDim2.new(1, 0, 0, part.height),
 			}):Play()
 		end

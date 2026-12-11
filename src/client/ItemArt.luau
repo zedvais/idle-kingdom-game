@@ -1,15 +1,6 @@
--- Item pictures drawn with frames: every weapon, armor and mount, and the
--- chests. Each rarity has its own glow behind the item:
---   Common     none
---   Uncommon   a soft green halo
---   Rare       a blue halo that breathes
---   Epic       a purple halo with slow light rays
---   Legendary  a gold halo, more rays and sparkles
---   Mythic     a red halo, two ray wheels turning both ways, sparkles
---
--- Light on purpose: a picture is drawn once (ItemArt.set only redraws when
--- the item changes), and the glows move from one loop at 20 updates a second,
--- only while the picture is on screen.
+-- Painted item illustrations with a restrained rarity halo. The old frame
+-- drawings remain below as an emergency fallback for missing image assets.
+-- ItemArt.set only redraws when the item changes.
 
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -380,7 +371,7 @@ local function nightmare(p, accent)
 	p:diamond(30, 34, 5, accent)
 end
 
--- Which drawing a name gets, by the words in it.
+-- Resolve both the emergency drawing and its painted archetype.
 local function pick(slot: string, name: string)
 	local lower = string.lower(name)
 	local function has(word: string): boolean
@@ -388,47 +379,47 @@ local function pick(slot: string, name: string)
 	end
 	if slot == "Weapon" then
 		if has("bow") then
-			return bow
+			return bow, "bow"
 		elseif has("staff") then
-			return staff
+			return staff, "staff"
 		elseif has("halberd") then
-			return halberd
+			return halberd, "halberd"
 		elseif has("hammer") then
-			return hammer
+			return hammer, "hammer"
 		elseif has("axe") then
-			return axe
+			return axe, "axe"
 		elseif has("mace") then
-			return mace
+			return mace, "mace"
 		elseif has("spear") then
-			return spear
+			return spear, "spear"
 		end
-		return sword
+		return sword, "sword"
 	elseif slot == "Armor" then
 		if has("robe") or has("hood") then
-			return robe
+			return robe, "robe"
 		elseif has("plate") or has("harness") then
-			return plate
+			return plate, "plate"
 		elseif has("chain") or has("mail") or has("hauberk") then
-			return mail
+			return mail, "mail"
 		end
-		return tunic
+		return tunic, "tunic"
 	end
 	if has("griffin") then
-		return griffin
+		return griffin, "griffin"
 	elseif has("elk") or has("stag") then
-		return elk
+		return elk, "elk"
 	elseif has("salamander") then
-		return salamander
+		return salamander, "salamander"
 	elseif has("nightmare") then
-		return nightmare
+		return nightmare, "nightmare"
 	elseif has("mule") then
-		return mule
+		return mule, "mule"
 	elseif has("pony") then
-		return pony
+		return pony, "pony"
 	elseif has("war") or has("destrier") or has("charger") then
-		return warhorse
+		return warhorse, "warhorse"
 	end
-	return horse
+	return horse, "horse"
 end
 
 ---------------------------------------------------------------------------
@@ -439,59 +430,21 @@ local function glow(p, rank: number, color: Color3)
 	if rank <= 1 then
 		return
 	end
-	local halo = p:box(30, 30, 54, 54, color, 0.5)
-	halo.BackgroundTransparency = 0.72
-	local soft = Instance.new("UIGradient")
-	soft.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.6),
-		NumberSequenceKeypoint.new(0.5, 0),
-		NumberSequenceKeypoint.new(1, 0.6),
-	})
-	soft.Parent = halo
-	if rank >= 3 then
-		table.insert(p.steps, function(t)
-			halo.BackgroundTransparency = 0.55 + 0.25 * (math.sin(t * 2.2) + 1) / 2
-		end)
+	local mist = Assets.get("Effects", "Mist")
+	if mist then
+		local halo = Assets.show(p.layer, mist, false, "RarityHalo")
+		halo.AnchorPoint = Vector2.new(0.5, 0.5)
+		halo.Position = UDim2.fromOffset(S / 2, S / 2)
+		halo.Size = UDim2.fromOffset(58, 58)
+		halo.ImageColor3 = color:Lerp(Color3.new(1, 1, 1), 0.15)
+		halo.ImageTransparency = math.max(0.7, 0.88 - rank * 0.025)
+		halo.ZIndex = p.z + 1
+		p.z += 1
+		return
 	end
-	local function wheel(count: number, speed: number, transparency: number)
-		local hub = p:box(30, 30, 2, 2, color)
-		hub.BackgroundTransparency = 1
-		for index = 1, count do
-			local ray = p:box(1, 1, 5, 58, color, nil, hub)
-			ray.Rotation = index * (180 / count)
-			ray.BackgroundTransparency = transparency
-			local fade = Instance.new("UIGradient")
-			fade.Rotation = 90
-			fade.Transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, 1),
-				NumberSequenceKeypoint.new(0.5, 0.2),
-				NumberSequenceKeypoint.new(1, 1),
-			})
-			fade.Parent = ray
-		end
-		table.insert(p.steps, function(t)
-			hub.Rotation = (t * speed) % 360
-		end)
-	end
-	if rank >= 4 then
-		wheel(if rank >= 5 then 6 else 4, 14, 0.55)
-	end
-	if rank >= 6 then
-		wheel(5, -22, 0.65)
-	end
-	if rank >= 5 then
-		for index, spot in { { 10, 12 }, { 50, 16 }, { 46, 50 }, { 12, 46 } } do
-			if index <= rank - 3 then
-				local star = p:diamond(spot[1], spot[2], 4, Color3.fromRGB(255, 250, 220))
-				local seed = index * 1.7
-				table.insert(p.steps, function(t)
-					local v = (math.sin(t * 3 + seed) + 1) / 2
-					star.BackgroundTransparency = 1 - v
-					star.Size = UDim2.fromOffset(2 + v * 4, 2 + v * 4)
-				end)
-			end
-		end
-	end
+	-- Emergency fallback when the mist texture itself is unavailable.
+	local halo = p:box(30, 30, 52, 52, color, 0.5)
+	halo.BackgroundTransparency = 0.86
 end
 
 ---------------------------------------------------------------------------
@@ -535,20 +488,20 @@ function ItemArt.draw(holder: GuiObject, item, hidden: boolean?)
 	if not hidden then
 		glow(pen, rank, rarity.color)
 	end
-	-- uploaded art (Assets.luau) replaces the drawing; the glow stays
-	local entry = Assets.get("Items", item.name or "")
+	-- Exact item overrides win; otherwise use the painted archetype.
+	local draw, archetype = pick(item.slot or "Weapon", item.name or "")
+	local entry = Assets.get("Items", item.name or "") or Assets.get("ItemTypes", archetype)
 	if entry then
 		local art = Assets.show(canvas, entry, false)
 		art.ZIndex = pen.z + 1
 		if hidden then
-			art.ImageColor3 = Color3.new(0, 0, 0)
-			art.ImageTransparency = 0.3
+			art.ImageColor3 = Color3.fromRGB(38, 34, 30)
+			art.ImageTransparency = 0.18
 		end
 		return canvas
 	end
 	pen.dark = hidden == true
 	local accent = SET_COLORS[item.set or ""] or rarity.color
-	local draw = pick(item.slot or "Weapon", item.name or "")
 	draw(pen, accent)
 	-- Royal Coffer items wear a small gold crown in the corner.
 	if not hidden and GameConfig.GearPoolOf and GameConfig.GearPoolOf[item.name or ""] == "premium" then

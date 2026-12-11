@@ -625,7 +625,7 @@ function HoldingsPage.pop(ui, card, amount: number)
 	local scale = Instance.new("UIScale")
 	scale.Scale = 0.6
 	scale.Parent = label
-	TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	local rise = TweenService:Create(label, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		Position = UDim2.new(0.5, 0, 0.25, 0),
 		TextTransparency = 1,

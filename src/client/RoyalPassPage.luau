@@ -99,7 +99,7 @@ local function pop(object: GuiObject, from: number)
 	end
 	if scale then
 		scale.Scale = from
-		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 	end
 end
 
@@ -606,7 +606,7 @@ local function tierUp(ui, tier: number)
 	ribbon.ZIndex = 700
 	ui.addCorner(ribbon, 10)
 	ui.art.stroke(ribbon, NOBLE, 2, 0)
-	TweenService:Create(ribbon, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.new(0.5, -210, 0, 58) }):Play()
+	TweenService:Create(ribbon, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.new(0.5, -210, 0, 58) }):Play()
 	local palette = { NOBLE, GREEN, Color3.fromRGB(150, 100, 230), Color3.fromRGB(240, 90, 90), Color3.new(1, 1, 1) }
 	for _ = 1, 36 do
 		local size = math.random(6, 11)
@@ -624,7 +624,7 @@ local function tierUp(ui, tier: number)
 		end)
 	end
 	task.delay(2.4, function()
-		local leave = TweenService:Create(ribbon, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.In), { Position = UDim2.new(0.5, -210, 0, -80) })
+		local leave = TweenService:Create(ribbon, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Position = UDim2.new(0.5, -210, 0, -80) })
 		leave:Play()
 		leave.Completed:Connect(function()
 			ribbon:Destroy()

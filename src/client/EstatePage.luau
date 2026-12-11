@@ -337,7 +337,7 @@ local function levelUp(ui, card, level: number)
 	local scale = Instance.new("UIScale")
 	scale.Scale = 0.5
 	scale.Parent = label
-	TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.1 }):Play()
+	TweenService:Create(scale, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1.1 }):Play()
 	local rise = TweenService:Create(label, TweenInfo.new(1.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		Position = UDim2.new(0, 116, 0.2, 0),
 		TextTransparency = 1,

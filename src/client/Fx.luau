@@ -3,9 +3,10 @@
 --   soldier  a recruit reveal from a single roll
 --   hit      damage numbers on a foe fight
 --   levelup  a banner with falling gold
--- Everything is drawn with frames and text, no images.
+-- Painted subjects, soft mist and short Quad/Sine transitions keep reveals cinematic.
 
 local Players = game:GetService("Players")
+local Assets = require(script.Parent:WaitForChild("Assets"))
 
 local Fx = {}
 
@@ -52,100 +53,67 @@ local function rarityOf(id: string)
 end
 
 ---------------------------------------------------------------------------
--- Light rays that turn slowly behind a reveal
+-- Soft atmospheric light behind a reveal
 ---------------------------------------------------------------------------
 
-local function makeRays(parent: Instance, color: Color3, count: number, length: number, zindex: number): Frame
+local function makeRays(parent: Instance, color: Color3, _count: number, length: number, zindex: number): Frame
 	local holder = frame(parent, UDim2.fromOffset(length, length), UDim2.fromScale(0.5, 0.5), color, zindex)
 	holder.BackgroundTransparency = 1
-	for index = 1, count do
-		local ray = frame(holder, UDim2.fromOffset(18, length), UDim2.fromScale(0.5, 0.5), color, zindex)
-		ray.Rotation = (index - 1) * (180 / count)
-		ray.BackgroundTransparency = 0.35
-		local fade = Instance.new("UIGradient")
-		fade.Rotation = 90
-		fade.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 1),
-			NumberSequenceKeypoint.new(0.35, 0.6),
-			NumberSequenceKeypoint.new(0.5, 0.2),
-			NumberSequenceKeypoint.new(0.65, 0.6),
-			NumberSequenceKeypoint.new(1, 1),
-		})
-		fade.Parent = ray
+	local mist = Assets.get("Effects", "Mist")
+	if mist then
+		local art = Assets.show(holder, mist, false, "RevealMist")
+		art.Size = UDim2.fromScale(1.15, 1.15)
+		art.Position = UDim2.fromScale(-0.075, -0.075)
+		art.ImageColor3 = color:Lerp(Color3.new(1, 1, 1), 0.25)
+		art.ImageTransparency = 0.76
+		art.ZIndex = zindex
+		local scale = Instance.new("UIScale")
+		scale.Scale = 0.92
+		scale.Parent = holder
+		Art.tween(scale, 0.5, { Scale = 1 }, Enum.EasingStyle.Sine)
 	end
-	task.spawn(function()
-		while holder.Parent do
-			holder.Rotation = 0
-			local spin = Art.tween(holder, 12, { Rotation = 180 }, Enum.EasingStyle.Linear)
-			spin.Completed:Wait()
-		end
-	end)
 	return holder
 end
 
--- Little squares that burst out from the middle.
+-- A few tiny embers; no rotating ray wheels or showers of square particles.
 local function sparks(parent: Instance, color: Color3, count: number, zindex: number)
-	for _ = 1, count do
-		local size = math.random(5, 11)
+	for _ = 1, math.min(count, 7) do
+		local size = math.random(3, 5)
 		local spark = frame(parent, UDim2.fromOffset(size, size), UDim2.fromScale(0.5, 0.5), color, zindex)
-		spark.Rotation = math.random(0, 90)
+		Art.corner(spark, 3)
+		spark.BackgroundTransparency = 0.25
 		local angle = math.random() * math.pi * 2
-		local distance = math.random(90, 220)
-		Art.tween(spark, 0.7 + math.random() * 0.4, {
+		local distance = math.random(60, 140)
+		Art.tween(spark, 0.55 + math.random() * 0.25, {
 			Position = UDim2.new(0.5, math.cos(angle) * distance, 0.5, math.sin(angle) * distance),
 			BackgroundTransparency = 1,
-			Rotation = spark.Rotation + math.random(-180, 180),
-		}, Enum.EasingStyle.Quart)
-		task.delay(1.3, function()
+		}, Enum.EasingStyle.Quad)
+		task.delay(0.9, function()
 			spark:Destroy()
 		end)
 	end
 end
 
 ---------------------------------------------------------------------------
--- A chest, drawn with blocks
+-- Painted reveal subjects
 ---------------------------------------------------------------------------
 
 local function makeChest(parent: Instance, zindex: number, royal: boolean): (Frame, Frame)
-	local wood = if royal then Color3.fromRGB(110, 34, 52) else Color3.fromRGB(120, 76, 40)
-	local band = if royal then Color3.fromRGB(255, 214, 110) else Color3.fromRGB(200, 160, 80)
-	local box = frame(parent, UDim2.fromOffset(150, 96), UDim2.fromScale(0.5, 0.56), wood, zindex)
-	Art.corner(box, 8)
-	Art.grain(box, 0)
-	Art.stroke(box, Color3.fromRGB(30, 18, 10), 3, 0)
-	for _, x in { 0.2, 0.8 } do
-		local strap = frame(box, UDim2.new(0, 14, 1, 0), UDim2.fromScale(x, 0.5), band, zindex + 1)
-		Art.gloss(strap, 1, 0.6)
-	end
-	local lock = frame(box, UDim2.fromOffset(26, 30), UDim2.new(0.5, 0, 0, 14), band, zindex + 2)
-	Art.corner(lock, 5)
-	Art.gloss(lock, 1, 0.55)
-	Art.stroke(lock, Color3.fromRGB(30, 18, 10), 2, 0)
-	local hole = frame(lock, UDim2.fromOffset(6, 10), UDim2.fromScale(0.5, 0.55), Color3.fromRGB(30, 18, 10), zindex + 3)
-	Art.corner(hole, 3)
-
-	local lid = frame(parent, UDim2.fromOffset(160, 44), UDim2.new(0.5, 0, 0.56, -66), wood, zindex + 4)
-	Art.corner(lid, 14)
-	Art.gloss(lid, 1, 0.7)
-	Art.stroke(lid, Color3.fromRGB(30, 18, 10), 3, 0)
-	for _, x in { 0.2, 0.8 } do
-		local strap = frame(lid, UDim2.new(0, 14, 1, 0), UDim2.fromScale(x, 0.5), band, zindex + 5)
-		Art.gloss(strap, 1, 0.6)
-	end
-	return box, lid
+	local box = frame(parent, UDim2.fromOffset(190, 190), UDim2.fromScale(0.5, 0.52), Color3.new(), zindex)
+	box.BackgroundTransparency = 1
+	local art = Assets.show(box, Assets.get("Chests", if royal then "royal" else "Common"), false, "PaintedChest")
+	art.ImageColor3 = if royal then Color3.fromRGB(235, 215, 178) else Color3.new(1, 1, 1)
+	art.ZIndex = zindex
+	return box, box
 end
 
--- A banner for recruits: a shield with crossed swords.
-local function makeShield(parent: Instance, zindex: number, color: Color3): (Frame, Frame)
-	local shield = frame(parent, UDim2.fromOffset(120, 140), UDim2.fromScale(0.5, 0.5), Color3.fromRGB(70, 46, 30), zindex)
-	local shape = Instance.new("UICorner")
-	shape.CornerRadius = UDim.new(0.35, 0)
-	shape.Parent = shield
-	Art.gloss(shield, 1, 0.6)
-	Art.stroke(shield, color, 4, 0)
-	local glyph = Art.icon(shield, Art.Icons.Warband, 64, UDim2.fromScale(0.5, 0.5))
+local function makeShield(parent: Instance, zindex: number, _color: Color3): (Frame, Frame)
+	local shield = frame(parent, UDim2.fromOffset(150, 150), UDim2.fromScale(0.5, 0.5), Color3.new(), zindex)
+	shield.BackgroundTransparency = 1
+	local glyph = Art.icon(shield, Art.Icons.Warband, 128, UDim2.fromScale(0.5, 0.5))
 	glyph.AnchorPoint = Vector2.new(0.5, 0.5)
 	glyph.ZIndex = zindex + 1
+	Art.setIcon(glyph, "Warband")
 	return shield, shield
 end
 
@@ -199,63 +167,51 @@ local function playReveal(info)
 	glow.BackgroundTransparency = 0.6
 
 	local isSoldier = info.what == "soldier"
-	local body, lid
+	local body
 	if isSoldier then
-		body, lid = makeShield(stage, Z + 3, Color3.fromRGB(200, 160, 80))
+		body = makeShield(stage, Z + 3, Color3.fromRGB(190, 157, 96))
 	else
-		body, lid = makeChest(stage, Z + 3, info.royal == true)
+		body = makeChest(stage, Z + 3, info.royal == true)
 	end
 
-	-- Shake: longer and wilder for rarer prizes.
-	local shakes = 2 + math.min(rank, 6)
-	for index = 1, shakes do
-		local angle = (if index % 2 == 0 then 1 else -1) * (4 + index * 1.5)
-		Art.tween(body, 0.07, { Rotation = angle })
-		if lid ~= body then
-			Art.tween(lid, 0.07, { Rotation = angle })
-		end
-		Art.tween(glow, 0.07, {
-			Size = UDim2.fromOffset(60 + index * 30, 60 + index * 30),
-			BackgroundTransparency = 0.6 - index * 0.04,
-		})
-		task.wait(0.09)
-	end
-	Art.tween(body, 0.05, { Rotation = 0 })
+	-- One restrained anticipation, rather than an escalating cartoon shake.
+	local bodyScale = Instance.new("UIScale")
+	bodyScale.Parent = body
+	Art.tween(bodyScale, 0.32, { Scale = 1.045 }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+	Art.tween(glow, 0.32, { Size = UDim2.fromOffset(170, 170), BackgroundTransparency = 0.76 }, Enum.EasingStyle.Sine)
+	task.wait(0.32)
 
-	-- Burst open.
-	local flash = frame(shade, UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5), Color3.new(1, 1, 1), Z + 20)
-	flash.BackgroundTransparency = if rank >= 5 then 0.1 else 0.6
-	Art.tween(flash, 0.5, { BackgroundTransparency = 1 })
-	task.delay(0.6, function()
+	local flash = frame(shade, UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5), Color3.fromRGB(232, 222, 196), Z + 20)
+	flash.BackgroundTransparency = 0.88
+	Art.tween(flash, 0.35, { BackgroundTransparency = 1 })
+	task.delay(0.4, function()
 		flash:Destroy()
 	end)
-	if lid ~= body then
-		Art.tween(lid, 0.45, { Position = lid.Position + UDim2.fromOffset(40, -220), Rotation = 50, BackgroundTransparency = 1 })
-		for _, child in lid:GetDescendants() do
-			if child:IsA("Frame") then
-				Art.tween(child, 0.3, { BackgroundTransparency = 1 })
-			elseif child:IsA("UIStroke") then
-				Art.tween(child, 0.3, { Transparency = 1 })
-			end
+	Art.tween(body, 0.3, { Position = body.Position + UDim2.fromOffset(0, 12) }, Enum.EasingStyle.Quad)
+	Art.tween(bodyScale, 0.3, { Scale = 0.94 }, Enum.EasingStyle.Quad)
+	for _, child in body:GetDescendants() do
+		if child:IsA("ImageLabel") then
+			Art.tween(child, 0.25, { ImageTransparency = 1 })
 		end
 	end
-	Art.tween(body, 0.35, { Position = body.Position + UDim2.fromOffset(0, 40) })
-	Art.tween(glow, 0.4, { Size = UDim2.fromOffset(360, 360), BackgroundTransparency = 0.75 })
-	local rays = makeRays(stage, color, 4 + rank, 480, Z + 2)
-	sparks(stage, color, 10 + rank * 4, Z + 6)
-	task.wait(0.25)
+	Art.tween(glow, 0.35, { Size = UDim2.fromOffset(300, 300), BackgroundTransparency = 0.88 })
+	local rays = makeRays(stage, color, 1, 460, Z + 2)
+	sparks(stage, color, 2 + rank, Z + 6)
+	task.wait(0.18)
 
 	-- The prize card: one prize, or a grid of up to ten (Open 10).
 	local many = type(info.items) == "table" and #info.items > 1
 	local cardSize = if many then UDim2.fromOffset(520, 300) else UDim2.fromOffset(320, 196)
-	local card = frame(stage, cardSize, UDim2.fromScale(0.5, 0.5), Color3.fromRGB(34, 26, 20), Z + 10)
-	Art.corner(card, 12)
-	Art.gloss(card, 1, 0.8)
-	Art.stroke(card, color, 3, 0)
+	local card = frame(stage, cardSize, UDim2.fromScale(0.5, 0.5), Color3.fromRGB(27, 28, 24), Z + 10)
+	Art.corner(card, 6)
+	Art.gloss(card, 0.98, 0.86)
+	Art.stroke(card, color, 1.5, 0.12)
+	card.BackgroundTransparency = 1
+	Art.tween(card, 0.24, { BackgroundTransparency = 0 })
 	local cardScale = Instance.new("UIScale")
-	cardScale.Scale = 0.3
+	cardScale.Scale = 0.96
 	cardScale.Parent = card
-	Art.tween(cardScale, 0.35, { Scale = 1 }, Enum.EasingStyle.Back)
+	Art.tween(cardScale, 0.28, { Scale = 1 }, Enum.EasingStyle.Quad)
 
 	local ribbon = frame(card, UDim2.new(1, 0, 0, 30), UDim2.new(0.5, 0, 0, 15), color, Z + 11)
 	Art.corner(ribbon, 12)
@@ -278,10 +234,10 @@ local function playReveal(info)
 			label.TextWrapped = true
 			label.Text = item.name or ""
 			local cellScale = Instance.new("UIScale")
-			cellScale.Scale = 0
+			cellScale.Scale = 0.96
 			cellScale.Parent = cell
-			task.delay(0.05 * index, function()
-				Art.tween(cellScale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+			task.delay(0.025 * index, function()
+				Art.tween(cellScale, 0.22, { Scale = 1 }, Enum.EasingStyle.Quad)
 			end)
 		end
 	else
@@ -357,7 +313,7 @@ local function playReveal(info)
 			return
 		end
 		closed = true
-		Art.tween(cardScale, 0.18, { Scale = 0.6 })
+		Art.tween(cardScale, 0.18, { Scale = 0.98 })
 		Art.tween(shade, 0.2, { BackgroundTransparency = 1 })
 		for _, child in shade:GetDescendants() do
 			if child:IsA("GuiObject") then
@@ -365,6 +321,8 @@ local function playReveal(info)
 			end
 			if child:IsA("TextLabel") then
 				Art.tween(child, 0.18, { TextTransparency = 1, TextStrokeTransparency = 1 })
+			elseif child:IsA("ImageLabel") then
+				Art.tween(child, 0.18, { ImageTransparency = 1 })
 			end
 		end
 		task.wait(0.22)
@@ -437,9 +395,9 @@ function Fx.drop(info)
 	local r, g, b = math.floor(rarity.color.R * 255), math.floor(rarity.color.G * 255), math.floor(rarity.color.B * 255)
 	label.Text = `<font color="rgb({r},{g},{b})">{rarity.id}</font> {info.name or ""}`
 	local scale = Instance.new("UIScale")
-	scale.Scale = 0.5
+	scale.Scale = 0.96
 	scale.Parent = card
-	Art.tween(scale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
+	Art.tween(scale, 0.25, { Scale = 1 }, Enum.EasingStyle.Quad)
 	if GameConfig.getRarityRank(rarity.id) >= 4 then
 		Art.shine(card, 1.5)
 	end
@@ -486,9 +444,9 @@ function Fx.chestGot(info)
 	local r, g, b = math.floor(rarity.color.R * 255), math.floor(rarity.color.G * 255), math.floor(rarity.color.B * 255)
 	label.Text = `<font color="rgb({r},{g},{b})">{info.name or (rarity.id .. " Chest")}</font> added to Inventory`
 	local scale = Instance.new("UIScale")
-	scale.Scale = 0.5
+	scale.Scale = 0.96
 	scale.Parent = card
-	Art.tween(scale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
+	Art.tween(scale, 0.25, { Scale = 1 }, Enum.EasingStyle.Quad)
 	task.delay(2.4, function()
 		Art.tween(label, 0.5, { TextTransparency = 1 })
 		for _, child in card:GetDescendants() do
@@ -523,9 +481,9 @@ local function floatNumber(anchor: GuiObject?, content: string, color: Color3, s
 	label.Text = content
 	label.TextStrokeTransparency = 0
 	local pop = Instance.new("UIScale")
-	pop.Scale = 0.4
+	pop.Scale = 0.94
 	pop.Parent = label
-	Art.tween(pop, 0.18, { Scale = 1.15 }, Enum.EasingStyle.Back)
+	Art.tween(pop, 0.16, { Scale = 1 }, Enum.EasingStyle.Quad)
 	Art.tween(label, 0.9, { Position = position - UDim2.fromOffset(math.random(-20, 20), 60) }, Enum.EasingStyle.Quad)
 	task.delay(0.55, function()
 		Art.tween(label, 0.4, { TextTransparency = 1, TextStrokeTransparency = 1 })
@@ -542,8 +500,8 @@ local function shake(target: GuiObject?)
 	shaking[target] = true
 	local start = target.Position
 	task.spawn(function()
-		for index = 1, 5 do
-			target.Position = start + UDim2.fromOffset((if index % 2 == 0 then 4 else -4), 0)
+		for index = 1, 3 do
+			target.Position = start + UDim2.fromOffset((if index % 2 == 0 then 2 else -2), 0)
 			task.wait(0.035)
 		end
 		target.Position = start
@@ -557,9 +515,9 @@ local function banner(content: string, color: Color3)
 	label.Text = content
 	label.TextStrokeTransparency = 0
 	local pop = Instance.new("UIScale")
-	pop.Scale = 2
+	pop.Scale = 1.08
 	pop.Parent = label
-	Art.tween(pop, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+	Art.tween(pop, 0.24, { Scale = 1 }, Enum.EasingStyle.Quad)
 	task.delay(1.4, function()
 		Art.tween(label, 0.4, { TextTransparency = 1, TextStrokeTransparency = 1 })
 		task.wait(0.45)
@@ -610,10 +568,10 @@ function Fx.levelUp(info)
 	sub.TextStrokeTransparency = 1
 	sub.Text = "Skill points earned, everything refilled"
 	Art.shine(ribbon, 1)
-	Art.tween(ribbon, 0.5, { Position = UDim2.new(0.5, 0, 0, 120) }, Enum.EasingStyle.Back)
+	Art.tween(ribbon, 0.5, { Position = UDim2.new(0.5, 0, 0, 120) }, Enum.EasingStyle.Quad)
 
-	for _ = 1, 40 do
-		local size = math.random(6, 12)
+	for _ = 1, 12 do
+		local size = math.random(3, 6)
 		local coin = frame(layer, UDim2.fromOffset(size, size), UDim2.new(math.random(), 0, 0, -20), Art.Colors.gold, Z - 1)
 		Art.corner(coin, 999)
 		Art.gloss(coin, 1, 0.55)
@@ -629,7 +587,7 @@ function Fx.levelUp(info)
 	end
 
 	task.delay(2.8, function()
-		Art.tween(ribbon, 0.35, { Position = UDim2.new(0.5, 0, 0, -80) }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+		Art.tween(ribbon, 0.35, { Position = UDim2.new(0.5, 0, 0, -80) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 		task.wait(0.4)
 		ribbon:Destroy()
 	end)

@@ -14,8 +14,9 @@ local FestivalConfig = require(Shared:WaitForChild("FestivalConfig"))
 local ResearchConfig = require(Shared:WaitForChild("ResearchConfig"))
 local EstateConfig = require(Shared:WaitForChild("EstateConfig"))
 local Format = require(Shared:WaitForChild("Format"))
-local Art = require(script.Parent:WaitForChild("Art")) -- colors, icons and styling, all drawn in code
-local ItemArt = require(script.Parent:WaitForChild("ItemArt")) -- item pictures with rarity glows
+local Art = require(script.Parent:WaitForChild("Art")) -- dark-fantasy colors, painted icons and materials
+local Assets = require(script.Parent:WaitForChild("Assets"))
+local ItemArt = require(script.Parent:WaitForChild("ItemArt")) -- painted item illustrations
 local ChestConfig = require(Shared:WaitForChild("ChestConfig")) -- chests (Market chest rows)
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -27,24 +28,24 @@ local playerGui = player:WaitForChild("PlayerGui")
 
 -- Colors. Gold buttons are the main action, red is attack or danger,
 -- blue is help, green is claim.
-local COLOR_BACKGROUND = Color3.fromRGB(22, 17, 13)
-local COLOR_PANEL = Color3.fromRGB(38, 30, 23)
-local COLOR_ROW = Color3.fromRGB(54, 43, 33)
-local COLOR_EDGE = Color3.fromRGB(96, 76, 50)
-local COLOR_HEADER = Color3.fromRGB(226, 192, 120)
-local COLOR_TEXT = Color3.fromRGB(242, 234, 216)
-local COLOR_DIM = Color3.fromRGB(178, 166, 144)
-local COLOR_GOLD = Color3.fromRGB(240, 196, 80)
-local COLOR_ACTION = Color3.fromRGB(168, 58, 46)
-local COLOR_BUY = Color3.fromRGB(218, 166, 60)
-local COLOR_CLAIM = Color3.fromRGB(72, 142, 82)
-local COLOR_INFO = Color3.fromRGB(70, 128, 176)
-local COLOR_SELECTED = Color3.fromRGB(104, 76, 42)
-local COLOR_DISABLED = Color3.fromRGB(78, 70, 62)
-local COLOR_ENERGY = Color3.fromRGB(215, 170, 60)
-local COLOR_STAMINA = Color3.fromRGB(70, 130, 190)
-local COLOR_HEALTH = Color3.fromRGB(180, 65, 65)
-local COLOR_XP = Color3.fromRGB(130, 100, 190)
+local COLOR_BACKGROUND = Color3.fromRGB(16, 18, 17)
+local COLOR_PANEL = Color3.fromRGB(29, 30, 27)
+local COLOR_ROW = Color3.fromRGB(42, 41, 35)
+local COLOR_EDGE = Color3.fromRGB(91, 78, 55)
+local COLOR_HEADER = Color3.fromRGB(211, 191, 147)
+local COLOR_TEXT = Color3.fromRGB(232, 227, 212)
+local COLOR_DIM = Color3.fromRGB(158, 154, 139)
+local COLOR_GOLD = Color3.fromRGB(190, 157, 96)
+local COLOR_ACTION = Color3.fromRGB(130, 57, 48)
+local COLOR_BUY = Color3.fromRGB(173, 137, 76)
+local COLOR_CLAIM = Color3.fromRGB(75, 110, 79)
+local COLOR_INFO = Color3.fromRGB(72, 100, 112)
+local COLOR_SELECTED = Color3.fromRGB(83, 69, 45)
+local COLOR_DISABLED = Color3.fromRGB(62, 61, 55)
+local COLOR_ENERGY = Color3.fromRGB(176, 139, 66)
+local COLOR_STAMINA = Color3.fromRGB(80, 112, 133)
+local COLOR_HEALTH = Color3.fromRGB(145, 62, 56)
+local COLOR_XP = Color3.fromRGB(111, 93, 135)
 
 local TOP_HEIGHT = 72
 local RAIL_WIDTH = 150
@@ -52,7 +53,7 @@ local LEFT_BLOCK = 270 -- top bar: level, name and XP
 local RIGHT_BLOCK = 240 -- top bar: energy, stamina and health
 local ICON_BLOCK = 76 -- top bar: the Mail button
 
--- A plain backdrop that covers the whole screen, including the top strip.
+-- A painted, full-screen landscape replaces the block skyline and starfield.
 do
 	local backdropGui = Instance.new("ScreenGui")
 	backdropGui.Name = "KingdomBackdrop"
@@ -63,35 +64,27 @@ do
 
 	local backdrop = Instance.new("Frame")
 	backdrop.Size = UDim2.fromScale(1, 1)
-	backdrop.BackgroundColor3 = Color3.new(1, 1, 1)
+	backdrop.BackgroundColor3 = COLOR_BACKGROUND
 	backdrop.BorderSizePixel = 0
 	backdrop.Parent = backdropGui
-	-- Night sky fading to a warm glow at the horizon.
-	local sky = Instance.new("UIGradient")
-	sky.Rotation = 90
-	sky.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 12, 26)),
-		ColorSequenceKeypoint.new(0.6, COLOR_BACKGROUND),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(70, 30, 18)),
+	local landscape = Assets.show(backdrop, Assets.get("Effects", "Backdrop"), true, "Landscape")
+	landscape.ImageColor3 = Color3.fromRGB(151, 157, 149)
+
+	local shade = Instance.new("Frame")
+	shade.Size = UDim2.fromScale(1, 1)
+	shade.BackgroundColor3 = Color3.fromRGB(8, 10, 9)
+	shade.BackgroundTransparency = 0.3
+	shade.BorderSizePixel = 0
+	shade.ZIndex = 2
+	shade.Parent = backdrop
+	local vignette = Instance.new("UIGradient")
+	vignette.Rotation = 90
+	vignette.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.18),
+		NumberSequenceKeypoint.new(0.45, 0.58),
+		NumberSequenceKeypoint.new(1, 0.12),
 	})
-	sky.Parent = backdrop
-	for _ = 1, 40 do
-		local star = Instance.new("Frame")
-		local size = math.random(1, 3)
-		star.Size = UDim2.fromOffset(size, size)
-		star.Position = UDim2.fromScale(math.random(), math.random() * 0.6)
-		star.BackgroundColor3 = Color3.fromRGB(255, 240, 200)
-		star.BackgroundTransparency = 0.2 + math.random() * 0.6
-		star.BorderSizePixel = 0
-		star.Parent = backdrop
-	end
-	local skyline = Instance.new("Frame")
-	skyline.Size = UDim2.new(1, 0, 0, 70)
-	skyline.Position = UDim2.fromScale(0, 1)
-	skyline.AnchorPoint = Vector2.new(0, 1)
-	skyline.BackgroundTransparency = 1
-	skyline.Parent = backdrop
-	Art.skyline(skyline, Color3.fromRGB(10, 7, 6), 0)
+	vignette.Parent = shade
 end
 
 local gui = Instance.new("ScreenGui")
@@ -105,7 +98,7 @@ gui.Parent = playerGui
 
 local function addCorner(instance: Instance, radius: number)
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, radius)
+	corner.CornerRadius = UDim.new(0, if radius <= 10 then math.min(radius, 5) else radius)
 	corner.Parent = instance
 end
 
@@ -374,10 +367,10 @@ do
 		local mailCount = nil
 		local items = {
 			{ Art.Icons.Mail, "MAIL", function() openModal("Mail") end },
-			{ "\u{2699}\u{FE0F}", "SETTINGS", function() openModal("Settings") end },
+			{ Art.Icons.Research, "SETTINGS", function() openModal("Settings") end },
 			{ Art.Icons.Rankings, "STATS", function() openModal("Stats") end },
-			{ "\u{1F3C5}", "RANKINGS", function() if ui then ui.showPage("Rankings") end end },
-			{ "\u{1F4F0}", "UPDATES", function() openModal("Updates") end },
+			{ Art.Icons.Rankings, "RANKINGS", function() if ui then ui.showPage("Rankings") end end },
+			{ Art.Icons["War Chronicle"], "UPDATES", function() openModal("Updates") end },
 		}
 		for order, item in items do
 			local row = makeButton(menu, UDim2.new(1, 0, 0, 58), UDim2.fromOffset(0, 0), COLOR_ROW)
@@ -417,7 +410,7 @@ do
 				scale.Name = "Pop"
 				scale.Parent = menu
 				scale.Scale = 0.85
-				Art.tween(scale, 0.18, { Scale = 1 }, Enum.EasingStyle.Back)
+				Art.tween(scale, 0.18, { Scale = 1 }, Enum.EasingStyle.Quad)
 			end
 		end)
 		-- Pressing anywhere else closes it (a clear layer behind the menu).
@@ -715,15 +708,12 @@ showPage = function(name: string)
 		end
 	end
 	placePage()
-	-- Slide the new page in.
+	-- A short, quiet slide introduces the new page.
 	local page = pages[name]
 	if page and changed then
 		local target = page.Position
-		page.Position = target + UDim2.fromOffset(0, 14)
-		Art.tween(page, 0.2, { Position = target })
-		Art.tween(headerArt.emblem, 0.08, { Rotation = -12 }).Completed:Connect(function()
-			Art.tween(headerArt.emblem, 0.35, { Rotation = 0 }, Enum.EasingStyle.Back)
-		end)
+		page.Position = target + UDim2.fromOffset(0, 8)
+		Art.tween(page, 0.18, { Position = target }, Enum.EasingStyle.Sine)
 	end
 end
 
@@ -1080,7 +1070,7 @@ do
 	local chips = makeFrame(pages.Warband, UDim2.new(1, -10, 0, 50), UDim2.fromOffset(0, 0), COLOR_PANEL)
 	chips.BackgroundTransparency = 1
 	chips.LayoutOrder = nextOrder()
-	local glyphs = { "\u{1F465}", Art.Icons.Weapon, Art.Icons.Armor, "\u{2B50}" }
+	local glyphs = { Art.Icons.soldier, Art.Icons.Weapon, Art.Icons.Armor, Art.Icons.xp }
 	for index = 1, 4 do
 		local chip = makeFrame(chips, UDim2.new(0.25, -6, 1, 0), UDim2.new((index - 1) * 0.25, 3, 0, 0), COLOR_ROW)
 		addCorner(chip, 6)
@@ -1196,12 +1186,12 @@ equipButtons[1].Parent.Visible = false -- moved into the header bar
 -- A warband card (like a crew card): order arrows, a portrait, name and
 -- rarity, total attack and defense, Train / Auto / Release, and a tile for
 -- each gear slot (press a tile to change that gear).
-local CLASS_GLYPHS = {
-	Militia = "\u{1F6E1}\u{FE0F}",
-	Archer = "\u{1F3F9}",
-	Knight = "\u{2694}\u{FE0F}",
-	["Battle Mage"] = "\u{1F52E}",
-	Ranger = "\u{1F332}",
+local CLASS_ICONS = {
+	Militia = "soldier",
+	Archer = "Barracks",
+	Knight = "Warband",
+	["Battle Mage"] = "Research",
+	Ranger = "Estate",
 }
 local function makeCrewRow(order: number)
 	local row = makeFrame(pages.Warband, UDim2.new(1, -10, 0, 160), UDim2.fromOffset(0, 0), COLOR_ROW)
@@ -1292,7 +1282,7 @@ youRow.roll.Visible = false
 youRow.release.Visible = false
 youRow.up.Visible = false
 youRow.down.Visible = false
-youRow.glyph.Text = "\u{1F451}"
+Art.setIcon(youRow.glyph, "crowns")
 for _, tile in youRow.tiles do
 	tile.button.Activated:Connect(function()
 		openEquipWindow(0)
@@ -1480,7 +1470,7 @@ do
 		if not popupGui.Enabled then
 			-- Pop in when the window opens.
 			windowScale.Scale = fit * 0.85
-			Art.tween(windowScale, 0.22, { Scale = fit }, Enum.EasingStyle.Back)
+			Art.tween(windowScale, 0.22, { Scale = fit }, Enum.EasingStyle.Quad)
 		else
 			windowScale.Scale = fit
 		end
@@ -1502,7 +1492,7 @@ ui = {
 	art = Art,
 	itemArt = ItemArt,
 	crewRows = crewRows,
-	classGlyphs = CLASS_GLYPHS,
+	classIcons = CLASS_ICONS,
 	pages = pages,
 	player = player,
 	colors = {
@@ -1735,7 +1725,7 @@ local function draw(state)
 			local color = string.format("#%02X%02X%02X", math.floor(rarity.color.R * 255 + 0.5), math.floor(rarity.color.G * 255 + 0.5), math.floor(rarity.color.B * 255 + 0.5))
 			row.info.Text = `<font color="{color}" size="17"><b>{soldier.name}{rank}</b></font>\n`
 				.. `<font color="{color}"><b>{string.upper(soldier.rarity)}</b></font> {soldier.class}\n<font color="#B2A690">{soldier.tier} recruit</font>`
-			row.glyph.Text = CLASS_GLYPHS[soldier.class] or Art.Icons.soldier
+			Art.setIcon(row.glyph, CLASS_ICONS[soldier.class] or "soldier")
 			row.portrait.Color = rarity.color
 			row.edge.Color = rarity.color
 			local counts = memberSetCounts(state, slot)
@@ -1766,6 +1756,10 @@ local function draw(state)
 		else
 			row.info.Text = `<font size="17"><b>Empty slot {slot}</b></font>\nRecruit someone to fill it.`
 			row.statsText.Text = ""
+			local oldIcon = row.glyph:FindFirstChild("AssetIcon")
+			if oldIcon then
+				oldIcon:Destroy()
+			end
 			row.glyph.Text = "?"
 			row.portrait.Color = COLOR_DIM
 			row.edge.Color = COLOR_DIM

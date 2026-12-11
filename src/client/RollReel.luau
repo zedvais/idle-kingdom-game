@@ -41,7 +41,7 @@ local function apply(ui, slot: number)
 	end
 	local rarity = GameConfig.getRarity(info.rarity or "Common")
 	local color = hex(rarity.color)
-	row.glyph.Text = ui.classGlyphs[info.class or ""] or ui.art.Icons.soldier
+	ui.art.setIcon(row.glyph, ui.classIcons[info.class or ""] or "soldier")
 	row.portrait.Color = rarity.color
 	row.edge.Color = rarity.color
 	local status

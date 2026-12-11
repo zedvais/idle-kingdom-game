@@ -1,0 +1,122 @@
+[
+  {
+    "name": "foe-16",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/portraits/foe-16.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2mtsjkte/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2mtsjkte/worker.pid"
+  },
+  {
+    "name": "foe-17",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/portraits/foe-17.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2th9tdi6/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2th9tdi6/worker.pid"
+  },
+  {
+    "name": "foe-18",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/portraits/foe-18.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-203the4p/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-203the4p/worker.pid"
+  },
+  {
+    "name": "foe-19",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/portraits/foe-19.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-8t83zg7e/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-8t83zg7e/worker.pid"
+  },
+  {
+    "name": "foe-20",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/portraits/foe-20.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-fn91pqcd/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-fn91pqcd/worker.pid"
+  },
+  {
+    "name": "sword",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/sword.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-8w9rx29t/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-8w9rx29t/worker.pid"
+  },
+  {
+    "name": "spear",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/spear.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-lmrkxgmv/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-lmrkxgmv/worker.pid"
+  },
+  {
+    "name": "axe",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/axe.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-o4umj8lo/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-o4umj8lo/worker.pid"
+  },
+  {
+    "name": "mace",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/mace.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-uzv9ybvm/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-uzv9ybvm/worker.pid"
+  },
+  {
+    "name": "hammer",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/hammer.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-1qw1t7p1/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-1qw1t7p1/worker.pid"
+  },
+  {
+    "name": "halberd",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/halberd.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-kr6on1nl/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-kr6on1nl/worker.pid"
+  },
+  {
+    "name": "bow",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/bow.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-xye_7zhg/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-xye_7zhg/worker.pid"
+  },
+  {
+    "name": "staff",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/staff.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-mrp5qk98/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-mrp5qk98/worker.pid"
+  },
+  {
+    "name": "tunic",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/tunic.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ftewvfqu/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ftewvfqu/worker.pid"
+  },
+  {
+    "name": "mail",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/mail.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-krjrwnjm/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-krjrwnjm/worker.pid"
+  },
+  {
+    "name": "plate",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/plate.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ygu6c2yz/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ygu6c2yz/worker.pid"
+  },
+  {
+    "name": "robe",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/robe.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2zb6eot2/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-2zb6eot2/worker.pid"
+  },
+  {
+    "name": "horse",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/horse.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-vit4sh0k/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-vit4sh0k/worker.pid"
+  },
+  {
+    "name": "pony",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/pony.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-mo8i0au9/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-mo8i0au9/worker.pid"
+  },
+  {
+    "name": "mule",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/items/mule.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-6oqqeq9t/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-6oqqeq9t/worker.pid"
+  }
+]

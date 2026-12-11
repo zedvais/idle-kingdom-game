@@ -1,0 +1,116 @@
+[
+  {
+    "name": "keep-01",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-01.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-6wr7dphv/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-6wr7dphv/worker.pid"
+  },
+  {
+    "name": "keep-02",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-02.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-blkoyfh0/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-blkoyfh0/worker.pid"
+  },
+  {
+    "name": "keep-03",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-03.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-1hgvpnvx/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-1hgvpnvx/worker.pid"
+  },
+  {
+    "name": "keep-04",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-04.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q_4694p4/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q_4694p4/worker.pid"
+  },
+  {
+    "name": "keep-06",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-06.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-23dseqk_/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-23dseqk_/worker.pid"
+  },
+  {
+    "name": "keep-07",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-07.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-j6bqpbk7/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-j6bqpbk7/worker.pid"
+  },
+  {
+    "name": "keep-08",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/keep-08.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-hgylpsmf/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-hgylpsmf/worker.pid"
+  },
+  {
+    "name": "building-lumbercamp",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-lumbercamp.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-dq6lv9g6/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-dq6lv9g6/worker.pid"
+  },
+  {
+    "name": "building-quarry",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-quarry.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-tgrnj50z/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-tgrnj50z/worker.pid"
+  },
+  {
+    "name": "building-farm",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-farm.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-z_ztibyo/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-z_ztibyo/worker.pid"
+  },
+  {
+    "name": "building-mine",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-mine.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-hanjgp__/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-hanjgp__/worker.pid"
+  },
+  {
+    "name": "building-storehouse",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-storehouse.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-t1nygbtu/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-t1nygbtu/worker.pid"
+  },
+  {
+    "name": "building-granary",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-granary.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-e7gk46gk/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-e7gk46gk/worker.pid"
+  },
+  {
+    "name": "building-cellar",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-cellar.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-zh3s19es/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-zh3s19es/worker.pid"
+  },
+  {
+    "name": "building-walls",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-walls.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ixjeq7lv/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ixjeq7lv/worker.pid"
+  },
+  {
+    "name": "building-towers",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/building-towers.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-p60mpmsz/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-p60mpmsz/worker.pid"
+  },
+  {
+    "name": "holding-field",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/holding-field.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-8pn_3j6f/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-8pn_3j6f/worker.pid"
+  },
+  {
+    "name": "holding-mill",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/holding-mill.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q8ds_xh2/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-q8ds_xh2/worker.pid"
+  },
+  {
+    "name": "holding-tavern",
+    "output": "/Users/rafidchairullah/Work/Roblox/idle-kingdom-game/artwork/scenes/holding-tavern.png",
+    "log": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ubupce47/worker.log",
+    "pid": "/var/folders/cc/pjw3bnkx4t9bc5lzcq8_qrv80000gn/T/image_generation-job-ubupce47/worker.pid"
+  }
+]
